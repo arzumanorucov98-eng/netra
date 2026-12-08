@@ -6,24 +6,12 @@ import { Link } from 'react-router-dom';
 import { ArrowRight, CheckCircle, BarChart3, TrendingUp, Users, Target } from 'lucide-react';
 import { aboutText, servicesList, partners } from '../data/content';
 import { getPartners, getServices } from '../firebase/api';
+import HeroVisual from '../components/HeroVisual';
 
 
 const Home = () => {
   const [firebasePartners, setFirebasePartners] = useState(partners);
   const [firebaseServices, setFirebaseServices] = useState(servicesList);
-  const [showText, setShowText] = useState(true);
-
-  const handleTimeUpdate = (e) => {
-    const video = e.target;
-    // Hide text in the last 4 seconds of the video to show the logo
-    const hideDuration = 4.0;
-    if (video.duration && video.currentTime >= video.duration - hideDuration) {
-      if (showText) setShowText(false);
-    } else {
-      if (!showText) setShowText(true);
-    }
-  };
-
   useEffect(() => {
     getPartners().then(data => {
       if (data && data.length > 0) {
@@ -41,73 +29,104 @@ const Home = () => {
   const displayPartners = firebasePartners.length > 0 ? firebasePartners : partners;
   return (
     <div className="flex flex-col">
-      <section 
+      <section
         aria-label="Əsas Banner"
-        className="relative w-full min-h-[60vh] sm:min-h-[70vh] md:min-h-screen flex items-center justify-center overflow-hidden bg-[#0f172a]"
+        className="relative w-full overflow-hidden bg-gradient-to-br from-[#0b1230] via-secondary to-primary text-white"
       >
-        {/* Arxa plan videosu */}
-        <video
-          autoPlay
-          loop
-          muted
-          playsInline
-          preload="auto"
-          poster="/video-poster.jpg"
-          onTimeUpdate={handleTimeUpdate}
-          className="absolute inset-0 w-full h-full object-cover z-0"
-        >
-          <source src="/websayt-small.mp4" type="video/mp4" />
-          Sizin brauzeriniz video tag-ini dəstəkləmir.
-        </video>
+        {/* Dekorativ işıq ləkələri */}
+        <div className="absolute -top-32 -right-32 w-[28rem] h-[28rem] rounded-full bg-accent/30 blur-3xl" aria-hidden="true" />
+        <div className="absolute -bottom-40 -left-24 w-[24rem] h-[24rem] rounded-full bg-blue-400/20 blur-3xl" aria-hidden="true" />
 
-        {/* Daha tünd və premium overlay - yazıların 100% oxunması üçün */}
-        <div className="absolute inset-0 bg-blue-950/60 z-0"></div>
-
-        <div className="container mx-auto px-4 z-10 relative flex flex-col items-center justify-center text-center">
-          <motion.div 
+        <div className="container mx-auto px-4 relative z-10 pt-28 pb-16 md:pt-36 md:pb-24 grid md:grid-cols-2 gap-12 md:gap-8 items-center">
+          <motion.div
             initial={{ opacity: 0, y: 30 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8 }}
-            className="max-w-4xl relative"
+            transition={{ duration: 0.7 }}
+            className="text-center md:text-left"
           >
-            <h1 className="sr-only">Biznesiniz üçün bütöv marketing sistemi qururuq - SMM və Rəqəmsal Marketinq Agentliyi</h1>
-            <div className={`flex flex-col items-center justify-center min-h-[100px] md:min-h-[200px] transition-opacity duration-700 ${showText ? 'opacity-100' : 'opacity-0'}`} aria-hidden="true">
+            <div className="inline-flex items-center gap-2 bg-white/10 border border-white/20 rounded-full px-4 py-1.5 text-xs md:text-sm mb-5">
+              <span className="w-2 h-2 rounded-full bg-green-400 animate-pulse" />
+              Bakıda SMM və Rəqəmsal Marketinq Agentliyi
+            </div>
+            <h1 className="text-3xl sm:text-4xl lg:text-6xl font-extrabold leading-tight">
+              Sosial mediadan sizə{' '}
+              <span className="bg-gradient-to-r from-blue-300 to-cyan-300 bg-clip-text text-transparent">müştəri gətiririk</span>
+            </h1>
+            <div className="mt-4 text-lg md:text-xl text-blue-100 min-h-[32px]" aria-hidden="true">
               <TypeAnimation
                 sequence={[
-                  'SMM və Rəqəmsal Marketinq Agentliyi',
-                  2500,
-                  '',
-                  500,
-                  'Sosial Media İdarəçiliyi (SMM)',
-                  2000,
-                  '',
-                  500,
-                  'Veb Saytların Hazırlanması',
-                  2000,
-                  '',
-                  500,
-                  'SEO Optimizasiyası',
-                  2000,
-                  '',
-                  500,
-                  'Targetinq və Reklam',
-                  2000,
-                  '',
-                  500,
-                  'Brendinq və Dizayn',
-                  2000,
-                  '',
-                  500
+                  'Instagram və TikTok idarəçiliyi', 2000,
+                  'Target reklam — 200 AZN/ay-dan', 2000,
+                  'Reels, video çəkiliş və dizayn', 2000,
+                  'Satış gətirən veb saytlar', 2000,
                 ]}
-                wrapper="div"
-                speed={50}
-                className="text-xl sm:text-2xl md:text-5xl lg:text-7xl font-bold leading-tight text-white drop-shadow-[0_4px_15px_rgba(0,0,0,0.8)] text-center min-h-[60px] md:min-h-[120px]"
+                wrapper="span"
+                speed={55}
                 repeat={Infinity}
               />
             </div>
-            
+            <p className="mt-4 text-base md:text-lg text-blue-100/90 max-w-xl mx-auto md:mx-0">
+              Kontent, reklam və satış strategiyasını A-dan Z-yə biz idarə edirik — siz isə gələn müraciətlərə cavab verirsiniz.
+            </p>
+
+            <div className="mt-8 flex flex-col sm:flex-row gap-3 justify-center md:justify-start">
+              <a
+                href="https://wa.me/994519784946?text=Salam%2C%20biznesim%20%C3%BC%C3%A7%C3%BCn%20pulsuz%20konsultasiya%20almaq%20ist%C9%99yir%C9%99m"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center justify-center gap-2 bg-green-500 hover:bg-green-600 text-white font-bold px-7 py-4 rounded-full shadow-lg shadow-green-900/30 transition-colors"
+              >
+                Pulsuz konsultasiya al <ArrowRight size={18} />
+              </a>
+              <Link
+                to="/paketler"
+                className="inline-flex items-center justify-center gap-2 bg-white/10 hover:bg-white/20 border border-white/30 text-white font-semibold px-7 py-4 rounded-full transition-colors"
+              >
+                Paketlərə bax — 200 AZN-dən
+              </Link>
+            </div>
+
+            <ul className="mt-8 grid grid-cols-3 gap-3 max-w-md mx-auto md:mx-0 text-left">
+              {[
+                ['5 il', 'təcrübə'],
+                [`${displayPartners.length}+`, 'əməkdaşlıq edən şirkət'],
+                ['A-dan Z-yə', 'tam idarəçilik'],
+              ].map(([v, l]) => (
+                <li key={l} className="bg-white/5 border border-white/10 rounded-xl p-3">
+                  <div className="text-base sm:text-lg md:text-xl font-extrabold whitespace-nowrap">{v}</div>
+                  <div className="text-[11px] md:text-xs text-blue-200 leading-snug">{l}</div>
+                </li>
+              ))}
+            </ul>
           </motion.div>
+
+          <div className="flex justify-center md:justify-end md:pr-10">
+            <HeroVisual />
+          </div>
         </div>
+
+        {/* Etibar zolağı: real partnyorlar */}
+        {displayPartners.length > 0 && (
+          <div className="relative z-10 border-t border-white/10 bg-black/10">
+            <div className="container mx-auto px-4 py-5 flex flex-col md:flex-row items-center gap-4">
+              <span className="text-xs uppercase tracking-widest text-blue-200 shrink-0">Bizə etibar edənlər</span>
+              <div className="flex flex-wrap justify-center md:justify-start gap-3">
+                {displayPartners.slice(0, 8).map((p) => (
+                  <img
+                    key={p.name}
+                    src={p.logo}
+                    alt={p.name}
+                    title={p.name}
+                    width="44"
+                    height="44"
+                    loading="lazy"
+                    className="w-11 h-11 rounded-full object-cover bg-white ring-2 ring-white/20"
+                  />
+                ))}
+              </div>
+            </div>
+          </div>
+        )}
       </section>
 
       {/* Services Section */}
