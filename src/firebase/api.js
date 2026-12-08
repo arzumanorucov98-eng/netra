@@ -5,6 +5,11 @@ import {
 } from 'firebase/firestore';
 import { signInWithEmailAndPassword, signOut } from 'firebase/auth';
 
+// Firestore mobil şəbəkədə bəzən çox gec cavab verir. Ictimai səhifələr hazır
+// (statik) məlumatla açılır, Firestore cavabı gəlməsə 8 saniyədən sonra boş qaytarılır.
+const withTimeout = (promise, ms = 8000) =>
+  Promise.race([promise, new Promise((resolve) => setTimeout(() => resolve([]), ms))]);
+
 // --- AUTH ---
 export const loginAdmin = async (email, password) => {
   const userCredential = await signInWithEmailAndPassword(auth, email, password);
@@ -122,7 +127,8 @@ export const deletePartner = async (id) => {
 // --- BLOG POSTS ---
 export const getBlogPosts = async () => {
   try {
-    const snapshot = await getDocs(collection(db, 'blogPosts'));
+    const snapshot = await withTimeout(getDocs(collection(db, 'blogPosts')));
+    if (!snapshot.docs) return [];
     return snapshot.docs.map(doc => ({ id: doc.id, ...doc.data() }));
   } catch (error) {
     console.error("Blog postları yükləyərkən xəta:", error);
@@ -151,7 +157,8 @@ export const deleteBlogPost = async (id) => {
 // --- SERVICES ---
 export const getServices = async () => {
   try {
-    const snapshot = await getDocs(collection(db, 'services'));
+    const snapshot = await withTimeout(getDocs(collection(db, 'services')));
+    if (!snapshot.docs) return [];
     return snapshot.docs.map(doc => ({ id: doc.id, ...doc.data() }));
   } catch (error) {
     console.error("Xidmətləri yükləyərkən xəta:", error);

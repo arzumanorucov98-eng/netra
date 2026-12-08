@@ -75,7 +75,8 @@ const renderMarkdownContent = (content) => {
 const ServiceDetail = () => {
   const { slug } = useParams();
   const [servicesList, setServicesList] = useState(defaultServicesList);
-  const [loading, setLoading] = useState(true);
+  // Xidmət statik datada varsa, səhifə dərhal göstərilir; Firestore arxa planda yeniləyir
+  const [loading, setLoading] = useState(() => !defaultServicesList.some(s => s.slug === slug));
 
   useEffect(() => {
     getServices().then(data => {

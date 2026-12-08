@@ -87,7 +87,8 @@ const BlogPost = () => {
 
   useEffect(() => {
     const loadPost = async () => {
-      setLoading(true);
+      // Məqalə statik datada varsa, onu göstərməyə davam et (yükləmə ekranı yox)
+      if (!initialPost) setLoading(true);
       try {
         const firebasePosts = await getBlogPosts();
         let posts = firebasePosts && firebasePosts.length > 0 ? firebasePosts : defaultBlogPosts;
@@ -105,7 +106,7 @@ const BlogPost = () => {
 
         setAllPosts(posts);
         const found = posts.find(p => p.slug === slug);
-        setPost(found || null);
+        setPost(found || initialPost || null);
       } catch {
         const posts = defaultBlogPosts;
         setAllPosts(posts);
