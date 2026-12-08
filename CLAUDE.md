@@ -1,0 +1,28 @@
+# Netra Marketing — netramarketing.az
+
+SMM və rəqəmsal marketinq agentliyinin saytı (Bakı). Dil: Azərbaycan dili.
+
+## Stack
+- Vite + React 18 SPA, react-router, Tailwind, react-helmet-async
+- Data (bloq, xidmətlər, paketlər, şirkət məlumatı): Firebase Firestore, layihə `netra-csm`; admin panel `/admin`
+- Build zamanı `@prerenderer/rollup-plugin` (Puppeteer) bütün marşrutları statik HTML kimi render edir (`vite.config.js`)
+
+## Deploy
+- `main`-ə push → GitHub Actions (`.github/workflows/deploy.yml`) → `npm run build` → FTP ilə Hostinger `public_html`
+- Node 22 lazımdır (Puppeteer Node 18-də build-i sındırır)
+- Push-dan sonra Actions-da run-ın uğurlu olduğunu yoxla
+
+## SEO qaydaları
+- Statik səhifələrin title/description/keywords: `src/data/seoConfig.js`
+- Schema (Organization/MarketingAgency, WebSite, FAQPage, Breadcrumb): `src/components/SEOHead.jsx`
+- Ana səhifə FAQ-ı və onun schema-sı eyni mənbədən: `src/data/faq.js`
+- Bloq/xidmət detal səhifələri öz `<Helmet>`-lərini istifadə edir
+- `sitemap.xml` build zamanı Firestore-dan avtomatik yaranır; Firestore əlçatan deyilsə, `public/sitemap.xml` istifadə olunur
+- `vite.config.js` → `normalizeHead`: hər prerender səhifəsində bir canonical, bir description
+- AI axtarışı (GEO): `public/llms.txt`, `public/llms-full.txt`, `public/robots.txt`
+- Paket qiymətləri dəyişəndə bunları da yenilə: `faq.js`, `seoConfig.js` (`/paketler`), `llms.txt`, `llms-full.txt`
+
+## Etmə
+- Gizli mətn, açar söz doldurma, saxta reyting/rəy schema-sı əlavə etmə (Google spam qaydaları)
+- `index.html`-ə səhifəyə xas canonical/OG/schema yazma: onları SEOHead idarə edir
+- Şəkilləri 1600px-dən böyük və ya ~250 KB-dan ağır yükləmə

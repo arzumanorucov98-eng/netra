@@ -10,3 +10,6 @@ scratch_listBlogs.js
 update_images.js
 .firebase/
 vite.config.js.timestamp-*
+
+# build/cache output
+.vite/

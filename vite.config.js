@@ -1,6 +1,12 @@
 import { defineConfig } from 'vite'
 import react from '@vitejs/plugin-react'
 import Prerender from '@prerenderer/rollup-plugin'
+import fs from 'node:fs'
+import path from 'node:path'
+import { seoConfig, SITE_URL } from './src/data/seoConfig.js'
+
+const lastModByRoute = {}
+let fetchedDynamicRoutes = false
 
 // Məlumatları Firebase REST API vasitəsilə asinxron çəkmək üçün funksiya
 async function getDynamicRoutes() {
@@ -31,7 +37,10 @@ async function getDynamicRoutes() {
           .replace(/[^a-z0-9]+/g, '-')
           .replace(/(^-|-$)/g, '');
         
-        if (slug) blogRoutes.push('/blog/' + slug);
+        if (slug) {
+          blogRoutes.push('/blog/' + slug);
+          lastModByRoute['/blog/' + slug] = d.updateTime;
+        }
         
         const cat = d.fields.category?.stringValue;
         if (cat) categories.add('/blog/category/' + cat.toLowerCase());
@@ -54,17 +63,72 @@ async function getDynamicRoutes() {
             .replace(/[^a-z0-9]+/g, '-')
             .replace(/(^-|-$)/g, '');
           
-          if (slug) serviceRoutes.push('/xidmetlerimiz/' + slug);
+          if (slug) {
+            serviceRoutes.push('/xidmetlerimiz/' + slug);
+            lastModByRoute['/xidmetlerimiz/' + slug] = d.updateTime;
+          }
         });
       }
     } catch (e) {
       console.error("Firebase-dən xidmətləri çəkərkən xəta:", e);
     }
 
+    fetchedDynamicRoutes = blogRoutes.length > 0;
     return [...staticRoutes, ...serviceRoutes, ...blogRoutes, ...Array.from(categories)];
   } catch (error) {
     console.error("Route-ları çəkərkən xəta:", error);
     return staticRoutes;
+  }
+}
+
+
+const DEFAULT_TITLE = 'Netra Marketing | SMM və Rəqəmsal Marketinq Agentliyi'
+
+const canonicalFor = (route) => (route === '/' ? `${SITE_URL}/` : `${SITE_URL}${route}`)
+
+const escapeAttr = (v) => v.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;')
+
+// Hər prerender olunmuş səhifədə tam olaraq bir düzgün canonical, og:url və description olsun
+function normalizeHead(html, route) {
+  const url = canonicalFor(route)
+  html = html.replace(/<link[^>]+rel="canonical"[^>]*>/g, '')
+  html = html.replace(/<meta[^>]+property="og:url"[^>]*>/g, '')
+  html = html.replace('</head>', `<link rel="canonical" href="${url}" data-rh="true"><meta property="og:url" content="${url}" data-rh="true"></head>`)
+
+  const descs = html.match(/<meta[^>]+name="description"[^>]*>/g) || []
+  if (descs.length > 1) {
+    const keep = descs.find((t) => t.includes('data-rh')) || descs[descs.length - 1]
+    descs.forEach((t) => { if (t !== keep) html = html.replace(t, '') })
+  }
+
+  const cfg = seoConfig[route]
+  if (cfg) {
+    if (html.includes(`<title>${DEFAULT_TITLE}</title>`)) {
+      html = html.replace(`<title>${DEFAULT_TITLE}</title>`, `<title>${cfg.title}</title>`)
+    }
+    if (!html.includes('data-rh="true" name="description"') && !/<meta[^>]+name="description"[^>]+data-rh/.test(html)) {
+      html = html.replace(/<meta[^>]+name="description"[^>]*>/, `<meta name="description" content="${escapeAttr(cfg.description)}">`)
+    }
+  }
+  return html
+}
+
+function sitemapPlugin(routes) {
+  return {
+    name: 'netra-sitemap',
+    apply: 'build',
+    writeBundle(options) {
+      // Firestore əlçatan deyilsə, public/sitemap.xml olduğu kimi qalır
+      if (!fetchedDynamicRoutes) return
+      const today = new Date().toISOString().slice(0, 10)
+      const priority = (r) => (r === '/' ? '1.0' : r.split('/').length === 2 ? '0.8' : r.includes('/category/') ? '0.4' : '0.7')
+      const urls = routes.map((r) => {
+        const lastmod = (lastModByRoute[r] || today).slice(0, 10)
+        return `  <url>\n    <loc>${canonicalFor(r)}</loc>\n    <lastmod>${lastmod}</lastmod>\n    <priority>${priority(r)}</priority>\n  </url>`
+      })
+      const xml = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.join('\n')}\n</urlset>\n`
+      fs.writeFileSync(path.join(options.dir || 'dist', 'sitemap.xml'), xml)
+    },
   }
 }
 
@@ -81,11 +145,27 @@ export default defineConfig(async () => {
         rendererOptions: {
           maxConcurrentRoutes: 3,
           renderAfterTime: 5000,
+          timeout: 60000,
+          // SEOHead/Helmet teqləri (canonical, schema, OG) səhifəyə yazılana qədər gözlə
+          pageHandler: async (page) => {
+            await page
+              .waitForFunction(() => document.querySelectorAll('[data-rh]').length > 5, { timeout: 30000, polling: 200 })
+              .catch(() => console.warn('[prerender] Helmet tags did not appear in time'))
+          },
+          // Fon tablarında Chrome animasiya kadrlarını dayandırır və react-helmet-async
+          // meta teqlərini yaza bilmir. Bu bayraqlar hər səhifənin tam render olunmasını təmin edir.
+          args: [
+            '--disable-background-timer-throttling',
+            '--disable-backgrounding-occluded-windows',
+            '--disable-renderer-backgrounding',
+          ],
         },
         postProcess(renderedRoute) {
           renderedRoute.route = renderedRoute.originalRoute
+          renderedRoute.html = normalizeHead(renderedRoute.html, renderedRoute.originalRoute)
         },
       }),
+      sitemapPlugin(dynamicRoutes),
     ],
   }
 })

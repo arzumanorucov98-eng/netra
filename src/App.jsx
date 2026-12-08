@@ -1,3 +1,4 @@
+import { lazy, Suspense } from 'react';
 import { BrowserRouter as Router, Routes, Route, useLocation } from 'react-router-dom';
 import { HelmetProvider } from 'react-helmet-async';
 import Header from './components/Header';
@@ -13,8 +14,9 @@ import Packages from './pages/Packages';
 import Catalog from './pages/Catalog';
 import Blog from './pages/Blog';
 import BlogPost from './pages/BlogPost';
-import AdminLogin from './pages/AdminLogin';
-import AdminDashboard from './pages/AdminDashboard';
+// Admin səhifələri ayrıca yüklənir ki, ziyarətçilər üçün sayt daha sürətli açılsın
+const AdminLogin = lazy(() => import('./pages/AdminLogin'));
+const AdminDashboard = lazy(() => import('./pages/AdminDashboard'));
 
 import { CartProvider } from './context/CartContext';
 import { DataProvider } from './context/DataContext';
@@ -59,9 +61,9 @@ function App() {
                 <Route path="/blog" element={<Blog />} />
                 <Route path="/blog/category/:category" element={<Blog />} />
                 <Route path="/blog/:slug" element={<BlogPost />} />
-                <Route path="/admin" element={<AdminLogin />} />
-                <Route path="/admin/login" element={<AdminLogin />} />
-                <Route path="/admin/dashboard" element={<AdminDashboard />} />
+                <Route path="/admin" element={<Suspense fallback={null}><AdminLogin /></Suspense>} />
+                <Route path="/admin/login" element={<Suspense fallback={null}><AdminLogin /></Suspense>} />
+                <Route path="/admin/dashboard" element={<Suspense fallback={null}><AdminDashboard /></Suspense>} />
               </Routes>
             </Layout>
           </Router>

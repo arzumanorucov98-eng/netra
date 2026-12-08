@@ -25,10 +25,11 @@ Məqsədimiz sadəcə paylaşım etmək deyil, biznesiniz üçün işləyən və
 ## Pricing
 
 - Brend Quruculuğu Paketi: 200 AZN (birdəfəlik)
-- Start Paketi: 500 AZN / ay
-- Standart Paket: 600 AZN / ay
-- Premium Paket: 800 AZN / ay
-- VIP Paket: 900 AZN / ay
+- Target (reklamların idarə olunması): 200 AZN / ay
+- Start Paketi: 650 AZN / ay
+- Standart Paket: 850 AZN / ay
+- Premium Paket: 950 AZN / ay
+- VIP Paket: 1350 AZN / ay
 
 ## Contact
 

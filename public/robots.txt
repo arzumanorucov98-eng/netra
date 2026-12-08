@@ -1,29 +1,37 @@
 User-agent: *
 Allow: /
 Disallow: /admin
-Disallow: /admin/
-Disallow: /admin/login
-Disallow: /admin/dashboard
 
-# AI Bots
+# AI search and assistant crawlers — allowed so Netra Marketing can appear in AI answers
 User-agent: GPTBot
 Allow: /
-Allow: /llms.txt
-Allow: /llms-full.txt
+Disallow: /admin
+
+User-agent: OAI-SearchBot
+Allow: /
+Disallow: /admin
 
 User-agent: ChatGPT-User
 Allow: /
+Disallow: /admin
 
-User-agent: Google-Extended
+User-agent: ClaudeBot
 Allow: /
+Disallow: /admin
 
-User-agent: Bingbot
+User-agent: Claude-SearchBot
 Allow: /
+Disallow: /admin
 
-User-agent: Anthropic
+User-agent: Claude-User
 Allow: /
+Disallow: /admin
 
 User-agent: PerplexityBot
+Allow: /
+Disallow: /admin
+
+User-agent: Google-Extended
 Allow: /
 
 Sitemap: https://netramarketing.az/sitemap.xml

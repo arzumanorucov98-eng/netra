@@ -1,6 +1,7 @@
 import { useLocation } from 'react-router-dom';
 import { Helmet } from 'react-helmet-async';
 import { seoConfig, SITE_URL, SITE_NAME, DEFAULT_IMAGE } from '../data/seoConfig';
+import { homeFaq } from '../data/faq';
 
 /**
  * Dinamik SEO Head komponenti
@@ -12,7 +13,8 @@ import { seoConfig, SITE_URL, SITE_NAME, DEFAULT_IMAGE } from '../data/seoConfig
 
 const ORGANIZATION_SCHEMA = {
   '@context': 'https://schema.org',
-  '@type': ['Organization', 'LocalBusiness', 'ProfessionalService'],
+  '@type': ['Organization', 'MarketingAgency'],
+  '@id': `${SITE_URL}/#organization`,
   name: 'Netra Marketing',
   alternateName: 'Netra Marketinq',
   url: SITE_URL,
@@ -20,6 +22,13 @@ const ORGANIZATION_SCHEMA = {
   image: DEFAULT_IMAGE,
   description: 'Netra Marketing Azərbaycanda SMM, sosial media idarəçiliyi, rəqəmsal marketinq, reklam, SEO, Google Ads və veb sayt xidmətləri təqdim edir.',
   telephone: '+994519784946',
+  email: 'info@netramarketing.az',
+  foundingDate: '2021',
+  geo: {
+    '@type': 'GeoCoordinates',
+    latitude: 40.4093,
+    longitude: 49.8671,
+  },
   address: {
     '@type': 'PostalAddress',
     addressLocality: 'Bakı',
@@ -33,7 +42,7 @@ const ORGANIZATION_SCHEMA = {
     'https://www.instagram.com/netra.marketing',
     'https://vt.tiktok.com/ZSQ3TcMd7/',
   ],
-  priceRange: '$$',
+  priceRange: '200 AZN - 1350 AZN',
   openingHoursSpecification: {
     '@type': 'OpeningHoursSpecification',
     dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'],
@@ -48,19 +57,24 @@ const ORGANIZATION_SCHEMA = {
   },
 };
 
+const FAQ_SCHEMA = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: homeFaq.map(({ q, a }) => ({
+    '@type': 'Question',
+    name: q,
+    acceptedAnswer: { '@type': 'Answer', text: a },
+  })),
+};
+
 const WEBSITE_SCHEMA = {
   '@context': 'https://schema.org',
   '@type': 'WebSite',
+  '@id': `${SITE_URL}/#website`,
+  inLanguage: 'az',
+  publisher: { '@id': `${SITE_URL}/#organization` },
   name: SITE_NAME,
   url: SITE_URL,
-  potentialAction: {
-    '@type': 'SearchAction',
-    target: {
-      '@type': 'EntryPoint',
-      urlTemplate: `${SITE_URL}/blog?q={search_term_string}`,
-    },
-    'query-input': 'required name=search_term_string',
-  },
 };
 
 const getBreadcrumbSchema = (path) => {
@@ -106,7 +120,7 @@ const SEOHead = () => {
   }
 
   const config = seoConfig[path] || seoConfig['/'];
-  const canonicalUrl = `${SITE_URL}${path === '/' ? '' : path}`;
+  const canonicalUrl = `${SITE_URL}${path === '/' ? '/' : path}`;
   const robots = config.robots || 'index, follow';
   const isHome = path === '/';
   const breadcrumbSchema = getBreadcrumbSchema(path);
@@ -152,6 +166,11 @@ const SEOHead = () => {
       {isHome && (
         <script type="application/ld+json">
           {JSON.stringify(ORGANIZATION_SCHEMA)}
+        </script>
+      )}
+      {isHome && (
+        <script type="application/ld+json">
+          {JSON.stringify(FAQ_SCHEMA)}
         </script>
       )}
 
