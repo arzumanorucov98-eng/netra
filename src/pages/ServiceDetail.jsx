@@ -110,6 +110,10 @@ const ServiceDetail = () => {
   if (!service) {
     return (
       <div className="py-20 bg-light min-h-screen">
+        <Helmet defer={false}>
+          <title>Xidmət Tapılmadı | Netra Marketing</title>
+          <meta name="robots" content="noindex, follow" />
+        </Helmet>
         <div className="container mx-auto px-4 text-center">
           <h1 className="text-3xl font-bold text-primary mb-4">Xidmət Tapılmadı</h1>
           <p className="text-gray-600 mb-8">Axtardığınız xidmət mövcud deyil.</p>
