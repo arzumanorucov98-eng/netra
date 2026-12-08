@@ -25,6 +25,11 @@ SMM və rəqəmsal marketinq agentliyinin saytı (Bakı). Dil: Azərbaycan dili.
 - AI axtarışı (GEO): `public/llms.txt`, `public/llms-full.txt`, `public/robots.txt`
 - Paket qiymətləri dəyişəndə bunları da yenilə: `faq.js`, `seoConfig.js` (`/paketler`), `llms.txt`, `llms-full.txt`
 
+## Xidmət səhifələri
+- SMM əsas səhifəsi: `/smm-xidmeti` (`src/pages/SmmService.jsx`); `/xidmetlerimiz/sosial-media-idareciliyi` → 301 bura
+- Xidmət SEO məzmunu (meta, uzun mətn, FAQ) kodda: `src/data/serviceSeo.js` — Firestore mətni qısadır, bu onun altında göstərilir
+- Firestore-da olmayan xidmətlər `extraServices`-dədir (məs. `seo-geo-xidmeti`); `mergeServices` hər iki mənbəni birləşdirir
+
 ## Etmə
 - Gizli mətn, açar söz doldurma, saxta reyting/rəy schema-sı əlavə etmə (Google spam qaydaları)
 - `index.html`-ə səhifəyə xas canonical/OG/schema yazma: onları SEOHead idarə edir

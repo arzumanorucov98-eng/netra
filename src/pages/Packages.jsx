@@ -1,3 +1,4 @@
+import { Link } from 'react-router-dom';
 import { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import PackageCard from '../components/PackageCard';
@@ -77,11 +78,16 @@ const Packages = ({ asSection = false }) => {
           transition={{ duration: 0.6 }}
           className="text-center max-w-3xl mx-auto mb-16"
         >
-          <HeadingTag className="text-4xl md:text-5xl font-bold text-primary mb-6">Marketinq Paketləri</HeadingTag>
+          <HeadingTag className="text-4xl md:text-5xl font-bold text-primary mb-6">SMM Paketləri və Qiymətləri</HeadingTag>
           <div className="w-24 h-1 bg-primary mx-auto rounded-full mb-8"></div>
           <p className="text-xl text-gray-600">
             Biznesinizin ehtiyaclarına uyğun ən ideal paketi seçin və böyüməyə başlayın.
           </p>
+          {!asSection && (
+            <p className="mt-3 text-gray-600">
+              Paketlərə nə daxildir və hansını seçmək lazımdır — <Link to="/smm-xidmeti" className="text-primary font-semibold underline">SMM xidməti haqqında ətraflı</Link>.
+            </p>
+          )}
         </motion.div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 max-w-7xl mx-auto">

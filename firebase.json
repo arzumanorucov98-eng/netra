@@ -54,6 +54,11 @@
     ],
     "redirects": [
       {
+        "source": "/xidmetlerimiz/sosial-media-idareciliyi",
+        "destination": "/smm-xidmeti",
+        "type": 301
+      },
+      {
         "source": "/xidmetlerimiz/tiktok-marketinqi",
         "destination": "/xidmetlerimiz/tiktok-reklamlari",
         "type": 301

@@ -1,10 +1,11 @@
 import { useEffect, useState } from 'react';
-import { useParams, Link } from 'react-router-dom';
+import { useParams, Link, Navigate } from 'react-router-dom';
 import { Helmet } from 'react-helmet-async';
 import { motion } from 'framer-motion';
 import { ArrowLeft, ArrowRight, CheckCircle2 } from 'lucide-react';
 import { servicesList as defaultServicesList } from '../data/content';
 import { getServices } from '../firebase/api';
+import { serviceSeo, mergeServices, serviceHref } from '../data/serviceSeo';
 
 /**
  * Markdown məzmunundakı linkləri React Router <Link> komponentinə çevirən parser
@@ -74,14 +75,14 @@ const renderMarkdownContent = (content) => {
 
 const ServiceDetail = () => {
   const { slug } = useParams();
-  const [servicesList, setServicesList] = useState(defaultServicesList);
+  const [servicesList, setServicesList] = useState(() => mergeServices([], defaultServicesList));
   // Xidmət statik datada varsa, səhifə dərhal göstərilir; Firestore arxa planda yeniləyir
-  const [loading, setLoading] = useState(() => !defaultServicesList.some(s => s.slug === slug));
+  const [loading, setLoading] = useState(() => !mergeServices([], defaultServicesList).some(s => s.slug === slug));
 
   useEffect(() => {
     getServices().then(data => {
       if (data && data.length > 0) {
-        setServicesList(data);
+        setServicesList(mergeServices(data, defaultServicesList));
       }
       setLoading(false);
     }).catch(err => {
@@ -90,7 +91,9 @@ const ServiceDetail = () => {
     });
   }, []);
 
-  const service = servicesList.find(s => s.slug === slug);
+  const found = servicesList.find(s => s.slug === slug);
+  const seo = serviceSeo[slug];
+  const service = found && seo ? { ...found, metaTitle: seo.metaTitle, metaDescription: seo.metaDescription } : found;
 
   // Əlaqədar xidmətlər (cari xidmət xaric ilk 3)
   const relatedServices = servicesList.filter(s => s.slug !== slug).slice(0, 3);
@@ -106,6 +109,9 @@ const ServiceDetail = () => {
       </div>
     );
   }
+
+  // SMM xidmətinin əsas səhifəsi ayrıcadır
+  if (slug === 'sosial-media-idareciliyi') return <Navigate to="/smm-xidmeti" replace />;
 
   // Xidmət tapılmadı
   if (!service) {
@@ -169,20 +175,26 @@ const ServiceDetail = () => {
             url: 'https://netramarketing.az',
             telephone: '+994519784946',
           },
-          areaServed: {
-            '@type': 'Country',
-            name: 'Azerbaijan',
-          },
+          areaServed: { '@type': 'City', name: 'Bakı' },
           serviceType: service.title,
-          ...(service.price && service.price !== 'Qiymət üçün Paketlər səhifəsinə baxın' && service.price !== 'Qiymət üçün saytlarla tanış olun' ? {
+          ...(String(service.price || '').match(/\d+/) ? {
             offers: {
               '@type': 'Offer',
-              price: service.price,
+              price: String(service.price).match(/\d+/)[0],
               priceCurrency: 'AZN',
+              description: service.price,
               availability: 'https://schema.org/InStock',
             }
           } : {}),
         })}</script>
+
+        {seo?.faq && (
+          <script type="application/ld+json">{JSON.stringify({
+            '@context': 'https://schema.org',
+            '@type': 'FAQPage',
+            mainEntity: seo.faq.map(({ q, a }) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })),
+          })}</script>
+        )}
 
         {/* JSON-LD: BreadcrumbList */}
         <script type="application/ld+json">{JSON.stringify({
@@ -228,6 +240,29 @@ const ServiceDetail = () => {
             {renderMarkdownContent(service.content)}
           </div>
 
+          {seo?.body && (
+            <div className="prose prose-lg max-w-none text-gray-700 leading-relaxed bg-white p-8 rounded-2xl shadow-md border border-gray-100 mb-8">
+              {renderMarkdownContent(seo.body)}
+            </div>
+          )}
+
+          {seo?.faq && (
+            <section className="mb-8">
+              <h2 className="text-2xl font-bold text-primary mb-4">Tez-tez verilən suallar</h2>
+              <div className="space-y-3">
+                {seo.faq.map(({ q, a }) => (
+                  <details key={q} className="group bg-white rounded-xl border border-gray-200 shadow-sm">
+                    <summary className="cursor-pointer list-none p-5 font-semibold text-gray-900 flex justify-between gap-4">
+                      <h3 className="text-base md:text-lg m-0">{q}</h3>
+                      <span className="text-primary transition-transform group-open:rotate-45 text-xl leading-none">+</span>
+                    </summary>
+                    <p className="px-5 pb-5 text-gray-600 leading-relaxed">{a}</p>
+                  </details>
+                ))}
+              </div>
+            </section>
+          )}
+
           {service.price && (
             <div className="bg-blue-50 border border-blue-100 rounded-xl p-6 flex flex-col sm:flex-row sm:items-center gap-3">
               <span className="font-bold text-primary text-xl">Xidmətin Qiyməti:</span>
@@ -257,7 +292,7 @@ const ServiceDetail = () => {
               {relatedServices.map(rs => (
                 <Link
                   key={rs.slug}
-                  to={`/xidmetlerimiz/${rs.slug}`}
+                  to={serviceHref(rs.slug)}
                   className="bg-white p-5 rounded-xl shadow-md border border-gray-100 hover:shadow-lg hover:-translate-y-1 transition-all group"
                 >
                   <div className="bg-blue-50 p-3 rounded-full text-blue-600 w-fit mb-3">

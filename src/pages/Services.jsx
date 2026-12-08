@@ -1,6 +1,9 @@
 import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
-import { servicesList } from '../data/content';
+import { servicesList as baseServices } from '../data/content';
+import { mergeServices, serviceHref } from '../data/serviceSeo';
+
+const servicesList = mergeServices([], baseServices);
 import { CheckCircle2, ArrowRight } from 'lucide-react';
 
 const Services = () => {
@@ -31,7 +34,7 @@ const Services = () => {
               whileHover={{ y: -5 }}
             >
               <Link 
-                to={`/xidmetlerimiz/${service.slug}`}
+                to={serviceHref(service.slug)}
                 className="bg-white p-6 rounded-2xl shadow-md border border-gray-100 flex items-start space-x-4 hover:shadow-xl transition-all block h-full group"
               >
                 <div className="bg-blue-50 p-3 rounded-full text-blue-600 flex-shrink-0">

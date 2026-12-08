@@ -9,7 +9,7 @@ const DEFAULT_IMAGE = `${SITE_URL}/logo.jpg`;
 
 export const seoConfig = {
   '/': {
-    title: 'SMM Xidməti və Rəqəmsal Marketinq | Netra Marketing',
+    title: 'SMM və Marketinq Agentliyi Bakıda | Netra Marketing',
     description: 'Bakıda SMM xidməti və rəqəmsal marketinq. Sosial media idarəçiliyi, kontent, reklam, SMM strategiyası və veb sayt hazırlanması xidmətləri.',
     keywords: 'SMM agentliyi Bakı, sosial media idarəçiliyi, Instagram reklam Azərbaycan, rəqəmsal marketinq agentliyi, veb sayt hazırlanması Bakı, SMM xidməti, marketinq agentliyi Azərbaycan, Netra Marketing',
     ogType: 'website',
@@ -25,7 +25,7 @@ export const seoConfig = {
     schema: 'about',
   },
   '/xidmetlerimiz': {
-    title: 'Xidmətlərimiz | SMM, Reklam, Video, SEO, Veb Sayt | Netra',
+    title: 'Marketinq Xidmətləri Bakıda: SMM, Reklam, SEO | Netra',
     description: 'Sosial media idarəçiliyi, Instagram/Meta reklamları, Google Ads, TikTok marketinqi, video çəkiliş, SEO və veb sayt hazırlanması xidmətləri. Pulsuz konsultasiya alın.',
     keywords: 'SMM xidməti Bakı, Instagram reklam xidməti, Google Ads Azərbaycan, TikTok marketinq, video çəkiliş xidməti, veb sayt hazırlanması, SEO xidməti Bakı',
     ogType: 'website',
@@ -33,7 +33,7 @@ export const seoConfig = {
     schema: 'services',
   },
   '/paketler': {
-    title: 'SMM Paketlər | 200 AZN-dən Başlayan Marketinq Paketləri | Netra',
+    title: 'SMM Paketləri və Qiymətləri Bakıda | Netra Marketing',
     description: 'SMM Start Paketi 650 AZN/ay, Standart 850 AZN/ay, Premium 950 AZN/ay, VIP 1350 AZN/ay. Biznesiniz üçün aylıq marketinq paketini seçin. Pulsuz məsləhət.',
     keywords: 'SMM qiymət Azərbaycan, marketinq paketi qiymət, aylıq SMM paketi, sosial media idarəçilik qiyməti, Instagram idarəçilik paket, SMM şirkəti Bakı',
     ogType: 'website',
@@ -41,7 +41,7 @@ export const seoConfig = {
     schema: 'packages',
   },
   '/kataloq': {
-    title: 'Veb Sayt Kataloqu | Professional Sayt Nümunələri | Netra',
+    title: 'Veb Sayt Sifarişi Bakıda: Nümunələr və Qiymətlər | Netra',
     description: 'Netra Marketing tərəfindən hazırlanmış veb sayt nümunələri. Korporativ sayt, e-ticarət, landing page. Saytınızı sifariş etmək üçün kataloqa baxın.',
     keywords: 'veb sayt sifarişi Bakı, sayt hazırlanması nümunə, korporativ sayt dizayn, e-ticarət saytı Azərbaycan, landing page hazırlanması, veb dizayner Bakı',
     ogType: 'website',

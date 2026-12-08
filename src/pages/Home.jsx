@@ -6,11 +6,12 @@ import { ArrowRight, CheckCircle, BarChart3, TrendingUp, Users, Target } from 'l
 import { aboutText, servicesList, partners } from '../data/content';
 import { getPartners, getServices } from '../firebase/api';
 import ParticleNetwork from '../components/ParticleNetwork';
+import { mergeServices, serviceHref } from '../data/serviceSeo';
 
 
 const Home = () => {
   const [firebasePartners, setFirebasePartners] = useState(partners);
-  const [firebaseServices, setFirebaseServices] = useState(servicesList);
+  const [firebaseServices, setFirebaseServices] = useState(() => mergeServices([], servicesList));
   useEffect(() => {
     getPartners().then(data => {
       if (data && data.length > 0) {
@@ -20,7 +21,7 @@ const Home = () => {
 
     getServices().then(data => {
       if (data && data.length > 0) {
-        setFirebaseServices(data.sort((a, b) => (a.order || 0) - (b.order || 0)));
+        setFirebaseServices(mergeServices(data, servicesList).sort((a, b) => (a.order || 0) - (b.order || 0)));
       }
     }).catch(err => console.error("Xidmətlər yüklənərkən xəta:", err));
   }, []);
@@ -126,7 +127,7 @@ const Home = () => {
                 
                 <div className="mt-4 pt-4 border-t border-white/10">
                   <Link 
-                    to={`/xidmetlerimiz/${service.slug}`}
+                    to={serviceHref(service.slug)}
                     className="flex items-center justify-between w-full text-white font-medium hover:text-blue-200 transition-colors"
                     aria-label={`${service.title} haqqında ətraflı`}
                   >

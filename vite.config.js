@@ -17,7 +17,9 @@ async function getDynamicRoutes() {
     '/xidmetlerimiz',
     '/paketler',
     '/kataloq',
-    '/blog'
+    '/blog',
+    '/smm-xidmeti',
+    '/xidmetlerimiz/seo-geo-xidmeti'
   ];
 
   try {
@@ -65,7 +67,7 @@ async function getDynamicRoutes() {
             .replace(/[^a-z0-9]+/g, '-')
             .replace(/(^-|-$)/g, '');
           
-          if (slug) {
+          if (slug && slug !== 'sosial-media-idareciliyi') {
             serviceRoutes.push('/xidmetlerimiz/' + slug);
             lastModByRoute['/xidmetlerimiz/' + slug] = d.updateTime;
           }

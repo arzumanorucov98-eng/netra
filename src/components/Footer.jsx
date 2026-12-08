@@ -19,6 +19,15 @@ const Footer = () => {
           <p className="text-gray-300 max-w-sm mt-4">{companyInfo.slogan}</p>
         </div>
 
+        <div className="flex flex-col items-center md:items-start space-y-3">
+          <h3 className="text-xl font-semibold">Xidmətlər</h3>
+          <Link to="/smm-xidmeti" className="text-gray-300 hover:text-white transition-colors">SMM xidməti</Link>
+          <Link to="/xidmetlerimiz/instagram-ve-facebook-reklamlari" className="text-gray-300 hover:text-white transition-colors">Target reklam</Link>
+          <Link to="/xidmetlerimiz/seo-geo-xidmeti" className="text-gray-300 hover:text-white transition-colors">SEO və GEO</Link>
+          <Link to="/xidmetlerimiz/veb-saytlarin-hazirlanmasi" className="text-gray-300 hover:text-white transition-colors">Veb sayt hazırlanması</Link>
+          <Link to="/paketler" className="text-gray-300 hover:text-white transition-colors">Paketlər və qiymətlər</Link>
+        </div>
+
         <div className="flex flex-col items-center md:items-start space-y-4">
           <h3 className="text-xl font-semibold">Əlaqə</h3>
           <div className="flex items-center space-x-3 text-gray-300">

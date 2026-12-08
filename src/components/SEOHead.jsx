@@ -114,7 +114,8 @@ const SEOHead = () => {
   // Bu komponent yalnız statik marşrutlar üçün default meta tag-ları təyin edir
   if (
     (path.startsWith('/blog/') && path !== '/blog') ||
-    (path.startsWith('/xidmetlerimiz/') && path !== '/xidmetlerimiz')
+    (path.startsWith('/xidmetlerimiz/') && path !== '/xidmetlerimiz') ||
+    path === '/smm-xidmeti'
   ) {
     return null;
   }
