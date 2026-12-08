@@ -34,7 +34,7 @@ const Home = () => {
       >
         <ParticleNetwork />
 
-        <div className="container mx-auto px-4 relative z-10 pt-32 pb-10 md:pt-44 md:pb-14 text-center">
+        <div className="container mx-auto px-4 relative z-10 pt-28 pb-8 md:pt-36 md:pb-10 text-center">
           <motion.h1
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
@@ -70,17 +70,12 @@ const Home = () => {
               Paketlər 200 AZN-dən
             </Link>
           </div>
-
-          <div className="mt-14 md:mt-16">
-            <div className="metal-text text-5xl md:text-6xl font-extrabold">5+</div>
-            <p className="mt-2 text-sm md:text-base font-medium text-slate-300">illik təcrübə ilə bizneslərin marketinqini idarə edirik</p>
-          </div>
         </div>
 
         {/* Müştərilərimiz: sonsuz sürüşən loqolar */}
         {displayPartners.length > 0 && (
-          <div className="relative z-10 pb-14 md:pb-20">
-            <p className="text-center text-xs uppercase tracking-[0.25em] text-slate-400 mb-6">Müştərilərimiz</p>
+          <div className="relative z-10 pb-10 md:pb-14">
+            <p className="text-center text-xs uppercase tracking-[0.25em] text-slate-400 mb-5">Müştərilərimiz</p>
             <div className="logo-marquee overflow-hidden">
               <div className="logo-marquee__track flex w-max gap-6 md:gap-8">
                 {[...displayPartners, ...displayPartners].map((p, i) => (
