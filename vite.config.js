@@ -149,10 +149,13 @@ export default defineConfig(async () => {
           renderAfterTime: 5000,
           timeout: 60000,
           // SEOHead/Helmet teqləri (canonical, schema, OG) səhifəyə yazılana qədər gözlə
-          pageHandler: async (page) => {
+          pageHandler: async (page, route) => {
             await page
               .waitForFunction(() => document.querySelectorAll('[data-rh]').length > 5, { timeout: 30000, polling: 200 })
-              .catch(() => console.warn('[prerender] Helmet tags did not appear in time'))
+              .catch(async () => {
+                const n = await page.evaluate(() => document.querySelectorAll('[data-rh]').length).catch(() => -1)
+                console.warn(`[prerender] Helmet tags did not appear in time: ${route} (data-rh=${n})`)
+              })
           },
           // Fon tablarında Chrome animasiya kadrlarını dayandırır və react-helmet-async
           // meta teqlərini yaza bilmir. Bu bayraqlar hər səhifənin tam render olunmasını təmin edir.
