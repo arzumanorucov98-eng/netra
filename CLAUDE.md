@@ -8,9 +8,12 @@ SMM və rəqəmsal marketinq agentliyinin saytı (Bakı). Dil: Azərbaycan dili.
 - Build zamanı `@prerenderer/rollup-plugin` (Puppeteer) bütün marşrutları statik HTML kimi render edir (`vite.config.js`)
 
 ## Deploy
-- `main`-ə push → GitHub Actions (`.github/workflows/deploy.yml`) → `npm run build` → FTP ilə Hostinger `public_html`
+- Domen Firebase Hosting-dədir (layihə `netra-csm`), Hostinger-də deyil
+- `main`-ə push → GitHub Actions (`.github/workflows/deploy.yml`) → `npm run build` → Firebase Hosting `live`
+- Secret: `FIREBASE_SERVICE_ACCOUNT_NETRA_CSM`; yoxdursa, build olur, amma deploy atlanır
+- Əl ilə: `npm run build && npx firebase-tools deploy --only hosting --project netra-csm`
 - Node 22 lazımdır (Puppeteer Node 18-də build-i sındırır)
-- Push-dan sonra Actions-da run-ın uğurlu olduğunu yoxla
+- `firebase.json`: `trailingSlash: false`, ona görə `/haqqimizda` → `dist/haqqimizda/index.html`
 
 ## SEO qaydaları
 - Statik səhifələrin title/description/keywords: `src/data/seoConfig.js`
