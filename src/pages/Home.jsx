@@ -2,9 +2,10 @@ import { useState, useEffect } from 'react';
 import { homeFaq } from '../data/faq';
 import { motion } from 'framer-motion';
 import { Link } from 'react-router-dom';
-import { ArrowRight, CheckCircle, BarChart3, TrendingUp, Users, Target, Award, Building2, Layers } from 'lucide-react';
+import { ArrowRight, CheckCircle, BarChart3, TrendingUp, Users, Target } from 'lucide-react';
 import { aboutText, servicesList, partners } from '../data/content';
 import { getPartners, getServices } from '../firebase/api';
+import ParticleNetwork from '../components/ParticleNetwork';
 
 
 const Home = () => {
@@ -29,85 +30,75 @@ const Home = () => {
     <div className="flex flex-col">
       <section
         aria-label="Əsas Banner"
-        className="relative w-full overflow-hidden bg-[#0a1640] text-slate-100"
+        className="relative w-full overflow-hidden bg-gradient-to-b from-secondary via-primary to-secondary text-slate-100"
       >
-        {/* Zərif fon: incə xətt şəbəkəsi, kənarlara doğru tündləşir */}
-        <div
-          className="absolute inset-0 opacity-[0.07]"
-          style={{ backgroundImage: 'linear-gradient(#cbd5e1 1px, transparent 1px), linear-gradient(90deg, #cbd5e1 1px, transparent 1px)', backgroundSize: '64px 64px' }}
-          aria-hidden="true"
-        />
-        <div className="absolute inset-0 bg-gradient-to-b from-transparent via-transparent to-[#0a1640]" aria-hidden="true" />
+        <ParticleNetwork />
 
-        <div className="container mx-auto px-4 relative z-10 pt-32 pb-16 md:pt-44 md:pb-24">
-          <motion.div
+        <div className="container mx-auto px-4 relative z-10 pt-32 pb-10 md:pt-44 md:pb-14 text-center">
+          <motion.h1
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6 }}
-            className="max-w-3xl mx-auto md:mx-0 text-center md:text-left"
+            transition={{ duration: 0.7 }}
+            className="text-4xl sm:text-5xl lg:text-7xl font-extrabold leading-[1.1] tracking-tight max-w-4xl mx-auto"
           >
-            <p className="text-[11px] md:text-sm font-medium uppercase tracking-[0.18em] md:tracking-[0.25em] text-slate-400 mb-6">
-              SMM və rəqəmsal marketinq agentliyi · Bakı
-            </p>
-            <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold leading-[1.1] tracking-tight text-white">
-              Sosial mediadan sizə müştəri gətiririk
-            </h1>
-            <p className="mt-6 text-base md:text-lg text-slate-300 leading-relaxed max-w-2xl mx-auto md:mx-0">
-              Kontent, reklam və satış strategiyasını tam olaraq biz idarə edirik. Siz yalnız gələn müraciətlərə cavab verirsiniz.
-            </p>
+            <span className="metal-text-soft">Sosial mediadan sizə </span>
+            <span className="metal-text">müştəri gətiririk</span>
+          </motion.h1>
 
-            <div className="mt-10 flex flex-col sm:flex-row gap-3 justify-center md:justify-start">
-              <a
-                href="https://wa.me/994519784946?text=Salam%2C%20biznesim%20%C3%BC%C3%A7%C3%BCn%20pulsuz%20konsultasiya%20almaq%20ist%C9%99yir%C9%99m"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center justify-center gap-2 rounded-md px-8 py-4 font-semibold text-[#0a1640] bg-gradient-to-b from-white via-slate-100 to-slate-300 border border-slate-300 shadow-[inset_0_1px_0_rgba(255,255,255,0.9),0_8px_24px_rgba(0,0,0,0.35)] hover:to-slate-200 transition-colors"
-              >
-                Pulsuz konsultasiya al <ArrowRight size={18} />
-              </a>
-              <Link
-                to="/paketler"
-                className="inline-flex items-center justify-center gap-2 rounded-md px-8 py-4 font-semibold text-slate-200 border border-slate-400/50 hover:border-slate-200 hover:text-white transition-colors"
-              >
-                Paketlər 200 AZN-dən
-              </Link>
-            </div>
-          </motion.div>
+          <motion.p
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.7, delay: 0.15 }}
+            className="mt-6 text-base md:text-lg text-slate-300 max-w-2xl mx-auto"
+          >
+            Kontent, reklam və satış strategiyasını tam olaraq biz idarə edirik. Siz yalnız gələn müraciətlərə cavab verirsiniz.
+          </motion.p>
 
-          <ul className="mt-14 md:mt-20 grid grid-cols-3 border-t border-slate-500/30 max-w-4xl mx-auto md:mx-0">
-            {[
-              { icon: Award, value: '5 il', label: 'bazarda təcrübə' },
-              { icon: Building2, value: `${displayPartners.length}+`, label: 'əməkdaşlıq edən şirkət' },
-              { icon: Layers, value: 'Tam xidmət', label: 'strategiyadan reklama qədər' },
-            ].map(({ icon: Icon, value, label }) => (
-              <li key={label} className="flex flex-col sm:flex-row items-center gap-2 sm:gap-4 py-5 px-1 sm:pr-6 sm:pl-0 text-center sm:text-left">
-                <Icon size={26} strokeWidth={1.5} className="text-slate-300 shrink-0" />
-                <div>
-                  <div className="text-base sm:text-lg font-semibold text-white whitespace-nowrap">{value}</div>
-                  <div className="text-xs sm:text-sm text-slate-400 leading-snug">{label}</div>
-                </div>
-              </li>
-            ))}
-          </ul>
+          <div className="mt-9 flex flex-col sm:flex-row gap-3 justify-center">
+            <a
+              href="https://wa.me/994519784946?text=Salam%2C%20biznesim%20%C3%BC%C3%A7%C3%BCn%20pulsuz%20konsultasiya%20almaq%20ist%C9%99yir%C9%99m"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center justify-center gap-2 rounded-md px-8 py-4 font-semibold text-secondary bg-gradient-to-b from-white via-slate-100 to-slate-300 border border-slate-300 shadow-[inset_0_1px_0_rgba(255,255,255,0.9),0_8px_24px_rgba(0,0,0,0.35)] hover:to-slate-200 transition-colors"
+            >
+              Pulsuz konsultasiya al <ArrowRight size={18} />
+            </a>
+            <Link
+              to="/paketler"
+              className="inline-flex items-center justify-center gap-2 rounded-md px-8 py-4 font-semibold text-slate-200 border border-slate-300/50 hover:border-slate-100 hover:text-white transition-colors"
+            >
+              Paketlər 200 AZN-dən
+            </Link>
+          </div>
+
+          <div className="mt-14 md:mt-16">
+            <div className="metal-text text-5xl md:text-6xl font-extrabold">5+</div>
+            <p className="mt-2 text-sm md:text-base font-medium text-slate-300">illik təcrübə ilə bizneslərin marketinqini idarə edirik</p>
+          </div>
         </div>
 
-        {/* Real partnyorlar */}
+        {/* Müştərilərimiz: sonsuz sürüşən loqolar */}
         {displayPartners.length > 0 && (
-          <div className="relative z-10 border-t border-slate-500/30">
-            <div className="container mx-auto px-4 py-6 flex flex-col md:flex-row items-center gap-4">
-              <span className="text-xs uppercase tracking-[0.25em] text-slate-400 shrink-0">Müştərilərimiz</span>
-              <div className="flex flex-wrap justify-center md:justify-start gap-3">
-                {displayPartners.slice(0, 8).map((p) => (
-                  <img
-                    key={p.name}
-                    src={p.logo}
-                    alt={p.name}
-                    title={p.name}
-                    width="44"
-                    height="44"
-                    loading="lazy"
-                    className="w-11 h-11 rounded-full object-cover bg-white ring-1 ring-slate-400/40 grayscale-[30%]"
-                  />
+          <div className="relative z-10 pb-14 md:pb-20">
+            <p className="text-center text-xs uppercase tracking-[0.25em] text-slate-400 mb-6">Müştərilərimiz</p>
+            <div className="logo-marquee overflow-hidden">
+              <div className="logo-marquee__track flex w-max gap-6 md:gap-8">
+                {[...displayPartners, ...displayPartners].map((p, i) => (
+                  <div
+                    key={`${p.name}-${i}`}
+                    className="shrink-0 rounded-full p-[3px] bg-gradient-to-br from-white via-slate-300 to-slate-500 shadow-lg"
+                    aria-hidden={i >= displayPartners.length ? 'true' : undefined}
+                  >
+                    <img
+                      src={p.logo}
+                      alt={i < displayPartners.length ? p.name : ''}
+                      title={p.name}
+                      width="88"
+                      height="88"
+                      loading="lazy"
+                      className="w-[72px] h-[72px] md:w-[88px] md:h-[88px] rounded-full object-cover bg-white"
+                    />
+                  </div>
                 ))}
               </div>
             </div>
