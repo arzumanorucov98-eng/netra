@@ -126,7 +126,7 @@ const SEOHead = () => {
   const breadcrumbSchema = getBreadcrumbSchema(path);
 
   return (
-    <Helmet>
+    <Helmet defer={false}>
       {/* Əsas Meta */}
       <html lang="az" />
       <title>{config.title}</title>

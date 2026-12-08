@@ -86,7 +86,7 @@ const Blog = () => {
 
   return (
     <>
-      <Helmet>
+      <Helmet defer={false}>
         <title>{pageTitle}</title>
         <meta name="description" content={pageDescription} />
         <meta name="keywords" content={pageKeywords} />

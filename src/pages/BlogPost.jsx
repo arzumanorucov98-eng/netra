@@ -148,7 +148,7 @@ const BlogPost = () => {
 
   return (
     <>
-      <Helmet>
+      <Helmet defer={false}>
         <title>{post.metaTitle || post.title + ' | Netra Marketing'}</title>
         <meta name="description" content={post.metaDescription || post.summary} />
         <meta name="keywords" content={post.tags ? post.tags.join(', ') : ''} />

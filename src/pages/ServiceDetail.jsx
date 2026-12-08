@@ -123,7 +123,7 @@ const ServiceDetail = () => {
 
   return (
     <>
-      <Helmet>
+      <Helmet defer={false}>
         <title>{service.metaTitle}</title>
         <meta name="description" content={service.metaDescription} />
         {service.keywords && <meta name="keywords" content={service.keywords} />}
