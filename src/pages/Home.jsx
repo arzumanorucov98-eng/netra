@@ -1,12 +1,10 @@
 import { useState, useEffect } from 'react';
 import { homeFaq } from '../data/faq';
 import { motion } from 'framer-motion';
-import { TypeAnimation } from 'react-type-animation';
 import { Link } from 'react-router-dom';
-import { ArrowRight, CheckCircle, BarChart3, TrendingUp, Users, Target } from 'lucide-react';
+import { ArrowRight, CheckCircle, BarChart3, TrendingUp, Users, Target, Award, Building2, Layers } from 'lucide-react';
 import { aboutText, servicesList, partners } from '../data/content';
 import { getPartners, getServices } from '../firebase/api';
-import HeroVisual from '../components/HeroVisual';
 
 
 const Home = () => {
@@ -31,85 +29,73 @@ const Home = () => {
     <div className="flex flex-col">
       <section
         aria-label="Əsas Banner"
-        className="relative w-full overflow-hidden bg-gradient-to-br from-[#0b1230] via-secondary to-primary text-white"
+        className="relative w-full overflow-hidden bg-[#0a1640] text-slate-100"
       >
-        {/* Dekorativ işıq ləkələri */}
-        <div className="absolute -top-32 -right-32 w-[28rem] h-[28rem] rounded-full bg-accent/30 blur-3xl" aria-hidden="true" />
-        <div className="absolute -bottom-40 -left-24 w-[24rem] h-[24rem] rounded-full bg-blue-400/20 blur-3xl" aria-hidden="true" />
+        {/* Zərif fon: incə xətt şəbəkəsi, kənarlara doğru tündləşir */}
+        <div
+          className="absolute inset-0 opacity-[0.07]"
+          style={{ backgroundImage: 'linear-gradient(#cbd5e1 1px, transparent 1px), linear-gradient(90deg, #cbd5e1 1px, transparent 1px)', backgroundSize: '64px 64px' }}
+          aria-hidden="true"
+        />
+        <div className="absolute inset-0 bg-gradient-to-b from-transparent via-transparent to-[#0a1640]" aria-hidden="true" />
 
-        <div className="container mx-auto px-4 relative z-10 pt-28 pb-16 md:pt-36 md:pb-24 grid md:grid-cols-2 gap-12 md:gap-8 items-center">
+        <div className="container mx-auto px-4 relative z-10 pt-32 pb-16 md:pt-44 md:pb-24">
           <motion.div
-            initial={{ opacity: 0, y: 30 }}
+            initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.7 }}
-            className="text-center md:text-left"
+            transition={{ duration: 0.6 }}
+            className="max-w-3xl mx-auto md:mx-0 text-center md:text-left"
           >
-            <div className="inline-flex items-center gap-2 bg-white/10 border border-white/20 rounded-full px-4 py-1.5 text-xs md:text-sm mb-5">
-              <span className="w-2 h-2 rounded-full bg-green-400 animate-pulse" />
-              Bakıda SMM və Rəqəmsal Marketinq Agentliyi
-            </div>
-            <h1 className="text-3xl sm:text-4xl lg:text-6xl font-extrabold leading-tight">
-              Sosial mediadan sizə{' '}
-              <span className="bg-gradient-to-r from-blue-300 to-cyan-300 bg-clip-text text-transparent">müştəri gətiririk</span>
+            <p className="text-[11px] md:text-sm font-medium uppercase tracking-[0.18em] md:tracking-[0.25em] text-slate-400 mb-6">
+              SMM və rəqəmsal marketinq agentliyi · Bakı
+            </p>
+            <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold leading-[1.1] tracking-tight text-white">
+              Sosial mediadan sizə müştəri gətiririk
             </h1>
-            <div className="mt-4 text-lg md:text-xl text-blue-100 min-h-[32px]" aria-hidden="true">
-              <TypeAnimation
-                sequence={[
-                  'Instagram və TikTok idarəçiliyi', 2000,
-                  'Target reklam — 200 AZN/ay-dan', 2000,
-                  'Reels, video çəkiliş və dizayn', 2000,
-                  'Satış gətirən veb saytlar', 2000,
-                ]}
-                wrapper="span"
-                speed={55}
-                repeat={Infinity}
-              />
-            </div>
-            <p className="mt-4 text-base md:text-lg text-blue-100/90 max-w-xl mx-auto md:mx-0">
-              Kontent, reklam və satış strategiyasını A-dan Z-yə biz idarə edirik — siz isə gələn müraciətlərə cavab verirsiniz.
+            <p className="mt-6 text-base md:text-lg text-slate-300 leading-relaxed max-w-2xl mx-auto md:mx-0">
+              Kontent, reklam və satış strategiyasını tam olaraq biz idarə edirik. Siz yalnız gələn müraciətlərə cavab verirsiniz.
             </p>
 
-            <div className="mt-8 flex flex-col sm:flex-row gap-3 justify-center md:justify-start">
+            <div className="mt-10 flex flex-col sm:flex-row gap-3 justify-center md:justify-start">
               <a
                 href="https://wa.me/994519784946?text=Salam%2C%20biznesim%20%C3%BC%C3%A7%C3%BCn%20pulsuz%20konsultasiya%20almaq%20ist%C9%99yir%C9%99m"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center justify-center gap-2 bg-green-500 hover:bg-green-600 text-white font-bold px-7 py-4 rounded-full shadow-lg shadow-green-900/30 transition-colors"
+                className="inline-flex items-center justify-center gap-2 rounded-md px-8 py-4 font-semibold text-[#0a1640] bg-gradient-to-b from-white via-slate-100 to-slate-300 border border-slate-300 shadow-[inset_0_1px_0_rgba(255,255,255,0.9),0_8px_24px_rgba(0,0,0,0.35)] hover:to-slate-200 transition-colors"
               >
                 Pulsuz konsultasiya al <ArrowRight size={18} />
               </a>
               <Link
                 to="/paketler"
-                className="inline-flex items-center justify-center gap-2 bg-white/10 hover:bg-white/20 border border-white/30 text-white font-semibold px-7 py-4 rounded-full transition-colors"
+                className="inline-flex items-center justify-center gap-2 rounded-md px-8 py-4 font-semibold text-slate-200 border border-slate-400/50 hover:border-slate-200 hover:text-white transition-colors"
               >
-                Paketlərə bax — 200 AZN-dən
+                Paketlər 200 AZN-dən
               </Link>
             </div>
-
-            <ul className="mt-8 grid grid-cols-3 gap-3 max-w-md mx-auto md:mx-0 text-left">
-              {[
-                ['5 il', 'təcrübə'],
-                [`${displayPartners.length}+`, 'əməkdaşlıq edən şirkət'],
-                ['A-dan Z-yə', 'tam idarəçilik'],
-              ].map(([v, l]) => (
-                <li key={l} className="bg-white/5 border border-white/10 rounded-xl p-3">
-                  <div className="text-base sm:text-lg md:text-xl font-extrabold whitespace-nowrap">{v}</div>
-                  <div className="text-[11px] md:text-xs text-blue-200 leading-snug">{l}</div>
-                </li>
-              ))}
-            </ul>
           </motion.div>
 
-          <div className="flex justify-center md:justify-end md:pr-10">
-            <HeroVisual />
-          </div>
+          <ul className="mt-14 md:mt-20 grid grid-cols-3 border-t border-slate-500/30 max-w-4xl mx-auto md:mx-0">
+            {[
+              { icon: Award, value: '5 il', label: 'bazarda təcrübə' },
+              { icon: Building2, value: `${displayPartners.length}+`, label: 'əməkdaşlıq edən şirkət' },
+              { icon: Layers, value: 'Tam xidmət', label: 'strategiyadan reklama qədər' },
+            ].map(({ icon: Icon, value, label }) => (
+              <li key={label} className="flex flex-col sm:flex-row items-center gap-2 sm:gap-4 py-5 px-1 sm:pr-6 sm:pl-0 text-center sm:text-left">
+                <Icon size={26} strokeWidth={1.5} className="text-slate-300 shrink-0" />
+                <div>
+                  <div className="text-base sm:text-lg font-semibold text-white whitespace-nowrap">{value}</div>
+                  <div className="text-xs sm:text-sm text-slate-400 leading-snug">{label}</div>
+                </div>
+              </li>
+            ))}
+          </ul>
         </div>
 
-        {/* Etibar zolağı: real partnyorlar */}
+        {/* Real partnyorlar */}
         {displayPartners.length > 0 && (
-          <div className="relative z-10 border-t border-white/10 bg-black/10">
-            <div className="container mx-auto px-4 py-5 flex flex-col md:flex-row items-center gap-4">
-              <span className="text-xs uppercase tracking-widest text-blue-200 shrink-0">Bizə etibar edənlər</span>
+          <div className="relative z-10 border-t border-slate-500/30">
+            <div className="container mx-auto px-4 py-6 flex flex-col md:flex-row items-center gap-4">
+              <span className="text-xs uppercase tracking-[0.25em] text-slate-400 shrink-0">Müştərilərimiz</span>
               <div className="flex flex-wrap justify-center md:justify-start gap-3">
                 {displayPartners.slice(0, 8).map((p) => (
                   <img
@@ -120,7 +106,7 @@ const Home = () => {
                     width="44"
                     height="44"
                     loading="lazy"
-                    className="w-11 h-11 rounded-full object-cover bg-white ring-2 ring-white/20"
+                    className="w-11 h-11 rounded-full object-cover bg-white ring-1 ring-slate-400/40 grayscale-[30%]"
                   />
                 ))}
               </div>
