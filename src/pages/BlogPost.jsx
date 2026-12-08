@@ -4,7 +4,7 @@ import { Helmet } from 'react-helmet-async';
 import { motion } from 'framer-motion';
 import { Calendar, Clock, ArrowLeft, Tag, ArrowRight } from 'lucide-react';
 import { getBlogPosts } from '../firebase/api';
-import { defaultBlogPosts } from '../data/blogData';
+import { defaultBlogPosts, blogCategories } from '../data/blogData';
 
 /**
  * Markdown məzmunundakı linkləri React Router <Link> komponentinə çevirən parser
@@ -257,7 +257,7 @@ const BlogPost = () => {
           
           <div className="flex items-center gap-4 text-sm text-gray-500 mb-4 flex-wrap">
             <Link 
-              to={`/blog/category/${post.category.toLowerCase()}`}
+              to={`/blog/category/${blogCategories.find(c => c.name === post.category)?.slug || post.category.toLowerCase().replace(/\s+/g, '-')}`}
               className="bg-blue-100 text-blue-700 px-3 py-1 rounded-full font-medium hover:bg-blue-200 transition-colors"
             >
               {post.category}

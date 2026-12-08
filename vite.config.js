@@ -4,6 +4,7 @@ import Prerender from '@prerenderer/rollup-plugin'
 import fs from 'node:fs'
 import path from 'node:path'
 import { seoConfig, SITE_URL } from './src/data/seoConfig.js'
+import { blogCategories } from './src/data/blogData.js'
 
 const lastModByRoute = {}
 let fetchedDynamicRoutes = false
@@ -43,7 +44,8 @@ async function getDynamicRoutes() {
         }
         
         const cat = d.fields.category?.stringValue;
-        if (cat) categories.add('/blog/category/' + cat.toLowerCase());
+        const catSlug = blogCategories.find((c) => c.name === cat)?.slug
+        if (catSlug && catSlug !== 'hamisi') categories.add('/blog/category/' + catSlug);
       });
     }
 
