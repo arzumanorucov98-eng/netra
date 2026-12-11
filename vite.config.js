@@ -5,6 +5,7 @@ import fs from 'node:fs'
 import path from 'node:path'
 import { seoConfig, SITE_URL } from './src/data/seoConfig.js'
 import { blogCategories } from './src/data/blogData.js'
+import { caseStudies } from './src/data/caseStudies.js'
 
 const lastModByRoute = {}
 let fetchedDynamicRoutes = false
@@ -19,7 +20,9 @@ async function getDynamicRoutes() {
     '/kataloq',
     '/blog',
     '/smm-xidmeti',
-    '/xidmetlerimiz/seo-geo-xidmeti'
+    '/xidmetlerimiz/seo-geo-xidmeti',
+    '/real-is-numuneleri',
+    ...caseStudies.map((c) => '/real-is-numuneleri/' + c.slug)
   ];
 
   try {

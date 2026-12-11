@@ -12,6 +12,8 @@ import Services from './pages/Services';
 import ServiceDetail from './pages/ServiceDetail';
 import Packages from './pages/Packages';
 import SmmService from './pages/SmmService';
+import CaseStudies from './pages/CaseStudies';
+import CaseStudy from './pages/CaseStudy';
 import Catalog from './pages/Catalog';
 import Blog from './pages/Blog';
 import BlogPost from './pages/BlogPost';
@@ -59,6 +61,8 @@ function App() {
                 <Route path="/xidmetlerimiz/:slug" element={<ServiceDetail />} />
                 <Route path="/paketler" element={<Packages />} />
                 <Route path="/smm-xidmeti" element={<SmmService />} />
+                <Route path="/real-is-numuneleri" element={<CaseStudies />} />
+                <Route path="/real-is-numuneleri/:slug" element={<CaseStudy />} />
                 <Route path="/kataloq" element={<Catalog />} />
                 <Route path="/blog" element={<Blog />} />
                 <Route path="/blog/category/:category" element={<Blog />} />

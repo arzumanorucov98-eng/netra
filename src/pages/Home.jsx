@@ -200,6 +200,9 @@ const Home = () => {
           <p className="text-gray-600 max-w-2xl mx-auto mb-14">
             Müxtəlif sahələrdən olan brendlər rəqəmsal inkişafını Netra Marketing-ə etibar edir.
           </p>
+          <Link to="/real-is-numuneleri" className="inline-flex items-center gap-2 -mt-8 mb-12 text-primary font-semibold underline underline-offset-4">
+            Onlar üçün nə etdiyimizə baxın <ArrowRight size={18} />
+          </Link>
           <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-5 md:gap-6 max-w-6xl mx-auto">
             {displayPartners.map((partner, index) => {
               const linkUrl = partner.link || partner.instagram;

@@ -115,7 +115,8 @@ const SEOHead = () => {
   if (
     (path.startsWith('/blog/') && path !== '/blog') ||
     (path.startsWith('/xidmetlerimiz/') && path !== '/xidmetlerimiz') ||
-    path === '/smm-xidmeti'
+    path === '/smm-xidmeti' ||
+    path.startsWith('/real-is-numuneleri')
   ) {
     return null;
   }

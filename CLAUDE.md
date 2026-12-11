@@ -30,6 +30,10 @@ SMM və rəqəmsal marketinq agentliyinin saytı (Bakı). Dil: Azərbaycan dili.
 - Xidmət SEO məzmunu (meta, uzun mətn, FAQ) kodda: `src/data/serviceSeo.js` — Firestore mətni qısadır, bu onun altında göstərilir
 - Firestore-da olmayan xidmətlər `extraServices`-dədir (məs. `seo-geo-xidmeti`); `mergeServices` hər iki mənbəni birləşdirir
 
+## İş nümunələri
+- `/real-is-numuneleri` və `/real-is-numuneleri/:slug`; data `src/data/caseStudies.js`, şəkillər `public/is-numuneleri/<slug>-N.jpg`
+- Yalnız müştərinin təsdiqlədiyi və ya ekran görüntüsündə görünən faktlar; göstəricilər tarixi ilə (`CASES_DATE`)
+
 ## Etmə
 - Gizli mətn, açar söz doldurma, saxta reyting/rəy schema-sı əlavə etmə (Google spam qaydaları)
 - `index.html`-ə səhifəyə xas canonical/OG/schema yazma: onları SEOHead idarə edir

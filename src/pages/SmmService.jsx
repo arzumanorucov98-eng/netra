@@ -262,6 +262,7 @@ const SmmService = () => {
             <h2 className="text-2xl md:text-3xl font-bold text-primary mb-5">Niyə SMM agentliyi?</h2>
             <div className="space-y-4 text-lg leading-relaxed">
               <p>Sosial mediada nəticə üçün bir neçə fərqli bacarıq lazımdır: strategiya, video çəkiliş, montaj, dizayn, mətn yazmaq və reklam idarəsi. Bir nəfərin bunların hamısını eyni səviyyədə etməsi çətindir. Agentlikdə hər işi öz mütəxəssisi görür.</p>
+              <p>Müxtəlif sahələrdə nə etdiyimizə <Link to="/real-is-numuneleri" className="text-primary font-semibold underline">real iş nümunələrimizdə</Link> baxa bilərsiniz.</p>
               <p>Öz SMM menecerinizi işə götürəndə maaşdan əlavə avadanlıq, proqramlar və reklam təcrübəsi məsələsi yaranır. Agentlik isə bunları artıq hazır sistem kimi təqdim edir. Netra Marketing 5 illik təcrübə ilə bu sistemi müxtəlif sahələrdəki bizneslər üçün qurur.</p>
             </div>
           </section>

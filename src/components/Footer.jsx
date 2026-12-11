@@ -26,6 +26,7 @@ const Footer = () => {
           <Link to="/xidmetlerimiz/seo-geo-xidmeti" className="text-gray-300 hover:text-white transition-colors">SEO və GEO</Link>
           <Link to="/xidmetlerimiz/veb-saytlarin-hazirlanmasi" className="text-gray-300 hover:text-white transition-colors">Veb sayt hazırlanması</Link>
           <Link to="/paketler" className="text-gray-300 hover:text-white transition-colors">Paketlər və qiymətlər</Link>
+          <Link to="/real-is-numuneleri" className="text-gray-300 hover:text-white transition-colors">Real iş nümunələri</Link>
         </div>
 
         <div className="flex flex-col items-center md:items-start space-y-4">
