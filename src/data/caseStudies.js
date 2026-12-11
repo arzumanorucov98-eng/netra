@@ -1,8 +1,7 @@
 /**
  * Real iş nümunələri (keyslər).
  * Məlumat mənbəyi: müştəri Instagram profillərinin ekran görüntüləri (11.12.2026).
- * Göstəricilər həmin tarixdəki vəziyyətdir; artım faizi və ya satış rəqəmi yalnız
- * müştəridən təsdiqli məlumat gələndə əlavə edilməlidir.
+ * Saytda izləyici/baxış sayları göstərilmir (sahibin istəyi).
  * Görüntülər: public/is-numuneleri/<slug>-N.jpg
  */
 
@@ -16,7 +15,7 @@ export const caseStudies = [
     industry: 'Təmizlik xidməti',
     logo: '/partners/cleaningexpress.jpg',
     title: 'Cleaning Express: təmizlik şirkəti üçün SMM, kampaniya dizaynı və video kontent',
-    metaDescription: 'Cleaning Express Service üçün Instagram idarəçiliyi: qiymət və kampaniya postları, iş prosesi videoları. 8 600+ izləyici, son 30 gündə 92 min+ baxış.',
+    metaDescription: 'Cleaning Express Service üçün Instagram idarəçiliyi: qiyməti açıq göstərən paket postları, mövsümi kampaniyalar, iş prosesi videoları və vahid brend üslubu.',
     services: ['SMM idarəçiliyi', 'Post dizaynı', 'Reels və video', 'Kampaniya kreativləri'],
     about: 'Cleaning Express Service Bakıda ev, ofis, restoran və fasad təmizliyi, divan təmizliyi və xalça yuma xidmətləri göstərən şirkətdir. Ofislər üçün aylıq və saatlıq təmizlik paketləri təklif edir, cleaningexpress.az saytı da var.',
     challenge: 'Təmizlik sahəsində rəqabət çox yüksəkdir və müştəri ilk növbədə iki şeyə baxır: qiymət aydındırmı və bu komandaya evimi etibar edə bilərəmmi? Ona görə kontent həm qiyməti açıq göstərməli, həm də işin necə görüldüyünü sübut etməli idi.',
@@ -27,12 +26,7 @@ export const caseStudies = [
       'Etibar üçün vurğulanan story bölmələri: Rəylər, Tövsiyə məktubu, İş prosesi, Xidmətlər.',
       'Vahid brend üslubu: göy-ağ rənglər, eyni formada komanda geyimi, tanınan post şablonları.',
     ],
-    metrics: [
-      { value: '8 609', label: 'izləyici' },
-      { value: '92,4 min', label: 'son 30 gündə baxış' },
-      { value: '171', label: 'paylaşım' },
-    ],
-    resultText: 'Hesab təsdiqlənmiş (mavi nişanlı) biznes profilidir. Profil mütəmadi paylaşımlarla aktiv saxlanılır, qiymət və kampaniya postları ilə birbaşa müraciətə yönəldilir.',
+    resultText: 'Səhifə mavi nişanlı, təsdiqlənmiş biznes profili kimi mütəmadi paylaşımlarla aktiv saxlanılır. Qiymət və kampaniya postları izləyicini birbaşa müraciətə yönəldir, iş prosesi videoları isə komandaya etibar yaradır.',
   },
   {
     slug: 'cicek-temizlik',
@@ -41,7 +35,7 @@ export const caseStudies = [
     industry: 'Təmizlik xidməti',
     logo: '/partners/cicek.jpg',
     title: 'Çiçək Təmizlik: kampaniya yönümlü SMM və diqqət çəkən Reels',
-    metaDescription: 'Çiçək Təmizlik Xidməti üçün Instagram idarəçiliyi: "Qonşunu gətir" kampaniyası, qiymət postları, əvvəl-sonra videolar. 7 900+ izləyici.',
+    metaDescription: 'Çiçək Təmizlik Xidməti üçün Instagram idarəçiliyi: "Qonşunu gətir" kampaniyası, qiymət postları, real obyektlərdən videolar və vahid vizual üslub.',
     services: ['SMM idarəçiliyi', 'Reels və video', 'Kampaniya ideyaları', 'Post dizaynı'],
     about: 'Çiçək Təmizlik Xidməti ev, divan və məkan təmizliyi ilə məşğul olur, ekoloji vasitələrlə işlədiyini vurğulayır. Instagram ilə yanaşı TikTok-da da fəaliyyət göstərir.',
     challenge: 'Təmizlik xidmətində müştəri tez qərar verir, amma çox seçimi var. Məqsəd fərqlənən, yadda qalan və müştərinin özünün dostlarına göndərəcəyi kontent yaratmaq idi.',
@@ -52,12 +46,7 @@ export const caseStudies = [
       'Real obyektlərdən videolar: Yuxu Lounge və Luxor restoranında görülən işlər, təmir sonrası təmizlik.',
       'Yaşıl korporativ geyim və vahid vizual üslub; Rəylər, Divan təmizliyi, Ev təmizliyi və Əməkdaşlıq story bölmələri.',
     ],
-    metrics: [
-      { value: '7 982', label: 'izləyici' },
-      { value: '13,9 min', label: 'son 30 gündə baxış' },
-      { value: '45', label: 'paylaşım' },
-    ],
-    resultText: '45 paylaşımla 7 900-dən çox izləyiciyə çatan profil. Kontentin əsas hissəsi kampaniya və qiymət təklifləri üzərində qurulub ki, izləyici birbaşa WhatsApp-a yazsın.',
+    resultText: 'Səhifə kampaniya və qiymət təklifləri üzərində qurulub ki, izləyici birbaşa WhatsApp-a yazsın. Tövsiyə kampaniyası mövcud müştərilərin yeni müştəri gətirməsinə şərait yaradır.',
   },
   {
     slug: 'lux-cleaner',
@@ -66,7 +55,7 @@ export const caseStudies = [
     industry: 'Təmizlik xidməti',
     logo: '/partners/luxcleaner.jpg',
     title: 'Lux Cleaner: ev, ofis, maşın və divan təmizliyi üçün SMM və video',
-    metaDescription: 'Lux Cleaner üçün Instagram idarəçiliyi: əvvəl-sonra videolar, divan təmizliyi Reels-ləri, qiymət postları. Son 30 gündə 26 min+ baxış.',
+    metaDescription: 'Lux Cleaner üçün Instagram idarəçiliyi: əvvəl-sonra videolar, divan və dərin təmizlik Reels-ləri, qiymət postları.',
     services: ['SMM idarəçiliyi', 'Reels və video', 'Post dizaynı'],
     about: 'Lux Cleaner ev, ofis, maşın və divan təmizliyi, dərin və peşəkar təmizlik xidmətləri göstərir. Avtomobil salonu, kimyəvi təmizlik və təmir sonrası təmizlik də xidmətləri arasındadır.',
     challenge: 'Divan və dərin təmizlik xidmətində ən güclü arqument nəticənin özüdür. Kontentin əsas işi "əvvəl və sonra" fərqini izləyiciyə inandırıcı göstərmək idi.',
@@ -76,12 +65,7 @@ export const caseStudies = [
       'Dərin təmizlik, təmir sonrası təmizlik və komanda haqqında videolar ("Peşəkar komanda").',
       'Xidmətlərə görə ayrılmış story bölmələri: avtomobil, kimyəvi təmizlik, təmir sonrası.',
     ],
-    metrics: [
-      { value: '3 289', label: 'izləyici' },
-      { value: '26,4 min', label: 'son 30 gündə baxış' },
-      { value: '22', label: 'paylaşım' },
-    ],
-    resultText: 'Cəmi 22 paylaşımla son 30 gündə 26 mindən çox baxış: kontentin baxışı izləyici sayından qat-qat çoxdur, yəni videolar yeni auditoriyaya çatır.',
+    resultText: 'Əvvəl-sonra formatlı videolar xidmətin nəticəsini sözsüz göstərir və səhifəni yeni auditoriyaya çatdırır. Qiymət postları isə marağı dərhal müraciətə çevirir.',
   },
   {
     slug: 'xezer-stone',
@@ -90,7 +74,7 @@ export const caseStudies = [
     industry: 'Tikinti və təmir',
     logo: '/partners/xezerstone.jpg',
     title: 'Xəzər Stone: tikinti və təmir şirkəti üçün premium vizual SMM',
-    metaDescription: 'Xəzər Stone üçün Instagram idarəçiliyi: layihə videoları, standart, komfort və premium təmir qiymətləri. Bir videoda 71 min+ baxış.',
+    metaDescription: 'Xəzər Stone üçün Instagram idarəçiliyi: premium vizual üslub, layihə videoları, standart, komfort və premium təmir qiymətləri haqqında Reels.',
     services: ['SMM idarəçiliyi', 'Reels və video', 'Post dizaynı', 'Brend üslubu'],
     about: 'Xəzər Stone təmir, tikinti və dizayn şirkətidir: mənzil və villa təmiri, obyekt və tikinti işləri görür.',
     challenge: 'Təmirdə müştəri böyük məbləğ xərcləyir və iki sualın cavabını axtarır: "Nəticə necə görünəcək?" və "Nə qədər başa gələcək?". Kontent hər iki suala cavab verməli və şirkəti premium seqmentdə göstərməli idi.',
@@ -100,12 +84,7 @@ export const caseStudies = [
       'Qiymət seqmentlərinə görə videolar: "Standart təmirin qiymətinə bax", "Komfort təmirin qiymətinə bax", "Premium təmirin qiymətinə baxın".',
       'Təmir prosesi, layihələr və rəylər üçün ayrıca story bölmələri.',
     ],
-    metrics: [
-      { value: '71,9 min', label: 'ən çox izlənən videoda baxış' },
-      { value: '19,7 min', label: 'son 30 gündə baxış' },
-      { value: '932', label: 'izləyici' },
-    ],
-    resultText: '"Komfort təmirin qiymətinə bax" videosu 71,9 min, "Premium təmirin qiymətinə baxın" isə 36,1 min baxış toplayıb. Qiymət haqqında açıq danışan videolar ən yüksək marağı yaradır.',
+    resultText: 'Qiymət haqqında açıq danışan videolar səhifədə ən yüksək marağı yaradan kontentə çevrilib. Vahid premium üslub isə şirkəti yüksək seqmentdə təqdim edir.',
   },
   {
     slug: 'terlanoglu-insaat',
@@ -114,7 +93,7 @@ export const caseStudies = [
     industry: 'Memarlıq və tikinti',
     logo: '/partners/kerimterlanoglu.jpg',
     title: 'Tərlanoğlu İnşaat: memarlıq və tikinti bürosu üçün SMM',
-    metaDescription: 'Tərlanoğlu İnşaat üçün Instagram idarəçiliyi: layihə təqdimatları, interyer dizaynı, təmir xərcləri haqqında videolar. Son 30 gündə 121 min+ baxış.',
+    metaDescription: 'Tərlanoğlu İnşaat üçün Instagram idarəçiliyi: layihə təqdimatları, interyer dizaynı nümunələri, təmir xərclərini izah edən videolar.',
     services: ['SMM idarəçiliyi', 'Reels və video', 'Post dizaynı'],
     about: 'Tərlanoğlu İnşaat memarlıq (eskiz, işçi və mühəndis layihələri), interyer, eksteryer və landşaft dizaynı, tikinti-təmir, müəllif nəzarəti və mebel istehsalı ilə məşğul olan inşaat şirkətidir.',
     challenge: 'Memarlıq və tikinti xidməti mürəkkəbdir: müştəriyə həm böyük layihələrin həcmini, həm də onun öz evinə uyğun qiyməti göstərmək lazımdır.',
@@ -125,12 +104,7 @@ export const caseStudies = [
       'İnteryer dizayn nümunələri: neoklassik yataq otağı, qız uşağı üçün yataq otağı; əvvəl-sonra layihələr.',
       'Sahəni tənqidi gözlə izah edən mövzular: "Təmir şirkətlərinin ən böyük oyunu".',
     ],
-    metrics: [
-      { value: '121,1 min', label: 'son 30 gündə baxış' },
-      { value: '679', label: 'izləyici' },
-      { value: '57', label: 'paylaşım' },
-    ],
-    resultText: '679 izləyiciyə malik profil son 30 gündə 121 mindən çox baxış toplayıb: kontent əsasən izləyici olmayan yeni insanlara çatır.',
+    resultText: 'Böyük layihələr və təmir xərclərini izah edən videolar sayəsində səhifə əsasən hələ izləyici olmayan yeni insanlara çatır və şirkəti sahənin bilicisi kimi təqdim edir.',
   },
   {
     slug: 'arv-doors',
@@ -139,7 +113,7 @@ export const caseStudies = [
     industry: 'Avtomatik qapılar və şlaqbaumlar',
     logo: '/partners/arvdoors.jpg',
     title: 'ARV Doors: avtomatik qapı və şlaqbaum şirkəti üçün video SMM',
-    metaDescription: 'ARV Doors üçün Instagram idarəçiliyi: jalüz qapı videoları, məhsul təqdimatları, insanlı Reels. Bir videoda 32 min+ baxış.',
+    metaDescription: 'ARV Doors üçün Instagram idarəçiliyi: jalüz qapı və şlaqbaum videoları, Abler alətlərinin təqdimatı, insanlı Reels.',
     services: ['SMM idarəçiliyi', 'Reels və video', 'Məhsul çəkilişi'],
     about: 'ARV Doors jalüz qapılar, avtomatik qapılar və şlaqbaumlar satır, peşəkar quraşdırma və texniki dəstək göstərir. Abler alətlərini də təqdim edir.',
     challenge: 'Texniki məhsul satan səhifələr çox vaxt quru kataloqa çevrilir. Məqsəd məhsulu canlı göstərmək və səhifəyə insan siması qatmaq idi.',
@@ -149,12 +123,7 @@ export const caseStudies = [
       'İnsanlı Reels: təqdimatçı və ustaların kamerada danışdığı videolar.',
       'İş prosesi, aksesuarlar və rəylər üçün story bölmələri.',
     ],
-    metrics: [
-      { value: '32,5 min', label: 'ən çox izlənən videoda baxış' },
-      { value: '844', label: 'izləyici' },
-      { value: '52', label: 'paylaşım' },
-    ],
-    resultText: 'Jalüz qapı videoları 32,5 min və 13,4 min, alət təqdimatı isə 18,1 min baxış toplayıb. Məhsulun işini göstərən qısa videolar ən yaxşı nəticə verir.',
+    resultText: 'Məhsulun necə işlədiyini göstərən qısa videolar səhifədə ən yaxşı nəticə verən kontentə çevrilib, insanlı Reels isə texniki məhsula canlı sima qatır.',
   },
   {
     slug: 'mehecceraz',
@@ -163,7 +132,7 @@ export const caseStudies = [
     industry: 'Məhəccər sistemləri',
     logo: '/partners/mehecceraz.jpg',
     title: 'Məhəccər.az: şüşə və alüminium məhəccər şirkəti üçün SMM və dizayn',
-    metaDescription: 'Məhəccər.az üçün Instagram idarəçiliyi: məhəccər modelləri, layihə videoları, brend dizaynı. Bir videoda 23 min+ baxış.',
+    metaDescription: 'Məhəccər.az üçün Instagram idarəçiliyi: məhəccər model seriyaları, real layihə videoları, vahid brend dizaynı.',
     services: ['SMM idarəçiliyi', 'Post dizaynı', 'Reels və video', 'Brend üslubu'],
     about: 'Məhəccər.az şüşə və alüminium məhəccər sistemləri, duş kabinləri və cam balkonlar üzrə ixtisaslaşıb. Dizayn və quraşdırma xidməti göstərir, Bakı daxili çatdırılma və quraşdırma pulsuzdur.',
     challenge: 'Məhəccər alıcısı vizual düşünür: məhsulun öz məkanında necə görünəcəyini görmək istəyir. Kontent müxtəlif məkanlara uyğun modelləri göstərməli və etibar yaratmalı idi.',
@@ -174,12 +143,7 @@ export const caseStudies = [
       'Məkana uyğun seçim mövzuları: "Məkanınıza uyğun məhəccər seçimi", "Zövqünüzə uyğun məhəccərlər".',
       'Duş kabin, dəmir məhəccər və rəylər üçün story bölmələri.',
     ],
-    metrics: [
-      { value: '23,7 min', label: 'ən çox izlənən videoda baxış' },
-      { value: '728', label: 'izləyici' },
-      { value: '22', label: 'paylaşım' },
-    ],
-    resultText: '22 paylaşımdan bir neçəsi 10 mindən çox baxış toplayıb: "Baconka məhəccər" 23,7 min, "Zövqünüzə uyğun məhəccərlər" 13,4 min, "Pilləkəniniz üçün şüşəli məhəccərlər" 11,7 min.',
+    resultText: 'Müxtəlif məkanlara uyğun model videoları alıcıya məhsulun öz evində necə görünəcəyini təsəvvür etməyə kömək edir. Mayak Residence kimi real layihələr etibarı gücləndirir.',
   },
   {
     slug: 'dr-konul-necefli',
@@ -188,7 +152,7 @@ export const caseStudies = [
     industry: 'Tibb — nevrologiya',
     logo: '/partners/konulnecefli.jpg',
     title: 'Dr. Könül Nəcəfli: həkim üçün ekspert kontent və şəxsi brend',
-    metaDescription: 'Nevroloq Dr. Könül Nəcəfli üçün Instagram idarəçiliyi: maarifləndirici ekspert videoları, şəxsi brend. Videolarda 20 min+ baxış.',
+    metaDescription: 'Nevroloq Dr. Könül Nəcəfli üçün Instagram idarəçiliyi: maarifləndirici ekspert videoları və şəxsi brend.',
     services: ['Şəxsi brend', 'Ekspert videoları', 'SMM idarəçiliyi'],
     about: 'Dr. Könül Nəcəfli nevroloqdur: nevroz, panik atak, baş ağrıları, Parkinson və epilepsiya müalicəsi ilə məşğul olur, Bakıda Nərgiz klinikasında qəbul edir.',
     challenge: 'Tibbdə pasiyent həkimi seçməzdən əvvəl ona etibar etmək istəyir. Reklamdan çox, həkimin biliyini və yanaşmasını göstərən maarifləndirici kontent lazım idi.',
@@ -198,12 +162,7 @@ export const caseStudies = [
       'Tibbi mövzulara uyğun sakit, etibar yaradan vizual üslub.',
       'Story bölmələri: Geri dönüşlər, Portfolio, Məlumat, Xəstəliklər.',
     ],
-    metrics: [
-      { value: '20,9 min', label: 'ən çox izlənən videoda baxış' },
-      { value: '897', label: 'izləyici' },
-      { value: '25', label: 'paylaşım' },
-    ],
-    resultText: '"Panik atak və nəfəs darlığı" videosu 20,9 min, "Baş gicəllənməsi və MRT" isə 16,7 min baxış toplayıb. İnsanların həqiqətən axtardığı suallara cavab verən ekspert videoları ən geniş auditoriyaya çatır.',
+    resultText: 'Pasiyentlərin həqiqətən axtardığı suallara cavab verən ekspert videoları ən geniş auditoriyaya çatır və həkimə etibarı reklamdan daha güclü formalaşdırır.',
   },
   {
     slug: 'lumi',
@@ -212,7 +171,7 @@ export const caseStudies = [
     industry: 'Uşaq geyimləri mağazası',
     logo: null,
     title: 'LUMI: uşaq geyimləri mağazası üçün Instagram səhifəsinin sıfırdan qurulması',
-    metaDescription: 'LUMI uşaq geyimləri mağazası üçün Instagram səhifəsinin qurulması: brend üslubu, endirim kampaniyaları, məhsul postları və Reels.',
+    metaDescription: 'LUMI uşaq geyimləri mağazası üçün Instagram səhifəsinin sıfırdan qurulması: brend üslubu, endirim kampaniyaları, məhsul postları və Reels.',
     services: ['Brend quruculuğu', 'Post dizaynı', 'Reels və video'],
     about: 'LUMI Bakıda körpə və uşaq geyimləri mağazasıdır: qız və oğlan uşaqları üçün geyim, ayaqqabı və aksesuarlar satır, bütün bölgələrə çatdırılma edir.',
     challenge: 'Yeni açılan mağaza üçün Instagram səhifəsi ilk gündən peşəkar görünməli, məhsulları və kampaniyaları aydın təqdim etməli idi.',
@@ -222,11 +181,7 @@ export const caseStudies = [
       'Məhsul postları: "Çəhrayı atlaz don", "Nano don" və uşaq modelləri ilə çəkilişlər.',
       'Reels və interaktiv postlar ("1, yoxsa 2?").',
     ],
-    metrics: [
-      { value: '23', label: 'hazırlanmış paylaşım' },
-      { value: '1,2 min', label: 'son 30 gündə baxış' },
-    ],
-    resultText: 'Səhifə yeni qurulub: brend üslubu və ilk kampaniya paylaşımları hazırdır, auditoriya toplanması davam edir.',
+    resultText: 'Səhifə yeni qurulub: brend üslubu, highlight bölmələri və ilk kampaniya paylaşımları hazırdır.',
   },
 ];
 

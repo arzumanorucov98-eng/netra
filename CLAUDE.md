@@ -32,7 +32,9 @@ SMM və rəqəmsal marketinq agentliyinin saytı (Bakı). Dil: Azərbaycan dili.
 
 ## İş nümunələri
 - `/real-is-numuneleri` və `/real-is-numuneleri/:slug`; data `src/data/caseStudies.js`, şəkillər `public/is-numuneleri/<slug>-N.jpg`
-- Yalnız müştərinin təsdiqlədiyi və ya ekran görüntüsündə görünən faktlar; göstəricilər tarixi ilə (`CASES_DATE`)
+- Yalnız müştərinin təsdiqlədiyi və ya ekran görüntüsündə görünən faktlar
+- İzləyici və baxış saylarını mətndə yazma (sahibin istəyi)
+- Kart şəkilləri `<slug>-card.jpg`: sol brend paneli + Instagram ekran görüntüsü; ana səhifədə `CaseCarousel` loqoların altında
 
 ## Etmə
 - Gizli mətn, açar söz doldurma, saxta reyting/rəy schema-sı əlavə etmə (Google spam qaydaları)

@@ -1,7 +1,7 @@
 import { Link, useParams } from 'react-router-dom';
 import { Helmet } from 'react-helmet-async';
 import { ArrowRight, Instagram } from 'lucide-react';
-import { caseStudies, getCaseBySlug, caseImages, CASES_DATE } from '../data/caseStudies';
+import { caseStudies, getCaseBySlug, caseImages } from '../data/caseStudies';
 import ParticleNetwork from '../components/ParticleNetwork';
 import { CaseCard } from '../components/CaseCarousel';
 
@@ -106,16 +106,6 @@ const CaseStudy = () => {
               ))}
             </dl>
 
-            {/* Göstəricilər */}
-            <div className={`mt-6 grid ${c.metrics.length > 2 ? 'grid-cols-3' : 'grid-cols-2'} gap-2 md:gap-4`}>
-              {c.metrics.map((m) => (
-                <div key={m.label} className="rounded-xl border border-slate-400/25 bg-white/[0.03] p-3 md:p-5 text-center">
-                  <div className="metal-text text-lg md:text-3xl font-extrabold whitespace-nowrap">{m.value}</div>
-                  <div className="text-[11px] md:text-sm text-slate-400 mt-1 leading-snug">{m.label}</div>
-                </div>
-              ))}
-            </div>
-            <p className="text-xs text-slate-500 mt-2">Instagram göstəriciləri, {CASES_DATE} tarixinə.</p>
 
             <div className="mt-10 space-y-10 text-base md:text-lg leading-relaxed">
               <section>
