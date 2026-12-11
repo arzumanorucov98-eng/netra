@@ -1,6 +1,6 @@
 import { Link, useParams } from 'react-router-dom';
 import { Helmet } from 'react-helmet-async';
-import { ArrowRight, Instagram } from 'lucide-react';
+import { ArrowRight } from 'lucide-react';
 import { caseStudies, getCaseBySlug, caseImages } from '../data/caseStudies';
 import ParticleNetwork from '../components/ParticleNetwork';
 import { CaseCard } from '../components/CaseCarousel';
@@ -156,14 +156,6 @@ const CaseStudy = () => {
             </div>
             <p className="mt-6 text-sm">
               <Link to="/real-is-numuneleri" className="text-white underline underline-offset-4">Bütün real iş nümunələri</Link>
-              {c.instagram && (
-                <>
-                  {' · '}
-                  <a href={`https://www.instagram.com/${c.instagram}/`} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 text-white underline underline-offset-4">
-                    <Instagram size={14} /> @{c.instagram}
-                  </a>
-                </>
-              )}
             </p>
           </article>
 

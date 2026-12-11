@@ -7,6 +7,7 @@ import { aboutText, servicesList, partners } from '../data/content';
 import { getPartners, getServices } from '../firebase/api';
 import ParticleNetwork from '../components/ParticleNetwork';
 import CaseCarousel from '../components/CaseCarousel';
+import { enrichPartners } from '../data/partnerLinks';
 import { mergeServices, serviceHref } from '../data/serviceSeo';
 
 
@@ -27,7 +28,7 @@ const Home = () => {
     }).catch(err => console.error("Xidmətlər yüklənərkən xəta:", err));
   }, []);
 
-  const displayPartners = firebasePartners.length > 0 ? firebasePartners : partners;
+  const displayPartners = enrichPartners(firebasePartners.length > 0 ? firebasePartners : partners);
   return (
     <div className="flex flex-col">
       <section
@@ -81,10 +82,15 @@ const Home = () => {
             <div className="logo-marquee overflow-hidden">
               <div className="logo-marquee__track flex w-max gap-6 md:gap-8">
                 {[...displayPartners, ...displayPartners].map((p, i) => (
-                  <div
+                  <a
                     key={`${p.name}-${i}`}
-                    className="shrink-0 rounded-full p-[3px] bg-gradient-to-br from-white via-slate-300 to-slate-500 shadow-lg"
+                    href={p.instagram && p.instagram !== '#' ? p.instagram : undefined}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    tabIndex={i >= displayPartners.length ? -1 : undefined}
+                    className="shrink-0 rounded-full p-[3px] bg-gradient-to-br from-white via-slate-300 to-slate-500 shadow-lg hover:scale-105 transition-transform"
                     aria-hidden={i >= displayPartners.length ? 'true' : undefined}
+                    aria-label={i < displayPartners.length ? `${p.name} Instagram səhifəsi` : undefined}
                   >
                     <img
                       src={p.logo}
@@ -95,7 +101,7 @@ const Home = () => {
                       loading="lazy"
                       className="w-[72px] h-[72px] md:w-[88px] md:h-[88px] rounded-full object-cover bg-white"
                     />
-                  </div>
+                  </a>
                 ))}
               </div>
             </div>
@@ -211,18 +217,21 @@ const Home = () => {
               const linkUrl = partner.link || partner.instagram;
               const hasLink = linkUrl && linkUrl !== "#";
               return (
-              <motion.a
+              <motion.div
                 key={index}
-                href={hasLink ? linkUrl : undefined}
-                target={hasLink ? "_blank" : undefined}
-                rel={hasLink ? "noopener noreferrer" : undefined}
                 initial={{ opacity: 0, y: 20 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ duration: 0.5, delay: index * 0.08 }}
-                className={`group bg-white rounded-2xl border border-gray-100 shadow-sm hover:shadow-xl hover:border-primary/30 hover:-translate-y-1.5 transition-all duration-300 p-6 flex flex-col items-center ${hasLink ? 'cursor-pointer' : 'cursor-default'}`}
+                className={`group bg-white rounded-2xl border border-gray-100 shadow-sm hover:shadow-xl hover:border-primary/30 hover:-translate-y-1.5 transition-all duration-300 p-6 flex flex-col items-center`}
               >
-                <div className="w-24 h-24 md:w-28 md:h-28 rounded-full overflow-hidden ring-4 ring-gray-50 group-hover:ring-primary/20 transition-all duration-300 bg-white mb-4">
+                <a
+                  href={hasLink ? linkUrl : undefined}
+                  target={hasLink ? "_blank" : undefined}
+                  rel={hasLink ? "noopener noreferrer" : undefined}
+                  aria-label={hasLink ? `${partner.name} Instagram səhifəsi` : undefined}
+                  className={`block w-24 h-24 md:w-28 md:h-28 rounded-full overflow-hidden ring-4 ring-gray-50 group-hover:ring-primary/20 transition-all duration-300 bg-white mb-4 ${hasLink ? 'cursor-pointer' : 'cursor-default'}`}
+                >
                   {partner.logo && (
                     <img
                       src={partner.logo}
@@ -235,12 +244,12 @@ const Home = () => {
                       onError={(e) => e.target.style.opacity = 0}
                     />
                   )}
-                </div>
+                </a>
                 <h3 className="text-sm md:text-base font-semibold text-gray-800 leading-tight">{partner.name}</h3>
                 {partner.category && (
                   <p className="text-xs text-gray-500 mt-1">{partner.category}</p>
                 )}
-              </motion.a>
+              </motion.div>
               );
             })}
           </div>

@@ -169,7 +169,7 @@ export const caseStudies = [
     name: 'LUMI — Uşaq Geyimləri',
     instagram: null,
     industry: 'Uşaq geyimləri mağazası',
-    logo: null,
+    logo: '/partners/lumi.jpg',
     title: 'LUMI: uşaq geyimləri mağazası üçün Instagram səhifəsinin sıfırdan qurulması',
     metaDescription: 'LUMI uşaq geyimləri mağazası üçün Instagram səhifəsinin sıfırdan qurulması: brend üslubu, endirim kampaniyaları, məhsul postları və Reels.',
     services: ['Brend quruculuğu', 'Post dizaynı', 'Reels və video'],
