@@ -9,12 +9,12 @@ export const CaseCard = ({ c, className = '' }) => (
     to={`/real-is-numuneleri/${c.slug}`}
     className={`group block rounded-2xl overflow-hidden border border-slate-400/25 bg-[#0b1640] hover:border-slate-200/60 transition-colors ${className}`}
   >
-    <div className="aspect-[9/10] overflow-hidden">
+    <div className="aspect-[720/936] overflow-hidden">
       <img
         src={`/is-numuneleri/${c.slug}-card.jpg`}
         alt={`${c.name} — Netra Marketing SMM işi`}
         width="720"
-        height="800"
+        height="936"
         loading="lazy"
         className="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-500"
       />

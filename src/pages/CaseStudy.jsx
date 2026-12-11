@@ -87,7 +87,7 @@ const CaseStudy = () => {
               src={card}
               alt={`${c.name} Instagram səhifəsi — Netra Marketing işi`}
               width="720"
-              height="800"
+              height="936"
               className="mt-8 w-full max-w-md rounded-2xl border border-slate-400/25"
             />
 
