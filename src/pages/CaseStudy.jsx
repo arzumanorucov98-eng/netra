@@ -1,9 +1,20 @@
 import { Link, useParams } from 'react-router-dom';
 import { Helmet } from 'react-helmet-async';
-import { ArrowLeft, ArrowRight, Check, Instagram } from 'lucide-react';
+import { ArrowRight, Instagram } from 'lucide-react';
 import { caseStudies, getCaseBySlug, caseImages, CASES_DATE } from '../data/caseStudies';
+import ParticleNetwork from '../components/ParticleNetwork';
+import { CaseCard } from '../components/CaseCarousel';
 
 const SITE = 'https://netramarketing.az';
+const WA = 'https://wa.me/994519784946?text=Salam%2C%20i%C5%9F%20n%C3%BCmun%C9%99l%C9%99rinizi%20g%C3%B6rd%C3%BCm%2C%20m%C9%99lumat%20almaq%20ist%C9%99yir%C9%99m';
+
+/** İki tonlu başlıq: birinci söz(lər) ağ, qalanı gümüşü */
+const TwoTone = ({ a, b, className = '' }) => (
+  <h2 className={`font-extrabold leading-tight ${className}`}>
+    <span className="text-white">{a} </span>
+    <span className="metal-text">{b}</span>
+  </h2>
+);
 
 const CaseStudy = () => {
   const { slug } = useParams();
@@ -11,40 +22,42 @@ const CaseStudy = () => {
 
   if (!c) {
     return (
-      <div className="py-24 bg-light min-h-screen text-center">
+      <div className="py-24 bg-secondary min-h-screen text-center text-white">
         <Helmet defer={false}>
           <title>İş nümunəsi tapılmadı | Netra Marketing</title>
           <meta name="robots" content="noindex, follow" />
         </Helmet>
-        <h1 className="text-3xl font-bold text-primary mb-4">İş nümunəsi tapılmadı</h1>
-        <Link to="/real-is-numuneleri" className="text-primary font-semibold underline">Bütün iş nümunələrinə qayıt</Link>
+        <h1 className="text-3xl font-bold mb-4">İş nümunəsi tapılmadı</h1>
+        <Link to="/real-is-numuneleri" className="underline">Bütün iş nümunələrinə qayıt</Link>
       </div>
     );
   }
 
   const url = `${SITE}/real-is-numuneleri/${c.slug}`;
-  const images = caseImages(c.slug);
+  const card = `/is-numuneleri/${c.slug}-card.jpg`;
+  const shots = caseImages(c.slug).slice(1);
   const others = caseStudies.filter((x) => x.slug !== c.slug).slice(0, 3);
-  const pageTitle = `${c.title} | Netra Marketing`;
+  const [titleA, ...titleRest] = c.title.split(':');
+  const titleB = titleRest.join(':').trim();
 
   return (
     <>
       <Helmet defer={false}>
-        <title>{pageTitle}</title>
+        <title>{`${c.title} | Netra Marketing`}</title>
         <meta name="description" content={c.metaDescription} />
         <link rel="canonical" href={url} />
         <meta property="og:title" content={c.title} />
         <meta property="og:description" content={c.metaDescription} />
         <meta property="og:url" content={url} />
         <meta property="og:type" content="article" />
-        <meta property="og:image" content={`${SITE}${images[0]}`} />
+        <meta property="og:image" content={`${SITE}${card}`} />
         <script type="application/ld+json">{JSON.stringify({
           '@context': 'https://schema.org',
           '@type': 'Article',
           headline: c.title,
           description: c.metaDescription,
           url,
-          image: images.map((i) => `${SITE}${i}`),
+          image: [`${SITE}${card}`, ...caseImages(c.slug).map((i) => `${SITE}${i}`)],
           inLanguage: 'az',
           about: { '@type': 'Organization', name: c.name },
           author: { '@type': 'Organization', name: 'Netra Marketing', url: SITE },
@@ -61,116 +74,114 @@ const CaseStudy = () => {
         })}</script>
       </Helmet>
 
-      <section className="bg-gradient-to-b from-secondary to-primary text-white">
-        <div className="container mx-auto px-4 py-14 md:py-20 max-w-4xl">
-          <nav className="text-sm text-slate-300 mb-6" aria-label="Breadcrumb">
-            <Link to="/" className="hover:text-white">Ana Səhifə</Link> <span className="mx-1">/</span>{' '}
-            <Link to="/real-is-numuneleri" className="hover:text-white">Real iş nümunələri</Link> <span className="mx-1">/</span>{' '}
-            <span>{c.name}</span>
-          </nav>
-          <div className="flex items-center gap-4 mb-5">
-            {c.logo && <img src={c.logo} alt={`${c.name} loqosu`} width="56" height="56" className="w-14 h-14 rounded-full bg-white object-cover ring-2 ring-white/30" />}
-            <span className="text-sm uppercase tracking-wider text-slate-300">{c.industry}</span>
-          </div>
-          <h1 className="text-3xl md:text-4xl font-bold leading-tight">{c.title}</h1>
-          <div className="mt-5 flex flex-wrap gap-2">
-            {c.services.map((s) => (
-              <span key={s} className="text-xs md:text-sm border border-slate-300/40 rounded-full px-3 py-1 text-slate-200">{s}</span>
-            ))}
-          </div>
-        </div>
-      </section>
+      <div className="relative bg-secondary text-slate-300 overflow-hidden">
+        <ParticleNetwork />
+        <div className="relative z-10 container mx-auto px-4 pt-12 md:pt-16 pb-16 md:pb-24">
+          <article className="max-w-4xl mx-auto rounded-3xl border border-slate-400/25 bg-[#0b1640]/85 backdrop-blur p-6 md:p-12 shadow-2xl">
+            <p className="text-xs md:text-sm font-bold uppercase tracking-[0.2em] text-slate-300">Case study · {c.industry}</p>
+            <h1 className="mt-4 text-3xl md:text-5xl font-extrabold leading-tight">
+              <span className="text-white">{titleA}:</span> <span className="metal-text">{titleB}</span>
+            </h1>
 
-      <div className="bg-light">
-        <div className="container mx-auto px-4 max-w-5xl py-12 md:py-16">
-          {/* Göstəricilər */}
-          <div className={`grid ${c.metrics.length > 2 ? 'grid-cols-3' : 'grid-cols-2'} gap-2 md:gap-4 -mt-20 md:-mt-24 relative z-10`}>
-            {c.metrics.map((m) => (
-              <div key={m.label} className="bg-white rounded-xl border border-gray-100 shadow-md p-3 md:p-5 text-center">
-                <div className="text-lg md:text-3xl font-extrabold text-secondary whitespace-nowrap">{m.value}</div>
-                <div className="text-[11px] md:text-sm text-gray-500 mt-1 leading-snug">{m.label}</div>
-              </div>
-            ))}
-          </div>
-          <p className="text-xs text-gray-500 mt-3 text-center">Instagram göstəriciləri, {CASES_DATE} tarixinə.</p>
+            <img
+              src={card}
+              alt={`${c.name} Instagram səhifəsi — Netra Marketing işi`}
+              width="720"
+              height="800"
+              className="mt-8 w-full max-w-md rounded-2xl border border-slate-400/25"
+            />
 
-          <div className="grid lg:grid-cols-[1fr_320px] gap-10 mt-12">
-            <article className="space-y-10 text-gray-700 text-lg leading-relaxed">
+            {/* Məlumat cədvəli */}
+            <dl className="mt-8 rounded-2xl border border-slate-400/25 overflow-hidden divide-y divide-slate-400/20 text-sm md:text-base">
+              {[
+                ['Müştəri', c.name],
+                ['Fəaliyyət sahəsi', c.industry],
+                ['Agentlik', <Link key="a" to="/" className="text-white underline underline-offset-4">Netra Marketing</Link>],
+                ['Layihə', c.services.join(', ')],
+              ].map(([k, v]) => (
+                <div key={k} className="grid grid-cols-[120px_1fr] md:grid-cols-[220px_1fr] gap-4 px-4 md:px-5 py-3.5 bg-white/[0.02]">
+                  <dt className="font-semibold text-white">{k}</dt>
+                  <dd>{v}</dd>
+                </div>
+              ))}
+            </dl>
+
+            {/* Göstəricilər */}
+            <div className={`mt-6 grid ${c.metrics.length > 2 ? 'grid-cols-3' : 'grid-cols-2'} gap-2 md:gap-4`}>
+              {c.metrics.map((m) => (
+                <div key={m.label} className="rounded-xl border border-slate-400/25 bg-white/[0.03] p-3 md:p-5 text-center">
+                  <div className="metal-text text-lg md:text-3xl font-extrabold whitespace-nowrap">{m.value}</div>
+                  <div className="text-[11px] md:text-sm text-slate-400 mt-1 leading-snug">{m.label}</div>
+                </div>
+              ))}
+            </div>
+            <p className="text-xs text-slate-500 mt-2">Instagram göstəriciləri, {CASES_DATE} tarixinə.</p>
+
+            <div className="mt-10 space-y-10 text-base md:text-lg leading-relaxed">
               <section>
-                <h2 className="text-2xl font-bold text-primary mb-3">Layihə haqqında</h2>
+                <TwoTone a="Layihə" b="haqqında" className="text-3xl md:text-4xl mb-4" />
                 <p>{c.about}</p>
               </section>
               <section>
-                <h2 className="text-2xl font-bold text-primary mb-3">Əsas məsələ nə idi?</h2>
+                <TwoTone a="Məqsədimiz" b="nə idi?" className="text-3xl md:text-4xl mb-4" />
                 <p>{c.challenge}</p>
               </section>
               <section>
-                <h2 className="text-2xl font-bold text-primary mb-4">Netra Marketing olaraq nə etdik?</h2>
-                <ul className="space-y-3">
-                  {c.whatWeDid.map((w) => (
-                    <li key={w} className="flex gap-3"><Check className="text-primary shrink-0 mt-1" size={20} />{w}</li>
+                <TwoTone a="Netra olaraq" b="nə etdik?" className="text-3xl md:text-4xl mb-5" />
+                <ol className="space-y-5">
+                  {c.whatWeDid.map((w, i) => (
+                    <li key={w}>
+                      <span className="block text-lg md:text-xl font-bold text-slate-200 mb-1">{i + 1}.</span>
+                      {w}
+                    </li>
                   ))}
-                </ul>
+                </ol>
               </section>
+
+              {shots.length > 0 && (
+                <div className={`grid ${shots.length > 1 ? 'grid-cols-2' : 'grid-cols-1 max-w-xs'} gap-3 md:gap-4`}>
+                  {shots.map((s, i) => (
+                    <img key={s} src={s} alt={`${c.name} Instagram paylaşımları — ${i + 1}`} width="540" height="1009" loading="lazy" className="w-full rounded-xl border border-slate-400/25" />
+                  ))}
+                </div>
+              )}
+
               <section>
-                <h2 className="text-2xl font-bold text-primary mb-3">Nəticə</h2>
+                <TwoTone a="Layihənin" b="nəticəsi" className="text-3xl md:text-4xl mb-4" />
                 <p>{c.resultText}</p>
               </section>
               <section>
-                <h2 className="text-2xl font-bold text-primary mb-3">Yanaşmamız</h2>
-                <p>Hər layihədə əvvəlcə müştərinin alıcısını və onun qərar verərkən verdiyi sualları müəyyən edirik: qiymət nə qədərdir, nəticə necə olacaq, bu şirkətə niyə etibar edim? Kontentin hər bir parçası bu suallardan birinə cavab verir. Qiyməti açıq göstərən postlar, işin prosesini göstərən videolar və vahid brend üslubu səhifəni sadəcə gözəl yox, müraciət gətirən alətə çevirir.</p>
+                <TwoTone a="Netra" b="yanaşması" className="text-3xl md:text-4xl mb-4" />
+                <p>Hər layihə müştərinin alıcısını anlamaqla başlayır: o, qərar verərkən hansı sualları verir — qiymət nə qədərdir, nəticə necə olacaq, bu şirkətə niyə etibar edim? {c.name} layihəsində də kontent, dizayn və reklamı ayrı-ayrı işlər kimi yox, bu suallara cavab verən bir sistem kimi qurduq. Eyni yanaşmanı sizin biznesiniz üçün də tətbiq edə bilərik.</p>
               </section>
-              {c.instagram && (
-                <a href={`https://www.instagram.com/${c.instagram}/`} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 text-primary font-semibold underline">
-                  <Instagram size={18} /> @{c.instagram} səhifəsinə baxın
-                </a>
-              )}
-            </article>
+            </div>
 
-            <aside className="space-y-4">
-              {images.map((src, i) => (
-                <img
-                  key={src}
-                  src={src}
-                  alt={`${c.name} Instagram səhifəsi — ekran görüntüsü ${i + 1}`}
-                  loading="lazy"
-                  width="540"
-                  height="1009"
-                  className="w-full rounded-2xl border border-gray-200 shadow-sm bg-white"
-                />
-              ))}
-            </aside>
-          </div>
-
-          {/* CTA */}
-          <section className="mt-14 bg-primary text-white rounded-2xl p-8 md:p-12 text-center">
-            <h2 className="text-2xl md:text-3xl font-bold">Biznesiniz üçün də belə səhifə istəyirsiniz?</h2>
-            <p className="text-slate-200 mt-3 max-w-xl mx-auto">Səhifənizin linkini göndərin, pulsuz baxıb sizə uyğun planı deyək.</p>
-            <div className="mt-6 flex flex-col sm:flex-row gap-3 justify-center">
-              <a href="https://wa.me/994519784946?text=Salam%2C%20i%C5%9F%20n%C3%BCmun%C9%99l%C9%99rinizi%20g%C3%B6rd%C3%BCm%2C%20m%C9%99lumat%20almaq%20ist%C9%99yir%C9%99m" target="_blank" rel="noopener noreferrer" className="inline-flex items-center justify-center gap-2 rounded-md px-8 py-4 font-semibold text-secondary bg-gradient-to-b from-white via-slate-100 to-slate-300">
-                Pulsuz konsultasiya al <ArrowRight size={18} />
+            <div className="mt-10 flex flex-col sm:flex-row gap-3">
+              <a href={WA} target="_blank" rel="noopener noreferrer" className="inline-flex items-center justify-center gap-2 rounded-full px-8 py-4 font-semibold text-secondary bg-gradient-to-b from-white via-slate-100 to-slate-300">
+                WhatsApp ilə yazın <ArrowRight size={18} />
               </a>
-              <Link to="/smm-xidmeti" className="inline-flex items-center justify-center rounded-md px-8 py-4 font-semibold border border-slate-300/50 hover:border-white">
+              <Link to="/smm-xidmeti" className="inline-flex items-center justify-center rounded-full px-8 py-4 font-semibold text-white border border-slate-300/50 hover:border-white">
                 SMM paketləri
               </Link>
             </div>
-          </section>
+            <p className="mt-6 text-sm">
+              <Link to="/real-is-numuneleri" className="text-white underline underline-offset-4">Bütün real iş nümunələri</Link>
+              {c.instagram && (
+                <>
+                  {' · '}
+                  <a href={`https://www.instagram.com/${c.instagram}/`} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 text-white underline underline-offset-4">
+                    <Instagram size={14} /> @{c.instagram}
+                  </a>
+                </>
+              )}
+            </p>
+          </article>
 
-          {/* Digər işlər */}
-          <section className="mt-14">
-            <h2 className="text-2xl font-bold text-primary mb-6">Digər iş nümunələri</h2>
-            <div className="grid sm:grid-cols-3 gap-5">
-              {others.map((o) => (
-                <Link key={o.slug} to={`/real-is-numuneleri/${o.slug}`} className="bg-white rounded-xl border border-gray-100 shadow-sm p-5 hover:shadow-md transition-shadow">
-                  <div className="text-xs uppercase tracking-wider text-slate-500">{o.industry}</div>
-                  <div className="font-bold text-primary mt-1">{o.name}</div>
-                  <div className="text-sm text-gray-600 mt-2">{o.metrics[0].value} {o.metrics[0].label}</div>
-                </Link>
-              ))}
+          <section className="max-w-6xl mx-auto mt-16">
+            <h2 className="text-center text-2xl md:text-3xl font-extrabold"><span className="metal-text">Digər iş nümunələri</span></h2>
+            <div className="mt-8 grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+              {others.map((o) => <CaseCard key={o.slug} c={o} />)}
             </div>
-            <Link to="/real-is-numuneleri" className="mt-6 inline-flex items-center gap-2 text-primary font-semibold">
-              <ArrowLeft size={16} /> Bütün iş nümunələri
-            </Link>
           </section>
         </div>
       </div>

@@ -6,6 +6,7 @@ import { ArrowRight, CheckCircle, BarChart3, TrendingUp, Users, Target } from 'l
 import { aboutText, servicesList, partners } from '../data/content';
 import { getPartners, getServices } from '../firebase/api';
 import ParticleNetwork from '../components/ParticleNetwork';
+import CaseCarousel from '../components/CaseCarousel';
 import { mergeServices, serviceHref } from '../data/serviceSeo';
 
 
@@ -101,6 +102,8 @@ const Home = () => {
           </div>
         )}
       </section>
+
+      <CaseCarousel />
 
       {/* Services Section */}
       <section className="pt-6 pb-12 md:py-12 bg-gray-50" aria-label="Xidmətlərimiz">
