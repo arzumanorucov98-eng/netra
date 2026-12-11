@@ -40,9 +40,9 @@ const CaseCarousel = () => {
     <section className="relative bg-secondary text-white py-16 md:py-24 overflow-hidden" aria-label="Real iş nümunələri">
       <div className="container mx-auto px-4 text-center">
         <h2 className="text-3xl md:text-5xl font-extrabold leading-tight max-w-3xl mx-auto">
-          <span className="metal-text">Partnyorlarımızın SMM işlərini necə edirik?</span>
+          <span className="metal-text">Hər müştəri üçün ayrıca sistem qururuq</span>
         </h2>
-        <p className="mt-4 text-sm md:text-base font-semibold uppercase tracking-[0.2em] text-slate-300">real iş nümunələrinə baxın</p>
+        <p className="mt-4 text-sm md:text-base font-semibold uppercase tracking-[0.2em] text-slate-300">işlərimizə yaxından baxın</p>
       </div>
 
       <div className="relative mt-10 md:mt-14 container mx-auto px-4 md:px-16">

@@ -54,9 +54,9 @@ const CaseStudies = () => (
           <Link to="/" className="hover:text-white">Ana Səhifə</Link> <span className="mx-1">/</span> <span>Real iş nümunələri</span>
         </nav>
         <h1 className="text-center text-3xl md:text-5xl font-extrabold leading-tight max-w-3xl mx-auto">
-          <span className="metal-text">Partnyorlarımızın SMM işlərini necə edirik?</span>
+          <span className="metal-text">Hər müştəri üçün ayrıca sistem qururuq</span>
         </h1>
-        <p className="mt-4 text-center text-sm md:text-base font-semibold uppercase tracking-[0.2em] text-slate-300">real iş nümunələrinə baxın</p>
+        <p className="mt-4 text-center text-sm md:text-base font-semibold uppercase tracking-[0.2em] text-slate-300">işlərimizə yaxından baxın</p>
         <p className="mt-5 text-center text-slate-300 max-w-2xl mx-auto">
           Təmizlik, tikinti, tibb, məhəccər və avtomatik qapı şirkətləri üçün etdiyimiz SMM, video və dizayn işləri. Karta basın, layihə haqqında ətraflı oxuyun.
         </p>
