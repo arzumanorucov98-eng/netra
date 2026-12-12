@@ -1,7 +1,6 @@
 import { Link } from 'react-router-dom';
 import PageHero from '../components/PageHero';
 import { pageDates, formatAzDate } from '../data/pageDates';
-import { contactEmail } from '../data/siteExtras';
 
 const S = ({ title, children }) => (
   <section className="mt-10">
@@ -29,7 +28,7 @@ const Privacy = () => (
         <p>Saytın necə istifadə olunduğunu anlamaq üçün Google Analytics, reklamların nəticəsini ölçmək üçün Google Ads etiketindən istifadə edirik. Bu alətlər brauzerinizdə kukilər saxlaya bilər. Kukiləri brauzerinizin ayarlarından silə və ya bloklaya bilərsiniz.</p>
       </S>
       <S title="Haqlarınız">
-        <p>Bizdə olan məlumatlarınızı görmək, düzəltmək və ya silinməsini istəmək üçün WhatsApp-dan (+994 51 978 49 46) və ya <a href={`mailto:${contactEmail}`} className="text-primary underline">{contactEmail}</a> ünvanından bizə yazın.</p>
+        <p>Bizdə olan məlumatlarınızı görmək, düzəltmək və ya silinməsini istəmək üçün WhatsApp-dan (+994 51 978 49 46) bizə yazın.</p>
       </S>
       <S title="Dəyişikliklər">
         <p>Bu siyasəti dəyişdikdə yeni versiyanı bu səhifədə yerləşdiririk. Suallarınız üçün <Link to="/elaqe" className="text-primary underline">Əlaqə səhifəsinə</Link> baxın.</p>

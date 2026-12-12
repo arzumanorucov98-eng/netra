@@ -23,7 +23,6 @@ const ORGANIZATION_SCHEMA = {
   image: DEFAULT_IMAGE,
   description: 'Netra Marketing Azərbaycanda SMM, sosial media idarəçiliyi, rəqəmsal marketinq, reklam, SEO, Google Ads və veb sayt xidmətləri təqdim edir.',
   telephone: '+994519784946',
-  email: 'info@netramarketing.az',
   foundingDate: '2021',
   founder: {
     '@type': 'Person',

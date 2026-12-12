@@ -11,7 +11,6 @@ export const greetingAudio = {
 
 // İş saatları: SEOHead.jsx schema-sı ilə eyni saxla
 export const workingHours = 'Bazar ertəsi – Şənbə, 09:00–18:00';
-export const contactEmail = 'info@netramarketing.az';
 
 // Ofis xəritəsi (Google Biznes Profili: Qara Qarayev 81)
 export const mapEmbedSrc = 'https://maps.google.com/maps?q=Netra%20Marketing%2C%20Qara%20Qarayev%2081%2C%20Bak%C4%B1&z=16&output=embed';
