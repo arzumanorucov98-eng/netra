@@ -1,6 +1,6 @@
 import { motion } from 'framer-motion';
 import { Check, Info } from 'lucide-react';
-import { companyInfo } from '../data/content';
+import { waLink } from '../utils/wa';
 
 const PackageCard = ({ pkg, index, onSelect }) => {
   const isPremium = pkg.highlight;
@@ -51,7 +51,8 @@ const PackageCard = ({ pkg, index, onSelect }) => {
           Ətraflı Bax
         </button>
         <a 
-          href={companyInfo.whatsapp} 
+          href={waLink(`Salam, "${pkg.name}" barədə məlumat almaq istəyirəm`)} 
+          data-cta="package_card"
           target="_blank" 
           rel="noopener noreferrer"
           className="w-full py-3 rounded-xl font-bold flex items-center justify-center gap-2 bg-white text-primary hover:bg-gray-100 transition-colors shadow-md hover:shadow-lg"

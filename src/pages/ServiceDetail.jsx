@@ -8,6 +8,8 @@ import { getServices } from '../firebase/api';
 import { getSnapshot } from '../firebase/snapshot';
 import { serviceSeo, mergeServices, serviceHref } from '../data/serviceSeo';
 import { pageDates, formatAzDate } from '../data/pageDates';
+import CallbackForm from '../components/CallbackForm';
+import { waLink } from '../utils/wa';
 
 /**
  * Markdown məzmunundakı linkləri React Router <Link> komponentinə çevirən parser
@@ -297,12 +299,15 @@ const ServiceDetail = () => {
           )}
 
           {/* CTA */}
-          <div className="mt-12 bg-primary text-white p-8 rounded-2xl text-center">
+          <div className="mt-12 bg-primary text-white p-8 rounded-2xl text-center" data-cta="service_end">
             <h3 className="text-2xl font-bold mb-3">{service.title} xidmətindən yararlanmaq istəyirsiniz?</h3>
             <p className="text-gray-300 mb-6">Bizimlə əlaqə saxlayın, pulsuz konsultasiya alın!</p>
-            <a href="https://wa.me/994519784946" target="_blank" rel="noopener noreferrer" className="inline-block bg-white text-primary px-8 py-3 rounded-full font-bold hover:bg-gray-200 transition-colors">
+            <a href={waLink(`Salam, ${service.title} xidməti barədə məlumat almaq istəyirəm`)} target="_blank" rel="noopener noreferrer" className="inline-block bg-white text-primary px-8 py-3 rounded-full font-bold hover:bg-gray-200 transition-colors">
               WhatsApp-dan Yazın
             </a>
+            <div className="mt-6 pt-6 border-t border-white/15 text-left max-w-2xl mx-auto">
+              <CallbackForm topic={service.title} location="service_end_form" dark />
+            </div>
           </div>
 
           {/* Əlaqədar Xidmətlər */}

@@ -633,7 +633,7 @@ const AdminDashboard = () => {
                             <div key={i}>{item.name}</div>
                           ))}
                         </td>
-                        <td className="p-4 font-bold text-primary">{order.totalPrice} AZN</td>
+                        <td className="p-4 font-bold text-primary">{order.type === 'callback' ? <span className="text-green-700">Zəng sifarişi</span> : `${order.totalPrice} AZN`}</td>
                         <td className="p-4">
                           <select 
                             value={order.status}

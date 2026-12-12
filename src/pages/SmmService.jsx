@@ -9,6 +9,7 @@ import { getSnapshot } from '../firebase/snapshot';
 const sortByOrder = (data) => [...data].sort((a, b) => (a.order || 0) - (b.order || 0));
 import { pageDates, formatAzDate } from '../data/pageDates';
 import ParticleNetwork from '../components/ParticleNetwork';
+import CallbackForm from '../components/CallbackForm';
 
 const SITE = 'https://netramarketing.az';
 const URL = `${SITE}/smm-xidmeti`;
@@ -348,6 +349,9 @@ const SmmService = () => {
             <a href={WA} target="_blank" rel="noopener noreferrer" className="mt-6 inline-flex items-center gap-2 rounded-md px-8 py-4 font-semibold text-secondary bg-gradient-to-b from-white via-slate-100 to-slate-300">
               WhatsApp-dan yazın <ArrowRight size={18} />
             </a>
+            <div className="mt-8 pt-6 border-t border-white/15 text-left max-w-2xl mx-auto">
+              <CallbackForm topic="SMM xidməti" location="smm_end_form" dark />
+            </div>
           </section>
         </div>
       </div>
