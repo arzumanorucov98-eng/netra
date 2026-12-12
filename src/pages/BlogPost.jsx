@@ -6,6 +6,7 @@ import { Calendar, Clock, ArrowLeft, Tag, ArrowRight } from 'lucide-react';
 import { getBlogPosts } from '../firebase/api';
 import { blogCategories } from '../data/blogData';
 import { mergeBlogPosts } from '../data/blogSeo';
+import { webp } from '../utils/img';
 
 /**
  * Markdown məzmunundakı linkləri React Router <Link> komponentinə çevirən parser
@@ -258,7 +259,7 @@ const BlogPost = () => {
           {post.image && (
             <div className="w-full aspect-video overflow-hidden rounded-2xl shadow-sm mb-8 group">
               <img 
-                src={post.image} 
+                src={webp(post.image)} 
                 alt={`${post.title} — Netra Marketing bloq məqaləsi`}
                 className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
               />
@@ -333,7 +334,7 @@ const BlogPost = () => {
                   >
                     {rp.image && (
                       <div className="h-40 overflow-hidden">
-                        <img src={rp.image} alt={rp.title} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" loading="lazy" />
+                        <img src={webp(rp.image)} alt={rp.title} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" loading="lazy" />
                       </div>
                     )}
                     <div className="p-4">

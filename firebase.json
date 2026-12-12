@@ -44,12 +44,29 @@
             "value": "noindex, nofollow"
           }
         ]
+      },
+      {
+        "source": "/index_fallback{,.html}",
+        "headers": [
+          {
+            "key": "X-Robots-Tag",
+            "value": "noindex"
+          }
+        ]
       }
     ],
     "rewrites": [
       {
-        "source": "**",
-        "destination": "/index.html"
+        "source": "/admin{,/**}",
+        "destination": "/index_fallback.html"
+      },
+      {
+        "source": "/blog/**",
+        "destination": "/index_fallback.html"
+      },
+      {
+        "source": "/xidmetlerimiz/**",
+        "destination": "/index_fallback.html"
       }
     ],
     "redirects": [

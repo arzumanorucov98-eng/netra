@@ -1,6 +1,7 @@
 import React from 'react';
 import { ShoppingCart, ExternalLink } from 'lucide-react';
 import { useCart } from '../context/CartContext';
+import { webp } from '../utils/img';
 
 const WebsiteCard = ({ website }) => {
   const { addToCart, cartItems } = useCart();
@@ -11,7 +12,7 @@ const WebsiteCard = ({ website }) => {
     <div className="bg-white rounded-xl overflow-hidden shadow-md hover:shadow-xl transition-shadow duration-300 flex flex-col h-full border border-gray-100 group">
       <div className="relative overflow-hidden aspect-video">
         <img 
-          src={website.image} 
+          src={webp(website.image)} 
           alt={website.name} 
           className="w-full h-full object-cover transform group-hover:scale-105 transition-transform duration-500"
         />
