@@ -7,6 +7,8 @@ import { seoConfig, SITE_URL } from './src/data/seoConfig.js'
 import { blogCategories } from './src/data/blogData.js'
 import { caseStudies } from './src/data/caseStudies.js'
 import { mergeBlogPosts, blogOverrides, newBlogPosts, retiredBlogPosts } from './src/data/blogSeo.js'
+import { pageDates } from './src/data/pageDates.js'
+import { serviceSeo } from './src/data/serviceSeo.js'
 
 const lastModByRoute = {}
 let fetchedDynamicRoutes = false
@@ -111,6 +113,10 @@ async function getDynamicRoutes() {
 }
 
 
+// Olmayan ünvanlar üçün səhifə: prerender olunur və dist/404.html kimi yazılır.
+// Firebase Hosting bu faylı 404 status kodu ilə qaytarır (sitemap-a düşmür).
+const NOT_FOUND_ROUTE = '/404'
+
 const DEFAULT_TITLE = 'Netra Marketing | SMM və Rəqəmsal Marketinq Agentliyi'
 
 const canonicalFor = (route) => (route === '/' ? `${SITE_URL}/` : `${SITE_URL}${route}`)
@@ -119,6 +125,8 @@ const escapeAttr = (v) => v.replace(/&/g, '&amp;').replace(/"/g, '&quot;').repla
 
 // Hər prerender olunmuş səhifədə tam olaraq bir düzgün canonical, og:url və description olsun
 function normalizeHead(html, route) {
+  // 404 səhifəsinin canonical-ı olmamalıdır (noindex)
+  if (route === NOT_FOUND_ROUTE) return html
   const url = canonicalFor(route)
   html = html.replace(/<link[^>]+rel="canonical"[^>]*>/g, '')
   html = html.replace(/<meta[^>]+property="og:url"[^>]*>/g, '')
@@ -166,6 +174,36 @@ function rssPlugin() {
   }
 }
 
+const maxDate = (dates) => dates.filter(Boolean).map((d) => String(d).slice(0, 10)).sort().pop()
+
+// Blog kateqoriyası slug-ı → həmin kateqoriyadakı yazıların marşrutları
+function blogRoutesByCategory() {
+  const map = {}
+  mergeBlogPosts(firestoreBlogPosts.filter((p) => p.title)).forEach((p) => {
+    const catSlug = blogCategories.find((c) => c.name === p.category)?.slug
+    if (!catSlug) return
+    ;(map[catSlug] ||= []).push('/blog/' + p.slug)
+  })
+  return map
+}
+
+function lastmodFor(route, routes) {
+  if (lastModByRoute[route] && !route.startsWith('/xidmetlerimiz/')) return lastModByRoute[route].slice(0, 10)
+  if (pageDates[route]) return pageDates[route]
+  if (route.startsWith('/real-is-numuneleri')) return pageDates['/real-is-numuneleri']
+  if (route.startsWith('/xidmetlerimiz/')) {
+    // Xidmət səhifəsi = Firestore mətni + kodda olan SEO mətni (serviceSeo.js)
+    const slug = route.split('/')[2]
+    return maxDate([lastModByRoute[route], serviceSeo[slug] ? pageDates.serviceDetail : null])
+  }
+  if (route === '/blog') return maxDate(routes.filter((r) => r.startsWith('/blog/') && !r.includes('/category/')).map((r) => lastModByRoute[r]))
+  if (route.startsWith('/blog/category/')) {
+    const posts = blogRoutesByCategory()[route.split('/')[3]] || []
+    return maxDate(posts.map((r) => lastModByRoute[r]))
+  }
+  return null
+}
+
 function sitemapPlugin(routes) {
   return {
     name: 'netra-sitemap',
@@ -173,11 +211,13 @@ function sitemapPlugin(routes) {
     writeBundle(options) {
       // Firestore əlçatan deyilsə, public/sitemap.xml olduğu kimi qalır
       if (!fetchedDynamicRoutes) return
-      const today = new Date().toISOString().slice(0, 10)
       const priority = (r) => (r === '/' ? '1.0' : r.split('/').length === 2 ? '0.8' : r.includes('/category/') ? '0.4' : '0.7')
-      const urls = routes.map((r) => {
-        const lastmod = (lastModByRoute[r] || today).slice(0, 10)
-        return `  <url>\n    <loc>${canonicalFor(r)}</loc>\n    <lastmod>${lastmod}</lastmod>\n    <priority>${priority(r)}</priority>\n  </url>`
+      // lastmod yalnız real məzmun dəyişikliyi tarixidir; build tarixi yazılmır.
+      // Tarixi bilinməyən səhifədə lastmod ümumiyyətlə yazılmır (Google bunu qəbul edir).
+      const lastmods = routes.map((r) => lastmodFor(r, routes))
+      const urls = routes.map((r, i) => {
+        const lastmod = lastmods[i]
+        return `  <url>\n    <loc>${canonicalFor(r)}</loc>\n` + (lastmod ? `    <lastmod>${lastmod}</lastmod>\n` : '') + `    <priority>${priority(r)}</priority>\n  </url>`
       })
       const xml = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.join('\n')}\n</urlset>\n`
       fs.writeFileSync(path.join(options.dir || 'dist', 'sitemap.xml'), xml)
@@ -193,7 +233,10 @@ export default defineConfig(async () => {
     plugins: [
       react(),
       Prerender({
-        routes: dynamicRoutes,
+        routes: [...dynamicRoutes, NOT_FOUND_ROUTE],
+        // Prerender olunmamış SPA qabığı: dist/index_fallback.html (firebase.json rewrites onu göstərir,
+        // ana səhifənin prerender HTML-i və canonical-ı başqa ünvanlarda təkrarlanmasın)
+        fallback: true,
         renderer: '@prerenderer/renderer-puppeteer',
         rendererOptions: {
           maxConcurrentRoutes: 3,
@@ -219,6 +262,7 @@ export default defineConfig(async () => {
         postProcess(renderedRoute) {
           renderedRoute.route = renderedRoute.originalRoute
           renderedRoute.html = normalizeHead(renderedRoute.html, renderedRoute.originalRoute)
+          if (renderedRoute.originalRoute === NOT_FOUND_ROUTE) renderedRoute.outputPath = '404.html'
         },
       }),
       sitemapPlugin(dynamicRoutes),

@@ -1,3 +1,4 @@
+import '../firebase/adminAuth'; // admin sessiyasını bərpa edir
 import React, { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { LayoutDashboard, Globe, Settings, LogOut, Plus, Trash2, Edit, X, ShoppingCart, Search, Package, Users, FileText, Briefcase } from 'lucide-react';

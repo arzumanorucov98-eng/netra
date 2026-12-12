@@ -3,6 +3,7 @@ import { X, Trash2, ShoppingBag } from 'lucide-react';
 import { useCart } from '../context/CartContext';
 import { useData } from '../context/DataContext';
 import { createOrder } from '../firebase/api';
+import { webp } from '../utils/img';
 
 const CartSidebar = () => {
   const { cartItems, removeFromCart, isCartOpen, setIsCartOpen, cartTotal } = useCart();
@@ -92,7 +93,7 @@ const CartSidebar = () => {
               {cartItems.map((item) => (
                 <div key={item.id} className="flex gap-4 p-3 bg-gray-50 rounded-xl border border-gray-100">
                   <img 
-                    src={item.image} 
+                    src={webp(item.image)} 
                     alt={item.name} 
                     className="w-20 h-20 object-cover rounded-lg"
                   />

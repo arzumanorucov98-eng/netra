@@ -1,6 +1,6 @@
 import { initializeApp } from "firebase/app";
-import { getFirestore } from "firebase/firestore";
-import { getAuth } from "firebase/auth";
+// Firestore Lite: yalnız oxu/yaz sorğuları (realtime lazım deyil), tam SDK-dan qat-qat yüngüldür.
+import { getFirestore } from "firebase/firestore/lite";
 
 const firebaseConfig = {
   apiKey: "AIzaSyB-IT5ztyxbb8CeZsWOy4j-NIT53NstJTE",
@@ -12,6 +12,7 @@ const firebaseConfig = {
   measurementId: "G-EZW2GDS26G"
 };
 
-const app = initializeApp(firebaseConfig);
+export const app = initializeApp(firebaseConfig);
 export const db = getFirestore(app);
-export const auth = getAuth(app);
+
+// Auth: src/firebase/adminAuth.js (yalnız admin səhifələrində yüklənir).

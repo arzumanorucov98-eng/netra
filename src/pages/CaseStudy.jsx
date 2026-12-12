@@ -4,6 +4,7 @@ import { ArrowRight } from 'lucide-react';
 import { caseStudies, getCaseBySlug, caseImages, caseCard } from '../data/caseStudies';
 import ParticleNetwork from '../components/ParticleNetwork';
 import { CaseCard } from '../components/CaseCarousel';
+import { webp } from '../utils/img';
 
 const SITE = 'https://netramarketing.az';
 const WA = 'https://wa.me/994519784946?text=Salam%2C%20i%C5%9F%20n%C3%BCmun%C9%99l%C9%99rinizi%20g%C3%B6rd%C3%BCm%2C%20m%C9%99lumat%20almaq%20ist%C9%99yir%C9%99m';
@@ -43,7 +44,7 @@ const CaseStudy = () => {
   return (
     <>
       <Helmet defer={false}>
-        <title>{`${c.title} | Netra Marketing`}</title>
+        <title>{c.metaTitle || `${c.title} | Netra Marketing`}</title>
         <meta name="description" content={c.metaDescription} />
         <link rel="canonical" href={url} />
         <meta property="og:title" content={c.title} />
@@ -84,7 +85,7 @@ const CaseStudy = () => {
             </h1>
 
             <img
-              src={card}
+              src={webp(card)}
               alt={`${c.name} Instagram səhifəsi — Netra Marketing işi`}
               width="720"
               height="936"
@@ -131,7 +132,7 @@ const CaseStudy = () => {
               {shots.length > 0 && (
                 <div className={`grid ${shots.length > 1 ? 'grid-cols-2' : 'grid-cols-1 max-w-xs'} gap-3 md:gap-4`}>
                   {shots.map((s, i) => (
-                    <img key={s} src={s} alt={`${c.name} Instagram paylaşımları — ${i + 1}`} width="540" height="1009" loading="lazy" className="w-full rounded-xl border border-slate-400/25" />
+                    <img key={s} src={webp(s)} alt={`${c.name} Instagram paylaşımları — ${i + 1}`} width="540" height="1009" loading="lazy" className="w-full rounded-xl border border-slate-400/25" />
                   ))}
                 </div>
               )}

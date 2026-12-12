@@ -1,9 +1,8 @@
-import { db, auth } from './config';
+import { db } from './config';
 import { 
   collection, getDocs, getDoc, doc, setDoc, 
   addDoc, updateDoc, deleteDoc 
-} from 'firebase/firestore';
-import { signInWithEmailAndPassword, signOut } from 'firebase/auth';
+} from 'firebase/firestore/lite';
 
 // Firestore mobil şəbəkədə bəzən çox gec cavab verir. Ictimai səhifələr hazır
 // (statik) məlumatla açılır, Firestore cavabı gəlməsə 8 saniyədən sonra boş qaytarılır.
@@ -12,11 +11,13 @@ const withTimeout = (promise, ms = 8000) =>
 
 // --- AUTH ---
 export const loginAdmin = async (email, password) => {
+  const { auth, signInWithEmailAndPassword } = await import('./adminAuth');
   const userCredential = await signInWithEmailAndPassword(auth, email, password);
   return userCredential.user;
 };
 
 export const logoutAdmin = async () => {
+  const { auth, signOut } = await import('./adminAuth');
   await signOut(auth);
 };
 

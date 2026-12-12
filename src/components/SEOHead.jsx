@@ -130,7 +130,9 @@ const SEOHead = () => {
     return null;
   }
 
-  const config = seoConfig[path] || seoConfig['/'];
+  // Tanınmayan ünvanlar (404, admin) ana səhifənin meta/canonical-ını götürməsin
+  const config = seoConfig[path];
+  if (!config) return null;
   const canonicalUrl = `${SITE_URL}${path === '/' ? '/' : path}`;
   const robots = config.robots || 'index, follow';
   const isHome = path === '/';

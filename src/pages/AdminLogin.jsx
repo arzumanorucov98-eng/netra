@@ -1,4 +1,5 @@
 
+import '../firebase/adminAuth'; // admin sessiyasını bərpa edir
 import React, { useState } from 'react';
 
 import { useNavigate } from 'react-router-dom';

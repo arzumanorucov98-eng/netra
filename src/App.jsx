@@ -18,6 +18,7 @@ import CaseStudy from './pages/CaseStudy';
 import Catalog from './pages/Catalog';
 import Blog from './pages/Blog';
 import BlogPost from './pages/BlogPost';
+import NotFound from './pages/NotFound';
 // Admin səhifələri ayrıca yüklənir ki, ziyarətçilər üçün sayt daha sürətli açılsın
 const AdminLogin = lazy(() => import('./pages/AdminLogin'));
 const AdminDashboard = lazy(() => import('./pages/AdminDashboard'));
@@ -72,6 +73,7 @@ function App() {
                 <Route path="/admin" element={<Suspense fallback={null}><AdminLogin /></Suspense>} />
                 <Route path="/admin/login" element={<Suspense fallback={null}><AdminLogin /></Suspense>} />
                 <Route path="/admin/dashboard" element={<Suspense fallback={null}><AdminDashboard /></Suspense>} />
+                <Route path="*" element={<NotFound />} />
               </Routes>
             </Layout>
           </Router>
