@@ -3,7 +3,7 @@
  * Səhifənin məzmununu dəyişəndə burada tarixi yenilə — build tarixi qoyma.
  */
 export const pageDates = {
-  '/': '2026-12-11',
+  '/': '2026-12-12',
   '/haqqimizda': '2026-12-12',
   '/xidmetlerimiz': '2026-12-08',
   '/paketler': '2026-12-12',
@@ -11,6 +11,11 @@ export const pageDates = {
   '/smm-xidmeti': '2026-12-11',
   '/real-is-numuneleri': '2026-12-12',
   '/arzuman-orucov': '2026-12-12',
+  '/elaqe': '2026-12-12',
+  '/faq': '2026-12-12',
+  '/mexfilik-siyaseti': '2026-12-12',
+  '/vakansiyalar': '2026-12-12',
+  '/model-ol': '2026-12-12',
   serviceDetail: '2026-12-12', // src/data/serviceSeo.js
   caseStudy: '2026-12-12', // src/data/caseStudies.js (hər keys səhifəsi)
 };

@@ -19,6 +19,12 @@ import Catalog from './pages/Catalog';
 import Blog from './pages/Blog';
 import BlogPost from './pages/BlogPost';
 import NotFound from './pages/NotFound';
+import Contact from './pages/Contact';
+import FaqPage from './pages/FaqPage';
+import Privacy from './pages/Privacy';
+import Careers from './pages/Careers';
+import ModelApply from './pages/ModelApply';
+import TalkingMascot from './components/TalkingMascot';
 // Admin səhifələri ayrıca yüklənir ki, ziyarətçilər üçün sayt daha sürətli açılsın
 const AdminLogin = lazy(() => import('./pages/AdminLogin'));
 const AdminDashboard = lazy(() => import('./pages/AdminDashboard'));
@@ -43,6 +49,7 @@ const Layout = ({ children }) => {
       </main>
       <Footer />
       <FloatingWhatsApp />
+      <TalkingMascot />
       <CartSidebar />
     </div>
   );
@@ -69,6 +76,11 @@ function App() {
                 <Route path="/real-is-numuneleri" element={<CaseStudies />} />
                 <Route path="/real-is-numuneleri/:slug" element={<CaseStudy />} />
                 <Route path="/kataloq" element={<Catalog />} />
+                <Route path="/elaqe" element={<Contact />} />
+                <Route path="/faq" element={<FaqPage />} />
+                <Route path="/mexfilik-siyaseti" element={<Privacy />} />
+                <Route path="/vakansiyalar" element={<Careers />} />
+                <Route path="/model-ol" element={<ModelApply />} />
                 <Route path="/blog" element={<Blog />} />
                 <Route path="/blog/category/:category" element={<Blog />} />
                 <Route path="/blog/:slug" element={<BlogPost />} />

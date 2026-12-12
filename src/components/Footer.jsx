@@ -7,7 +7,7 @@ const Footer = () => {
   const { companyInfo } = useData();
   return (
     <footer id="contact" className="bg-primary text-white py-12 border-t border-accent">
-      <div className="container mx-auto px-4 flex flex-col md:flex-row justify-between items-center gap-8">
+      <div className="container mx-auto px-4 flex flex-col md:flex-row md:flex-wrap justify-between items-center md:items-start gap-8">
         <div className="text-center md:text-left">
           <Link to="/" className="flex flex-col items-center md:items-start justify-center mb-6 hover:opacity-90 transition-opacity inline-flex">
             <span className="text-4xl md:text-5xl font-serif font-extrabold tracking-[0.15em] text-white leading-none">NETRA</span>
@@ -32,6 +32,16 @@ const Footer = () => {
           <a href="/about" className="text-gray-300 hover:text-white transition-colors">Haqqımızda</a>
         </div>
 
+        <div className="flex flex-col items-center md:items-start space-y-3">
+          <h3 className="text-xl font-semibold">Şirkət</h3>
+          <Link to="/elaqe" className="text-gray-300 hover:text-white transition-colors">Əlaqə</Link>
+          <Link to="/faq" className="text-gray-300 hover:text-white transition-colors">Tez-tez verilən suallar</Link>
+          <Link to="/vakansiyalar" className="text-gray-300 hover:text-white transition-colors">Vakansiyalar</Link>
+          <Link to="/model-ol" className="text-gray-300 hover:text-white transition-colors">Model ol</Link>
+          <Link to="/blog" className="text-gray-300 hover:text-white transition-colors">Bloq</Link>
+          <Link to="/mexfilik-siyaseti" className="text-gray-300 hover:text-white transition-colors">Məxfilik siyasəti</Link>
+        </div>
+
         <div className="flex flex-col items-center md:items-start space-y-4">
           <h3 className="text-xl font-semibold">Əlaqə</h3>
           <div className="flex items-center space-x-3 text-gray-300">
@@ -50,6 +60,8 @@ const Footer = () => {
               </a>
             </div>
           )}
+          <p className="text-gray-300 text-sm">B.e.–Şənbə, 09:00–18:00</p>
+          <a href={companyInfo.mapsUrl} target="_blank" rel="noopener noreferrer" className="text-sm font-semibold text-white underline underline-offset-4">Google-da rəy yazın</a>
         </div>
 
         <div className="flex flex-col items-center md:items-start space-y-4">
