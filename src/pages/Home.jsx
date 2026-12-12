@@ -5,6 +5,9 @@ import { Link } from 'react-router-dom';
 import { ArrowRight, CheckCircle, BarChart3, TrendingUp, Users, Target } from 'lucide-react';
 import { aboutText, servicesList, partners } from '../data/content';
 import { getPartners, getServices } from '../firebase/api';
+import { getSnapshot } from '../firebase/snapshot';
+
+const sortServices = (list) => list.sort((a, b) => (a.order || 0) - (b.order || 0));
 import ParticleNetwork from '../components/ParticleNetwork';
 import CaseCarousel from '../components/CaseCarousel';
 import { enrichPartners } from '../data/partnerLinks';
@@ -13,8 +16,15 @@ import { webp } from '../utils/img';
 
 
 const Home = () => {
-  const [firebasePartners, setFirebasePartners] = useState(partners);
-  const [firebaseServices, setFirebaseServices] = useState(() => mergeServices([], servicesList));
+  // Prerender olunmuş səhifədə Firestore məlumatı artıq var, ilk render onunla olur
+  const [firebasePartners, setFirebasePartners] = useState(() => {
+    const snap = getSnapshot('partners');
+    return snap?.length ? snap : partners;
+  });
+  const [firebaseServices, setFirebaseServices] = useState(() => {
+    const snap = getSnapshot('services');
+    return snap?.length ? sortServices(mergeServices(snap, servicesList)) : mergeServices([], servicesList);
+  });
   useEffect(() => {
     getPartners().then(data => {
       if (data && data.length > 0) {
@@ -24,7 +34,7 @@ const Home = () => {
 
     getServices().then(data => {
       if (data && data.length > 0) {
-        setFirebaseServices(mergeServices(data, servicesList).sort((a, b) => (a.order || 0) - (b.order || 0)));
+        setFirebaseServices(sortServices(mergeServices(data, servicesList)));
       }
     }).catch(err => console.error("Xidmətlər yüklənərkən xəta:", err));
   }, []);

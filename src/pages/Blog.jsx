@@ -4,13 +4,14 @@ import { Helmet } from 'react-helmet-async';
 import { motion } from 'framer-motion';
 import { Calendar, Clock, ArrowRight, Search } from 'lucide-react';
 import { getBlogPosts } from '../firebase/api';
+import { getSnapshot } from '../firebase/snapshot';
 import { blogCategories } from '../data/blogData';
 import { mergeBlogPosts } from '../data/blogSeo';
 import { webp } from '../utils/img';
 
 const Blog = () => {
   const { category } = useParams();
-  const [posts, setPosts] = useState(() => mergeBlogPosts([]));
+  const [posts, setPosts] = useState(() => mergeBlogPosts(getSnapshot('blogPosts') || []));
   const [searchQuery, setSearchQuery] = useState('');
 
   // URL-dəki kateqoriyaya əsasən seçilmiş kateqoriyanı müəyyənləşdir

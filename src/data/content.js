@@ -4,7 +4,10 @@ export const companyInfo = {
   instagram: "https://www.instagram.com/netra.marketing/",
   tiktok: "https://www.tiktok.com/@netra.reqemsal.marketing",
   whatsapp: "https://wa.me/994519784946",
-  slogan: "Sosial Media Marketinq Sistemi Qururuq, Biznesləri Böyüdürük."
+  slogan: "Sosial Media Marketinq Sistemi Qururuq, Biznesləri Böyüdürük.",
+  // Google Biznes Profili ilə eyni ünvan (NAP uyğunluğu yerli SEO üçün vacibdir)
+  address: "Qara Qarayev 81, Nizami rayonu, Bakı",
+  mapsUrl: "https://maps.google.com/maps?cid=7501108119738801142"
 };
 
 export const aboutText = [

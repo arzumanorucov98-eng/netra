@@ -57,7 +57,7 @@ const Founder = () => {
             url: URL,
             worksFor: { '@id': `${SITE}/#organization`, '@type': 'Organization', name: 'Netra Marketing', url: SITE },
             knowsAbout: ['SMM', 'Target reklam', 'Instagram reklamı', 'Rəqəmsal marketinq', 'SEO', 'GEO'],
-            address: { '@type': 'PostalAddress', addressLocality: 'Bakı', addressCountry: 'AZ' },
+            address: { '@type': 'PostalAddress', streetAddress: 'Qara Qarayev 81', addressLocality: 'Bakı', addressRegion: 'Nizami rayonu', addressCountry: 'AZ' },
           },
         })}</script>
         <script type="application/ld+json">{JSON.stringify({

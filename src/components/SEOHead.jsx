@@ -14,7 +14,7 @@ import { pageDates } from '../data/pageDates';
 
 const ORGANIZATION_SCHEMA = {
   '@context': 'https://schema.org',
-  '@type': ['Organization', 'MarketingAgency'],
+  '@type': ['Organization', 'ProfessionalService'],
   '@id': `${SITE_URL}/#organization`,
   name: 'Netra Marketing',
   alternateName: 'Netra Marketinq',
@@ -32,16 +32,14 @@ const ORGANIZATION_SCHEMA = {
     jobTitle: 'Marketoloq, təsisçi',
     url: `${SITE_URL}/arzuman-orucov`,
   },
-  geo: {
-    '@type': 'GeoCoordinates',
-    latitude: 40.4093,
-    longitude: 49.8671,
-  },
   address: {
     '@type': 'PostalAddress',
+    streetAddress: 'Qara Qarayev 81',
     addressLocality: 'Bakı',
+    addressRegion: 'Nizami rayonu',
     addressCountry: 'AZ',
   },
+  hasMap: 'https://maps.google.com/maps?cid=7501108119738801142',
   areaServed: {
     '@type': 'Country',
     name: 'Azerbaijan',
@@ -49,6 +47,7 @@ const ORGANIZATION_SCHEMA = {
   sameAs: [
     'https://www.instagram.com/netra.marketing',
     'https://www.tiktok.com/@netra.reqemsal.marketing',
+    'https://maps.google.com/maps?cid=7501108119738801142',
   ],
   priceRange: '200 AZN - 1350 AZN',
   openingHoursSpecification: {

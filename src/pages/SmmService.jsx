@@ -4,6 +4,9 @@ import { Helmet } from 'react-helmet-async';
 import { ArrowRight, Check, MessageCircle, CalendarCheck, Clapperboard, Target, BarChart3, Palette, Smartphone } from 'lucide-react';
 import { packagesData as staticPackages } from '../data/content';
 import { getPackages } from '../firebase/api';
+import { getSnapshot } from '../firebase/snapshot';
+
+const sortByOrder = (data) => [...data].sort((a, b) => (a.order || 0) - (b.order || 0));
 import { pageDates, formatAzDate } from '../data/pageDates';
 import ParticleNetwork from '../components/ParticleNetwork';
 
@@ -43,11 +46,14 @@ const faq = [
 ];
 
 const SmmService = () => {
-  const [packages, setPackages] = useState(staticPackages);
+  const [packages, setPackages] = useState(() => {
+    const snap = getSnapshot('packages');
+    return snap?.length ? sortByOrder(snap) : staticPackages;
+  });
 
   useEffect(() => {
     getPackages()
-      .then((data) => data?.length && setPackages([...data].sort((a, b) => (a.order || 0) - (b.order || 0))))
+      .then((data) => data?.length && setPackages(sortByOrder(data)))
       .catch(() => {});
   }, []);
 
@@ -78,7 +84,7 @@ const SmmService = () => {
           url: URL,
           description: DESCRIPTION,
           areaServed: { '@type': 'City', name: 'Bakı' },
-          provider: { '@id': `${SITE}/#organization`, '@type': 'MarketingAgency', name: 'Netra Marketing', url: SITE, telephone: '+994519784946' },
+          provider: { '@id': `${SITE}/#organization`, '@type': 'ProfessionalService', name: 'Netra Marketing', url: SITE, telephone: '+994519784946' },
           offers: monthly.map((p) => ({
             '@type': 'Offer',
             name: p.name,
@@ -123,7 +129,7 @@ const SmmService = () => {
             <div>
               <p className="text-xs md:text-sm font-semibold uppercase tracking-[0.22em] text-slate-300">SMM agentliyi · Bakı</p>
               <h1 className="mt-3 font-extrabold leading-[1.05]">
-                <span className="metal-text block text-4xl md:text-6xl">SMM xidməti Bakıda</span>
+                <span className="metal-text block text-4xl md:text-6xl">SMM xidməti Bakıda</span>{' '}
                 <span className="metal-text-soft block mt-2 text-xl md:text-3xl font-bold">aylıq paketlər və qiymətlər</span>
               </h1>
               <p className="mt-5 text-base md:text-lg text-slate-200 leading-relaxed max-w-xl mx-auto">

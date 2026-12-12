@@ -5,12 +5,16 @@ import PackageCard from '../components/PackageCard';
 import { pageDates, formatAzDate } from '../data/pageDates';
 import PackageModal from '../components/PackageModal';
 import { getPackages } from '../firebase/api';
+import { getSnapshot } from '../firebase/snapshot';
 
 import { packagesData as staticPackages } from '../data/content';
 
 const Packages = ({ asSection = false }) => {
   const [selectedPackage, setSelectedPackage] = useState(null);
-  const [packagesData, setPackagesData] = useState(staticPackages);
+  const [packagesData, setPackagesData] = useState(() => {
+    const snap = getSnapshot('packages');
+    return snap?.length ? [...snap].sort((a, b) => (a.order || 0) - (b.order || 0)) : staticPackages;
+  });
   const [loading, setLoading] = useState(false);
 
   useEffect(() => {
@@ -18,10 +22,7 @@ const Packages = ({ asSection = false }) => {
     
     // Timeout to prevent infinite loading if Firebase hangs (e.g. network issues)
     const timer = setTimeout(() => {
-      if (isMounted) {
-        setPackagesData(staticPackages);
-        setLoading(false);
-      }
+      if (isMounted) setLoading(false);
     }, 3000);
 
     getPackages().then(data => {

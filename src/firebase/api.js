@@ -3,6 +3,7 @@ import {
   collection, getDocs, getDoc, doc, setDoc, 
   addDoc, updateDoc, deleteDoc 
 } from 'firebase/firestore/lite';
+import { snapshotted } from './snapshot';
 
 // Firestore mobil şəbəkədə bəzən çox gec cavab verir. Ictimai səhifələr hazır
 // (statik) məlumatla açılır, Firestore cavabı gəlməsə 8 saniyədən sonra boş qaytarılır.
@@ -22,10 +23,10 @@ export const logoutAdmin = async () => {
 };
 
 // --- WEBSITES ---
-export const getWebsites = async () => {
+export const getWebsites = snapshotted('websites', async () => {
   const snapshot = await getDocs(collection(db, 'websites'));
   return snapshot.docs.map(doc => ({ id: doc.id, ...doc.data() }));
-};
+});
 
 export const addWebsite = async (siteData) => {
   // Use a string ID based on timestamp
@@ -62,10 +63,10 @@ export const updateOrderStatus = async (id, status) => {
 };
 
 // --- SETTINGS (Company Info & SEO) ---
-export const getCompanyInfo = async () => {
+export const getCompanyInfo = snapshotted('companyInfo', async () => {
   const docSnap = await getDoc(doc(db, 'settings', 'companyInfo'));
   return docSnap.exists() ? docSnap.data() : null;
-};
+});
 
 export const updateCompanyInfo = async (data) => {
   await setDoc(doc(db, 'settings', 'companyInfo'), data, { merge: true });
@@ -81,10 +82,10 @@ export const updateSeo = async (data) => {
 };
 
 // --- PACKAGES ---
-export const getPackages = async () => {
+export const getPackages = snapshotted('packages', async () => {
   const snapshot = await getDocs(collection(db, 'packages'));
   return snapshot.docs.map(doc => ({ id: doc.id, ...doc.data() }));
-};
+});
 
 export const addPackage = async (pkgData) => {
   const newId = Date.now().toString();
@@ -101,7 +102,7 @@ export const deletePackage = async (id) => {
 };
 
 // --- PARTNERS ---
-export const getPartners = async () => {
+export const getPartners = snapshotted('partners', async () => {
   try {
     const snapshot = await getDocs(collection(db, 'partners'));
     return snapshot.docs.map(doc => ({ id: doc.id, ...doc.data() }));
@@ -109,7 +110,7 @@ export const getPartners = async () => {
     console.error("Partnyorları yükləyərkən xəta (Baza icazələri yoxlanılmalıdır):", error);
     return [];
   }
-};
+});
 
 export const addPartner = async (partnerData) => {
   const newId = Date.now().toString();
@@ -126,7 +127,13 @@ export const deletePartner = async (id) => {
 };
 
 // --- BLOG POSTS ---
-export const getBlogPosts = async () => {
+// Bloq yazılarının mətni böyükdür: səhifəyə yalnız açıq olan yazının mətni yazılır
+const trimBlogPosts = (posts) => {
+  const current = typeof window !== 'undefined' ? decodeURIComponent(window.location.pathname).split('/blog/')[1] : '';
+  return (posts || []).map((p) => (p.slug && p.slug === current ? p : { ...p, content: '' }));
+};
+
+export const getBlogPosts = snapshotted('blogPosts', async () => {
   try {
     const snapshot = await withTimeout(getDocs(collection(db, 'blogPosts')));
     if (!snapshot.docs) return [];
@@ -135,7 +142,7 @@ export const getBlogPosts = async () => {
     console.error("Blog postları yükləyərkən xəta:", error);
     return [];
   }
-};
+}, trimBlogPosts);
 
 export const addBlogPost = async (postData) => {
   const newId = Date.now().toString();
@@ -156,7 +163,7 @@ export const deleteBlogPost = async (id) => {
 };
 
 // --- SERVICES ---
-export const getServices = async () => {
+export const getServices = snapshotted('services', async () => {
   try {
     const snapshot = await withTimeout(getDocs(collection(db, 'services')));
     if (!snapshot.docs) return [];
@@ -165,7 +172,7 @@ export const getServices = async () => {
     console.error("Xidmətləri yükləyərkən xəta:", error);
     return [];
   }
-};
+});
 
 export const addService = async (serviceData) => {
   const newId = Date.now().toString();
