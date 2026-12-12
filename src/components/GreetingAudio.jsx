@@ -46,7 +46,7 @@ const GreetingAudio = ({ label = 'Səsli salamı dinlə', className = '', onPlay
     <button type="button" onClick={toggle} aria-pressed={playing} title={greetingAudio.text}
       className={`inline-flex items-center gap-2 rounded-full font-semibold transition-colors ${className}`}>
       {playing ? <Square size={16} aria-hidden="true" /> : <Volume2 size={18} aria-hidden="true" />}
-      {playing ? 'Dayandır' : label}
+      {playing ? 'Saxla' : label}
     </button>
   );
 };
