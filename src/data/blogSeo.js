@@ -433,6 +433,300 @@ Instagram-da real böyümə hazır profil, faydalı Reels, mütəmadi plan, üns
 
 export const newBlogPosts = [
   {
+    id: 'youtube-reklami-nece-verilir',
+    slug: 'youtube-reklami-nece-verilir',
+    title: 'YouTube reklamı necə verilir? Formatlar, qurulma və büdcə (2026)',
+    metaTitle: 'YouTube Reklamı Necə Verilir? Addım-addım Bələdçi 2026',
+    metaDescription: 'YouTube reklamı necə verilir: Google Ads hesabı, reklam formatları (in-stream, bumper, Shorts), auditoriya, video tələbləri və büdcə. Bakıdakı bizneslər üçün praktik bələdçi.',
+    summary: 'YouTube reklamının hansı formatlarda verildiyini, Google Ads üzərindən necə qurulduğunu və hansı videoların yaxşı nəticə verdiyini addım-addım izah edirik.',
+    category: 'Reklam',
+    tags: ['YouTube reklamı', 'Google Ads', 'Video reklam'],
+    date: '2026-12-12',
+    readTime: '8 dəq',
+    image: '/blog_img_16.jpg',
+    content: `YouTube reklamı videonuzu YouTube-da, eləcə də Google-un video tərəfdaş saytlarında seçdiyiniz auditoriyaya göstərməyin yoludur. Azərbaycanda YouTube çox geniş auditoriyaya malikdir, amma bizneslərin çoxu hələ də yalnız Instagram reklamı ilə kifayətlənir. Bu, YouTube-da rəqabətin nisbətən az olması deməkdir.
+
+## YouTube reklamı harada idarə olunur?
+YouTube reklamları ayrıca platformada yox, Google Ads hesabı üzərindən qurulur. Lazım olanlar:
+1. Google Ads hesabı və ödəniş üsulu.
+2. YouTube kanalı — reklam videosu bu kanala yüklənir. Video ictimai olmaya bilər, "siyahıda olmayan" (unlisted) kimi yükləmək kifayətdir.
+3. YouTube kanalının Google Ads hesabına bağlanması — bu, statistikanı və remarketinq auditoriyalarını görməyə imkan verir.
+
+## Reklam formatları
+### Ötürülə bilən in-stream reklam
+Videodan əvvəl, ortasında və ya sonunda göstərilir. İzləyici bir neçə saniyədən sonra reklamı keçə bilər. Ən geniş yayılmış formatdır; çox vaxt ödəniş izləyici reklamı müəyyən müddət izləyəndə və ya ona basanda tutulur.
+
+### Ötürülə bilməyən in-stream reklam
+Qısa reklamdır və sonuna qədər izlənməlidir. Mesajın tam çatdırılması vacib olanda istifadə olunur.
+
+### Bumper reklam
+6 saniyəlik qısa reklam. Tanınma və yadda qalma üçün, xüsusən daha uzun reklamla birlikdə yaxşı işləyir.
+
+### In-feed reklam
+YouTube axtarış nəticələrində və tövsiyələrdə görünür. İnsan özü basıb videoya keçir — bu, maraqlı və izahlı videolar üçün uyğundur.
+
+### Shorts reklamı
+Şaquli qısa videolar arasında göstərilir. Instagram Reels və TikTok üçün hazırladığınız videoları burada da istifadə etmək mümkündür.
+
+## Addım-addım qurulma
+1. **Məqsədi seçin:** satış, müraciətlər, sayt trafiki, brend tanınması və ya məhsula maraq.
+2. **Kampaniya növü:** Video kampaniyası. Google bəzi hallarda məqsədə görə uyğun alt növ təklif edir.
+3. **Büdcə və tarix:** gündəlik və ya ümumi büdcə.
+4. **Məkan və dil:** Bakı və ya Azərbaycan, Azərbaycan və rus dilləri.
+5. **Auditoriya:** yaş, maraqlar, axtarış niyyəti, kanalınızı izləyənlər, saytınıza girənlər.
+6. **Reklam:** YouTube video linki, sayta keçid ünvanı, başlıq və çağırış düyməsi.
+
+## Hansı video işləyir?
+- **İlk 5 saniyə hər şeydir:** ötürülə bilən reklamda izləyici qərarı ilk saniyələrdə verir. Brendi və problemi əvvəldə göstərin.
+- **Bir mesaj:** bir videoda bir təklif.
+- **Aydın çağırış:** "Sayta keçin", "İndi zəng edin" — həm səsdə, həm ekranda.
+- **Səssiz də başa düşülməlidir:** altyazı və ekranda yazı.
+- **Formatlar üçün ayrı versiyalar:** üfüqi (16:9) əsas reklam üçün, şaquli (9:16) Shorts üçün, 6 saniyəlik qısa versiya bumper üçün.
+
+Reklam videosu yoxdursa, [professional video çəkiliş](/xidmetlerimiz/professional-video-cekilis) və ya [AI video](/xidmetlerimiz/ai-suni-intellekt-video-hazirlanmasi) ilə hazırlamaq olar.
+
+## Büdcə necə planlaşdırılır?
+Reklam büdcəsini özünüz təyin edirsiniz və o, birbaşa Google-a ödənilir. Kiçik büdcə ilə başlayıb ilk günlərdə izlənmə faizinə, klik və müraciət sayına baxmaq, sonra işləyən reklama büdcəni artırmaq düzgün yanaşmadır. Qiymətə sahədəki rəqabət, auditoriya və videonun keyfiyyəti təsir edir.
+
+## Nəticəni necə ölçmək olar?
+- **İzlənmə faizi:** videonun neçə faizi izlənir — mesajınızın çatıb-çatmadığını göstərir.
+- **Klik və sayta keçid:** reklam hərəkətə gətirirmi?
+- **Konversiyalar:** saytda müraciət və satış — bunun üçün Google Ads konversiya izləməsi qurulmalıdır.
+- **Brend axtarışının artması:** reklamdan sonra insanlar şirkətinizin adını Google-da axtarırmı?
+
+## Ən çox edilən səhvlər
+- Televiziya reklamını olduğu kimi YouTube-a qoymaq — başlanğıcı uzun olan video ötürülür.
+- Auditoriyanı seçməmək və reklamı hamıya göstərmək.
+- Saytda konversiya izləməsi qurmamaq.
+- Yalnız bir video ilə işləmək.
+
+## Nəticə
+YouTube reklamı video ilə həm tanınma, həm də müraciət gətirmək üçün güclü kanaldır, xüsusən Instagram-dan fərqli auditoriyaya çatmaq istəyirsinizsə. YouTube reklamının qurulmasını və idarəsini bizə həvalə etmək istəyirsinizsə, [YouTube reklamı xidmətimizə](/xidmetlerimiz/youtube-reklamlari) baxın — idarəetmə aylıq 200 AZN-dir, reklam büdcəsi ayrıca olur.`,
+    faq: [
+      { q: 'YouTube reklamı harada verilir?', a: 'YouTube reklamları Google Ads hesabı üzərindən qurulur. Reklam videosu YouTube kanalına yüklənməlidir, ictimai olması vacib deyil.' },
+      { q: 'YouTube reklamının hansı formatları var?', a: 'Ötürülə bilən və ötürülə bilməyən in-stream reklamlar, 6 saniyəlik bumper reklamlar, in-feed reklamlar və Shorts reklamları.' },
+      { q: 'YouTube reklamı üçün hansı video lazımdır?', a: 'Brendi və problemi ilk saniyələrdə göstərən, bir mesajı olan, altyazılı və aydın çağırışı olan video. Shorts üçün şaquli versiya da hazırlamaq tövsiyə olunur.' },
+      { q: 'Netra-da YouTube reklamının idarəsi neçəyədir?', a: 'İdarəetmə aylıq 200 AZN-dir. YouTube-a ödənilən reklam büdcəsi ayrıca olur.' },
+    ],
+  },
+
+  {
+    id: 'tiktok-reklami-nece-verilir',
+    slug: 'tiktok-reklami-nece-verilir',
+    title: 'TikTok reklamı necə verilir və nəyə diqqət etmək lazımdır?',
+    metaTitle: 'TikTok Reklamı Necə Verilir? TikTok Ads Bələdçisi 2026',
+    metaDescription: 'TikTok reklamı necə verilir: TikTok Ads Manager, Spark Ads, In-Feed reklam, auditoriya, video tələbləri və büdcə. TikTok-da reklamın Instagram-dan fərqi və ən çox edilən səhvlər.',
+    summary: 'TikTok reklamının hansı yollarla verildiyini, TikTok Ads Manager-də kampaniyanın necə qurulduğunu və TikTok-da hansı reklam videolarının işlədiyini izah edirik.',
+    category: 'Reklam',
+    tags: ['TikTok reklamı', 'TikTok Ads', 'Video reklam'],
+    date: '2026-12-12',
+    readTime: '7 dəq',
+    image: 'https://images.unsplash.com/photo-1611162616475-46b635cb6868?auto=format&fit=crop&w=800&q=80',
+    content: `TikTok reklamı qısa video ilə böyük auditoriyaya sürətli çatmağın yoludur. TikTok-un özəlliyi budur ki, burada "reklam kimi görünən" reklam pis işləyir. İnsanlar platformaya əyləncə və maraqlı məzmun üçün gəlir, ona görə ən yaxşı reklamlar adi TikTok videosuna bənzəyənlərdir.
+
+## TikTok-da reklam vermənin yolları
+### 1. Tətbiqdən "Promote"
+Öz videonuzu birbaşa TikTok tətbiqindən təşviq etmək olar. Bu, sürətli və sadədir, amma hədəfləmə və ölçmə imkanları məhduddur — Instagram-dakı "Gücləndir" düyməsinə bənzəyir.
+
+### 2. TikTok Ads Manager
+Peşəkar reklam paneli. Burada kampaniya məqsədi, auditoriya, büdcə, A/B test və ətraflı hesabatlar var. Ciddi nəticə üçün bu yol tövsiyə olunur.
+
+## Əsas reklam formatları
+- **In-Feed reklam:** "Sizin üçün" axınında adi videolar arasında göstərilən reklam.
+- **Spark Ads:** öz hesabınızdakı və ya razılıqla bloqerin hesabındakı mövcud videonu reklam kimi istifadə etmək. Bəyənmə, şərh və izləyicilər həmin videoda və hesabda qalır, ona görə Spark Ads çox vaxt daha təbii görünür.
+- **Böyük brend formatları:** tətbiq açılanda göstərilən reklamlar və brend çağırışları kimi formatlar adətən böyük büdcəli kampaniyalar üçündür.
+
+## TikTok Ads Manager-də qurulma
+1. **Reklam hesabı açın** və ödəniş üsulunu əlavə edin.
+2. **Məqsədi seçin:** çatma, video baxışları, trafik, müraciətlər, satış və s.
+3. **Auditoriya:** məkan, yaş, cins, dil, maraqlar və davranış. Saytınıza girənlər üçün TikTok Pixel quraşdırmaq lazımdır.
+4. **Büdcə və cədvəl:** gündəlik və ya ümumi büdcə. TikTok-un kampaniya və reklam qrupu üçün minimum büdcə tələbləri var.
+5. **Reklam:** şaquli video, mətn, çağırış düyməsi və keçid ünvanı.
+
+## Hansı videolar işləyir?
+- **Şaquli (9:16) format və səs:** TikTok-da səs vacibdir, insanların çoxu səslə izləyir.
+- **İlk saniyədə hook:** sual, problem, gözlənilməz görüntü.
+- **İnsan danışır:** telefona birbaşa danışan real insan çox vaxt cilalanmış reklam çəkilişindən yaxşı işləyir.
+- **Trend formatlar:** populyar səslər və formatlar — amma brendinizə uyğun olanlar.
+- **Tez-tez yeniləmə:** TikTok-da kreativlər tez "yorulur", ona görə yeni videolar mütəmadi əlavə olunmalıdır.
+
+Orqanik TikTok strategiyası haqqında [TikTok-da kəşfətə necə düşmək olar](/blog/tiktok-kesfet-trend-sirleri) yazımızda danışmışıq.
+
+## TikTok reklamı Instagram reklamından nə ilə fərqlənir?
+- TikTok-da auditoriya daha çox əyləncə axtarır, Instagram-da isə insanlar həm də konkret brendləri izləyir və Direct-də yazır.
+- TikTok-da kreativin ömrü qısadır — daha çox video lazımdır.
+- Instagram Direct satış üçün daha alışqandır; TikTok-da çox vaxt sayta, WhatsApp-a və ya profilə yönləndirmək lazım gəlir.
+
+Hansı platformanın uyğun olduğu auditoriyanızdan asılıdır. Çox vaxt ən yaxşı nəticə eyni videoların hər iki platformada test edilməsindən alınır.
+
+## Ən çox edilən səhvlər
+- Instagram üçün hazırlanmış rəsmi reklamı TikTok-a olduğu kimi qoymaq.
+- Bir videonu həftələrlə yeniləmədən işlətmək.
+- Pixel və ölçmə qurmamaq.
+- Auditoriyanı çox daraltmaq.
+
+## Nəticə
+TikTok reklamı düzgün videolarla qısa müddətdə geniş auditoriyaya çatmağa imkan verir. Burada uğurun açarı mütəmadi, səmimi və platformaya uyğun videolardır. TikTok reklamınızı biz quraq istəyirsinizsə, [TikTok reklamı xidmətimizə](/xidmetlerimiz/tiktok-reklamlari) baxın — idarəetmə aylıq 150 AZN-dir, reklam büdcəsi ayrıca olur.`,
+    faq: [
+      { q: 'TikTok reklamı harada verilir?', a: 'Sadə təşviq üçün TikTok tətbiqindəki "Promote" funksiyası, tam imkanlar üçün isə TikTok Ads Manager istifadə olunur.' },
+      { q: 'Spark Ads nədir?', a: 'Spark Ads öz hesabınızdakı və ya razılıqla bloqerin hesabındakı mövcud TikTok videosunu reklam kimi istifadə etməkdir. Videonun reaksiyaları və izləyicilər orijinal hesabda qalır.' },
+      { q: 'TikTok reklamı üçün hansı video lazımdır?', a: 'Şaquli, səsli, ilk saniyədə diqqət çəkən və adi TikTok videosuna bənzəyən, səmimi video.' },
+      { q: 'Netra-da TikTok reklamının idarəsi neçəyədir?', a: 'İdarəetmə aylıq 150 AZN-dir. TikTok-a ödənilən reklam büdcəsi ayrıca olur.' },
+    ],
+  },
+
+  {
+    id: 'seo-xidmeti-qiymeti',
+    slug: 'seo-xidmeti-qiymeti',
+    title: 'SEO xidmətinin qiyməti nədən asılıdır? Ödəmədən əvvəl bilməli olduqlarınız',
+    metaTitle: 'SEO Xidməti Qiyməti — Nədən Asılıdır və Nəyə Diqqət Etməli',
+    metaDescription: 'SEO xidməti neçəyə başa gəlir və qiymət nədən asılıdır? Audit, texniki SEO, məzmun, yerli SEO, linklər. Qiymət modelləri, SEO xidməti seçərkən təhlükəli vədlər və düzgün suallar.',
+    summary: 'SEO xidmətinin qiymətini nəyin müəyyən etdiyini, hansı ödəniş modellərinin olduğunu və SEO xidməti seçərkən hansı vədlərdən çəkinmək lazım olduğunu izah edirik.',
+    category: 'Veb Sayt',
+    tags: ['SEO', 'SEO qiyməti', 'SEO xidməti'],
+    date: '2026-12-12',
+    readTime: '7 dəq',
+    image: 'https://images.unsplash.com/photo-1571171637578-41bc2dd41cd2?auto=format&fit=crop&w=800&q=80',
+    content: `"SEO neçəyə olur?" sualına dürüst cavab budur: sabit qiymət yoxdur. Eyni "SEO xidməti" adı altında bir səhifəyə açar söz yazmaq da, aylarla davam edən texniki, məzmun və nüfuz işi də satılır. Bu yazıda qiymətin nədən asılı olduğunu və ödəmədən əvvəl nəyi soruşmaq lazım olduğunu izah edirik.
+
+## SEO xidmətinə nələr daxil ola bilər?
+### Audit
+Saytın indiki vəziyyətinin yoxlanması: indeksləmə, texniki xətalar, sürət, məzmun, rəqiblər. Audit işin başlanğıc nöqtəsidir — onsuz nə ediləcəyini bilmək olmaz.
+
+### Texniki SEO
+Saytın Google tərəfindən düzgün oxunması: sitemap, robots.txt, canonical teqlər, təkrar səhifələr, sürət, mobil uyğunluq, strukturlu məlumat (schema). Bəzən bir texniki xəta bütün saytın görünməsinə mane olur.
+
+### Səhifə optimallaşdırması
+Hər səhifənin başlığı, təsviri, başlıqları və mətni konkret axtarış sorğusuna uyğunlaşdırılır.
+
+### Məzmun
+Müştərilərin real suallarına cavab verən yeni səhifələr və bloq yazıları. Rəqabətli sahələrdə ən çox vaxt aparan və ən böyük təsir göstərən hissədir.
+
+### Yerli SEO
+Google Biznes Profili, xəritədə görünmə, rəylər. Ətraflı: [Google Biznes Profili necə açılır](/blog/local-seo-ve-google-my-business-qeydiyyati).
+
+### Nüfuz və linklər
+Etibarlı saytlardan istinadlar. Burada keyfiyyət sayından vacibdir.
+
+### GEO (süni intellekt axtarışı)
+ChatGPT, Perplexity və Google-un AI cavablarında şirkətin adının çəkilməsi üçün işlər.
+
+## Qiymətə nə təsir edir?
+- **Saytın ölçüsü və vəziyyəti:** 10 səhifəlik sayt ilə minlərlə məhsulu olan e-ticarət saytı fərqli iş həcmi tələb edir. Texniki problemləri çox olan sayt əvvəlcə "təmir" tələb edir.
+- **Rəqabət:** "Bakıda SMM agentliyi" ilə dar bir niş sorğusu arasında böyük fərq var.
+- **Hədəflər:** neçə xidmət, neçə şəhər, neçə dil?
+- **Məzmunun həcmi:** ayda neçə yeni səhifə və yazı hazırlanacaq?
+- **Saytda dəyişiklik imkanı:** saytın kodu və ya idarə paneli əlçatandırmı?
+
+## Ödəniş modelləri
+- **Birdəfəlik audit:** vəziyyətin yoxlanması və iş planı.
+- **Layihə:** müəyyən işlər — məsələn, texniki problemlərin düzəldilməsi və ya yeni saytın SEO-ya hazırlanması.
+- **Aylıq xidmət:** davamlı məzmun, optimallaşdırma, monitorinq və hesabat. SEO uzunmüddətli iş olduğu üçün ən çox yayılmış modeldir.
+
+## Bu vədlərdən çəkinin
+- **"Bir həftəyə Google-da 1-ci yer":** Google-da yeri heç kim zəmanət edə bilməz.
+- **"Min link paketi":** keyfiyyətsiz linklər sayta zərər verə bilər.
+- **Gizli mətn və açar söz doldurma:** Google bunu spam sayır və cəzalandırır.
+- **Hesabatsız iş:** nə edildiyini və nəticəni göstərməyən xidmət.
+
+## SEO xidməti seçərkən verilməli suallar
+1. İlk ay konkret olaraq nə ediləcək?
+2. Hansı sorğular hədəflənir və niyə?
+3. Nəticə necə ölçüləcək — Google Search Console-a çıxışım olacaqmı?
+4. Saytda hansı dəyişikliklər ediləcək və kim edəcək?
+5. Hesabat nə qədər tez-tez veriləcək?
+
+## SEO-ya nə qədər büdcə ayırmaq lazımdır?
+Bunu biznes iqtisadiyyatı ilə müqayisə edin: SEO-dan gələn bir müştəri sizə nə qədər qazanc gətirir və reklamla eyni müştərini əldə etmək neçəyə başa gəlir? SEO-nun nəticəsi vaxt tələb edir, amma reklamdan fərqli olaraq büdcə dayananda dərhal itmir. Ona görə uzunmüddətli planlaşdıran biznes üçün sərfəlidir.
+
+## Nəticə
+SEO qiyməti saytın vəziyyətindən, rəqabətdən və görüləcək işin həcmindən asılıdır. Ödəmədən əvvəl nə ediləcəyini, necə ölçüləcəyini və hansı nəticənin real olduğunu aydınlaşdırın. Netra-da SEO və GEO xidmətinin qiyməti saytınıza baxdıqdan sonra fərdi hesablanır, konsultasiya pulsuzdur: [SEO və GEO xidməti](/xidmetlerimiz/seo-geo-xidmeti). SEO-nun əsaslarını [SEO nədir](/blog/seo-nedir-ve-biznes-ucun-niye-vacibdir) yazısında izah etmişik.`,
+    faq: [
+      { q: 'SEO xidmətinin qiyməti nədən asılıdır?', a: 'Saytın ölçüsündən və texniki vəziyyətindən, sahədəki rəqabətdən, hədəf sorğuların sayından və hazırlanacaq məzmunun həcmindən.' },
+      { q: 'SEO-da Google-da 1-ci yer zəmanəti vermək olar?', a: 'Xeyr. Google-da yeri heç kim zəmanət edə bilməz. Belə vəd edən xidmətə ehtiyatla yanaşmaq lazımdır.' },
+      { q: 'SEO birdəfəlik, yoxsa aylıq ödənilir?', a: 'Hər ikisi mümkündür: birdəfəlik audit və ya layihə, eləcə də davamlı aylıq xidmət. SEO uzunmüddətli iş olduğu üçün aylıq model daha çox yayılıb.' },
+      { q: 'Netra-da SEO xidməti neçəyədir?', a: 'Qiymət saytınıza və hədəflərinizə baxdıqdan sonra fərdi hesablanır. İlk konsultasiya pulsuzdur.' },
+    ],
+  },
+
+  {
+    id: 'sayt-sifarisi-neye-diqqet-etmeli',
+    slug: 'sayt-sifarisi-neye-diqqet-etmeli',
+    title: 'Sayt sifarişi: sayt yığdırmazdan əvvəl nəyə diqqət etməli? (Yoxlama siyahısı)',
+    metaTitle: 'Sayt Sifarişi — Sayt Yığdırmazdan Əvvəl 10 Vacib Sual',
+    metaDescription: 'Sayt sifariş etməzdən əvvəl nəyə diqqət etməli: domen və hostinq kimin adına olacaq, mobil uyğunluq, SEO, sürət, admin panel, dəstək. Sayt sifarişi üçün praktik yoxlama siyahısı.',
+    summary: 'Sayt sifariş verməzdən əvvəl soruşmalı olduğunuz suallar və sonradan problem yaratmamaq üçün müqavilədə aydınlaşdırılmalı məqamlar.',
+    category: 'Veb Sayt',
+    tags: ['Sayt sifarişi', 'Veb sayt', 'Sayt hazırlanması'],
+    date: '2026-12-12',
+    readTime: '7 dəq',
+    image: '/blog_img_25.jpg',
+    content: `Sayt sifarişində ən böyük problemlər adətən qiymətdə yox, sonradan üzə çıxan məqamlardadır: domen başqasının adınadır, saytı dəyişmək olmur, Google-da görünmür, telefonda pis açılır. Bu yazı sayt sifariş verməzdən əvvəl aydınlaşdırmalı olduğunuz sualları bir yerə toplayır.
+
+Saytın qiyməti haqqında ayrıca yazımız var: [sayt qiyməti 2026](/blog/sayt-qiymeti-2026-veb-sayt-hazirlanmasi-nece-olur).
+
+## 1. Sayt nə üçündür?
+Sifarişdən əvvəl məqsədi yazın:
+- Reklamdan gələn insanları müraciətə çevirmək? Landing page kifayət edə bilər.
+- Şirkəti, xidmətləri və işləri təqdim etmək? Korporativ sayt.
+- Onlayn satış? E-ticarət saytı.
+- Google-dan müştəri gəlməsi? Hər xidmət üçün ayrıca səhifə və bloq lazımdır.
+
+Hansı saytın uyğun olduğunu [bu yazıda](/blog/hansi-veb-sayt-novu-uygundur) ətraflı izah etmişik.
+
+## 2. Domen və hostinq kimin adına olacaq?
+Bu, ən vacib sualdır. Domen (məsələn, sizinsirket.az) və hostinq sizin adınıza və ya sizin idarə etdiyiniz hesabda olmalıdır. Əks halda hazırlayan şirkətlə yollar ayrılanda saytınızı itirə bilərsiniz.
+
+## 3. Saytı özünüz dəyişə biləcəksinizmi?
+Qiymət, şəkil, xəbər və ya yeni xidmət əlavə etmək üçün hər dəfə hazırlayana müraciət etməli olacaqsınızmı? Admin panelin olub-olmadığını və nəyi dəyişməyə imkan verdiyini soruşun.
+
+## 4. Mobil uyğunluq
+Ziyarətçilərin böyük hissəsi saytı telefondan açır. Sifarişdən əvvəl hazırlayanın əvvəlki işlərini öz telefonunuzda açıb yoxlayın.
+
+## 5. Sürət
+Yavaş açılan saytdan insan gözləmədən çıxır, Google da yavaş saytlara üstünlük vermir. Nümunə saytları mobil internetlə açın və hiss edin.
+
+## 6. SEO quruluşu
+Sayt Google-da görünmək üçün hazır olmalıdır:
+- Hər səhifənin öz başlığı və təsviri.
+- Sitemap və Google Search Console-a qoşulma.
+- Hər xidmət üçün ayrıca səhifə.
+- Sürətli və mobil uyğun quruluş.
+
+Bunlar sonradan əlavə edilə bilər, amma əvvəldən düşünülməsi daha ucuz başa gəlir. Ətraflı: [SEO nədir](/blog/seo-nedir-ve-biznes-ucun-niye-vacibdir).
+
+## 7. Müraciət yolları
+Saytın məqsədi müştəri gətirməkdirsə, ziyarətçinin sizinlə əlaqə saxlaması asan olmalıdır: WhatsApp düyməsi, zəng düyməsi, qısa müraciət forması. Bunların hər səhifədə görünməsi vacibdir.
+
+## 8. Ölçmə
+Google Analytics və reklam verəcəksinizsə, Meta Pixel quraşdırılmalıdır. Onsuz saytın neçə müraciət gətirdiyini bilməyəcəksiniz.
+
+## 9. Mətnlər və şəkillər kimdən?
+Mətnləri kim yazır? Şəkillər sizin real şəkilləriniz olacaq, yoxsa stok? Bu məqamlar həm qiymətə, həm də müddətə təsir edir.
+
+## 10. Təhvildən sonra nə olur?
+- Zəmanət müddətində xətaları kim düzəldir?
+- Yenilik və texniki dəstək necə hesablanır?
+- Saytın ehtiyat nüsxəsi (backup) varmı?
+
+## Müqavilədə yazılmalı olanlar
+- Səhifələrin siyahısı və funksiyalar.
+- Təhvil müddəti və mərhələlər.
+- Domen, hostinq və saytın kodu kimə məxsusdur.
+- Düzəliş sayı.
+- Təhvildən sonrakı dəstək şərtləri.
+
+## Nəticə
+Yaxşı sayt sifarişi gözəl dizayndan çox, düzgün suallarla başlayır: sayt nə üçündür, kimin adınadır, kim idarə edəcək və Google-da necə görünəcək. Sayt sifariş etmək istəyirsinizsə, [veb sayt hazırlanması](/xidmetlerimiz/veb-saytlarin-hazirlanmasi) xidmətimizə və [hazır nümunələrə](/kataloq) baxın.`,
+    faq: [
+      { q: 'Sayt sifariş edərkən ən vacib sual nədir?', a: 'Domen və hostinqin kimin adına olacağı. Onlar sizin adınıza və ya sizin idarə etdiyiniz hesabda olmalıdır.' },
+      { q: 'Saytı sonradan özüm dəyişə bilərəmmi?', a: 'Bu, saytda admin panelin olub-olmamasından asılıdır. Sifarişdən əvvəl hansı hissələri özünüz dəyişə biləcəyinizi soruşun.' },
+      { q: 'Yeni sayt avtomatik Google-da çıxır?', a: 'Sayt Google-a təqdim olunanda indekslənə bilər, amma rəqabətli sorğularda yuxarı çıxmaq üçün SEO quruluşu və ayrıca SEO işi lazımdır.' },
+      { q: 'Sayt sifarişi müqaviləsində nə olmalıdır?', a: 'Səhifələr və funksiyalar, təhvil müddəti, domen və kodun kimə məxsus olduğu, düzəliş sayı və təhvildən sonrakı dəstək şərtləri.' },
+    ],
+  },
+
+  {
     id: 'targeting-nedir',
     slug: 'targeting-nedir',
     title: 'Targeting (target reklam) nədir və necə qurulur?',
