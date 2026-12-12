@@ -1,5 +1,5 @@
 import { lazy, Suspense } from 'react';
-import { BrowserRouter as Router, Routes, Route, useLocation } from 'react-router-dom';
+import { Navigate, BrowserRouter as Router, Routes, Route, useLocation } from 'react-router-dom';
 import { HelmetProvider } from 'react-helmet-async';
 import Header from './components/Header';
 import Footer from './components/Footer';
@@ -60,6 +60,7 @@ function App() {
               <Routes>
                 <Route path="/" element={<Home />} />
                 <Route path="/haqqimizda" element={<About />} />
+                <Route path="/about" element={<Navigate to="/haqqimizda" replace />} />
                 <Route path="/arzuman-orucov" element={<Founder />} />
                 <Route path="/xidmetlerimiz" element={<Services />} />
                 <Route path="/xidmetlerimiz/:slug" element={<ServiceDetail />} />

@@ -125,6 +125,7 @@ const CartSidebar = () => {
             <div className="space-y-3 pb-3 border-b border-gray-100">
               <input 
                 type="text" 
+                aria-label="Ad Soyad"
                 placeholder="Ad Soyad"
                 value={customerName}
                 onChange={e => setCustomerName(e.target.value)}
@@ -132,6 +133,7 @@ const CartSidebar = () => {
               />
               <input 
                 type="tel" 
+                aria-label="Əlaqə nömrəsi"
                 placeholder="Əlaqə Nömrəsi"
                 value={customerPhone}
                 onChange={e => setCustomerPhone(e.target.value)}

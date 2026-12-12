@@ -167,6 +167,7 @@ const Blog = () => {
               <Search className="absolute left-4 top-1/2 transform -translate-y-1/2 text-gray-400" size={20} />
               <input
                 type="text"
+                aria-label="Məqalə axtar"
                 placeholder="Məqalə axtar..."
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
