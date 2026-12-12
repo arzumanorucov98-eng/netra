@@ -239,6 +239,8 @@ export default defineConfig(async () => {
         renderer: '@prerenderer/renderer-puppeteer',
         rendererOptions: {
           maxConcurrentRoutes: 3,
+          // window.__PRERENDER_INJECTED: Firestore məlumatı səhifəyə yazılsın (src/firebase/snapshot.js)
+          inject: { prerender: true },
           renderAfterTime: 5000,
           timeout: 60000,
           // SEOHead/Helmet teqləri (canonical, schema, OG) səhifəyə yazılana qədər gözlə

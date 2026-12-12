@@ -4,6 +4,7 @@ import { Helmet } from 'react-helmet-async';
 import { motion } from 'framer-motion';
 import { Calendar, Clock, ArrowLeft, Tag, ArrowRight } from 'lucide-react';
 import { getBlogPosts } from '../firebase/api';
+import { getSnapshot } from '../firebase/snapshot';
 import { blogCategories } from '../data/blogData';
 import { mergeBlogPosts } from '../data/blogSeo';
 import { webp } from '../utils/img';
@@ -85,12 +86,19 @@ const renderMarkdownContent = (content) => {
   });
 };
 
+const clipDescription = (text = '', max = 158) => {
+  const clean = String(text).replace(/\s+/g, ' ').trim();
+  if (clean.length <= max) return clean;
+  const cut = clean.slice(0, max - 1);
+  return cut.slice(0, cut.lastIndexOf(' ')).replace(/[\s,;:–—-]+$/, '') + '…';
+};
+
 const BlogPost = () => {
   const { slug } = useParams();
   const navigate = useNavigate();
   
-  // Statik datadan ilkin post-u tap (prerender üçün)
-  const codePosts = mergeBlogPosts([]);
+  // İlkin post: prerender zamanı səhifəyə yazılmış Firestore məlumatı, yoxdursa koddakı yazılar
+  const codePosts = mergeBlogPosts(getSnapshot('blogPosts') || []);
   const initialPost = codePosts.find(p => p.slug === slug) || null;
   const [post, setPost] = useState(initialPost);
   const [allPosts, setAllPosts] = useState(codePosts);
@@ -148,11 +156,14 @@ const BlogPost = () => {
     .filter(p => p.category === post.category && p.slug !== post.slug)
     .slice(0, 2);
 
+  // Google təsviri ~160 simvoldan sonra kəsir: söz ortasında yox, son tam sözdə bitir
+  const metaDescription = clipDescription(post.metaDescription || post.summary);
+
   return (
     <>
       <Helmet defer={false}>
         <title>{post.metaTitle || post.title + ' | Netra Marketing'}</title>
-        <meta name="description" content={post.metaDescription || post.summary} />
+        <meta name="description" content={metaDescription} />
         <meta name="keywords" content={post.tags ? post.tags.join(', ') : ''} />
         <meta name="robots" content="index, follow" />
         <meta name="author" content="Netra Marketing" />
@@ -162,7 +173,7 @@ const BlogPost = () => {
 
         {/* Open Graph */}
         <meta property="og:title" content={post.metaTitle || post.title} />
-        <meta property="og:description" content={post.metaDescription || post.summary} />
+        <meta property="og:description" content={metaDescription} />
         <meta property="og:type" content="article" />
         <meta property="og:url" content={`https://netramarketing.az/blog/${post.slug}`} />
         {post.image && <meta property="og:image" content={post.image} />}
@@ -184,7 +195,7 @@ const BlogPost = () => {
         {/* Twitter Card */}
         <meta name="twitter:card" content="summary_large_image" />
         <meta name="twitter:title" content={post.metaTitle || post.title} />
-        <meta name="twitter:description" content={post.metaDescription || post.summary} />
+        <meta name="twitter:description" content={metaDescription} />
         <meta name="twitter:image" content={post.image || 'https://netramarketing.az/logo.jpg'} />
         <meta name="twitter:image:alt" content={post.title} />
 
@@ -193,7 +204,7 @@ const BlogPost = () => {
           '@context': 'https://schema.org',
           '@type': 'BlogPosting',
           headline: post.metaTitle || post.title,
-          description: post.metaDescription || post.summary,
+          description: metaDescription,
           image: post.image || 'https://netramarketing.az/logo.jpg',
           datePublished: post.date,
           dateModified: post.updated || post.date,

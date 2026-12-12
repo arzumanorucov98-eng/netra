@@ -3,16 +3,22 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { categories, websitesData as staticWebsitesData } from '../data/catalogData';
 import WebsiteCard from '../components/WebsiteCard';
 import { getWebsites } from '../firebase/api';
+import { getSnapshot } from '../firebase/snapshot';
+
+const sortWebsites = (data) => [...(data || [])].sort((a, b) => (a.order || 0) - (b.order || 0));
 
 const Catalog = () => {
   const [selectedCategory, setSelectedCategory] = useState("Bütün");
-  const [websitesData, setWebsitesData] = useState(staticWebsitesData);
+  const [websitesData, setWebsitesData] = useState(() => {
+    const snap = getSnapshot('websites');
+    return snap ? sortWebsites(snap) : staticWebsitesData;
+  });
   const [loading, setLoading] = useState(false);
 
   useEffect(() => {
     getWebsites()
       .then(data => {
-        const sortedData = (data || []).sort((a, b) => (a.order || 0) - (b.order || 0));
+        const sortedData = sortWebsites(data);
         setWebsitesData(sortedData);
         setLoading(false);
       })

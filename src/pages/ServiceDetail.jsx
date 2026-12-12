@@ -5,6 +5,7 @@ import { motion } from 'framer-motion';
 import { ArrowLeft, ArrowRight, CheckCircle2 } from 'lucide-react';
 import { servicesList as defaultServicesList } from '../data/content';
 import { getServices } from '../firebase/api';
+import { getSnapshot } from '../firebase/snapshot';
 import { serviceSeo, mergeServices, serviceHref } from '../data/serviceSeo';
 import { pageDates, formatAzDate } from '../data/pageDates';
 
@@ -76,9 +77,13 @@ const renderMarkdownContent = (content) => {
 
 const ServiceDetail = () => {
   const { slug } = useParams();
-  const [servicesList, setServicesList] = useState(() => mergeServices([], defaultServicesList));
+  // Prerender olunmuş səhifədə Firestore xidmətləri artıq var, ilk render onlarla olur
+  const [servicesList, setServicesList] = useState(() => {
+    const snap = getSnapshot('services');
+    return mergeServices(snap?.length ? snap : [], defaultServicesList);
+  });
   // Xidmət statik datada varsa, səhifə dərhal göstərilir; Firestore arxa planda yeniləyir
-  const [loading, setLoading] = useState(() => !mergeServices([], defaultServicesList).some(s => s.slug === slug));
+  const [loading, setLoading] = useState(() => !servicesList.some(s => s.slug === slug));
 
   useEffect(() => {
     getServices().then(data => {
