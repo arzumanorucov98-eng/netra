@@ -8,11 +8,12 @@ const DataContext = createContext();
 
 export const DataProvider = ({ children }) => {
   // Prerender olunmuş səhifədə Firestore məlumatı artıq var: ilk render onunla olur
-  const [companyInfo, setCompanyInfo] = useState(() => getSnapshot('companyInfo') || localCompanyInfo);
+  const [companyInfo, setCompanyInfo] = useState(() => ({ ...localCompanyInfo, ...(getSnapshot('companyInfo') || {}) }));
 
   useEffect(() => {
     getCompanyInfo().then(data => {
-      if (data) setCompanyInfo(data);
+      // Firestore-da olmayan sahələr (məs. ünvan) koddakı dəyərlərlə qalır
+      if (data) setCompanyInfo({ ...localCompanyInfo, ...data });
     }).catch(err => console.error("Error fetching company info:", err));
   }, []);
 

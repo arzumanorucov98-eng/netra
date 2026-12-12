@@ -63,3 +63,11 @@ SMM və rəqəmsal marketinq agentliyinin saytı (Bakı). Dil: Azərbaycan dili.
 - Gizli mətn, açar söz doldurma, saxta reyting/rəy schema-sı əlavə etmə (Google spam qaydaları)
 - `index.html`-ə səhifəyə xas canonical/OG/schema yazma: onları SEOHead idarə edir
 - Şəkilləri 1600px-dən böyük və ya ~250 KB-dan ağır yükləmə
+
+## Render və Firestore snapshot
+- `src/main.jsx` `createRoot` istifadə edir, `hydrateRoot` yox: Puppeteer prerender HTML-i React SSR çıxışı deyil, hydration hər səhifədə uyğunsuzluq verirdi.
+- `src/firebase/snapshot.js`: prerender zamanı (`window.__PRERENDER_INJECTED`, vite.config.js `inject`) Firestore oxumaları `<script id="__netra_data">`-ya yazılır. Komponentlər ilk state-i `getSnapshot(key)` ilə götürür ki, məzmun yükləndikdən sonra dəyişməsin. Yeni ictimai Firestore oxuması əlavə etsən, `snapshotted(key, fn)` ilə bük və komponentdə `getSnapshot`-dan başla.
+- Bloq yazılarının mətni snapshot-a yalnız açıq olan yazı üçün yazılır.
+
+## Yerli SEO (NAP)
+- Ünvan və Google Maps linki `src/data/content.js` (`address`, `mapsUrl`) və `SEOHead.jsx` schema-sındadır; Google Biznes Profili ilə eyni saxla. Firestore `settings/companyInfo` bu sahələri əvəz edə bilər (DataContext birləşdirir).

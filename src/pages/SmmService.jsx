@@ -84,7 +84,7 @@ const SmmService = () => {
           url: URL,
           description: DESCRIPTION,
           areaServed: { '@type': 'City', name: 'Bakı' },
-          provider: { '@id': `${SITE}/#organization`, '@type': 'MarketingAgency', name: 'Netra Marketing', url: SITE, telephone: '+994519784946' },
+          provider: { '@id': `${SITE}/#organization`, '@type': 'ProfessionalService', name: 'Netra Marketing', url: SITE, telephone: '+994519784946' },
           offers: monthly.map((p) => ({
             '@type': 'Offer',
             name: p.name,

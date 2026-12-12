@@ -39,6 +39,14 @@ const Footer = () => {
               {companyInfo.phone}
             </a>
           </div>
+          {companyInfo.address && (
+            <div className="flex items-start space-x-3 text-gray-300">
+              <MapPin size={20} className="text-pink-500 shrink-0 mt-0.5" aria-hidden="true" />
+              <a href={companyInfo.mapsUrl} target="_blank" rel="noopener noreferrer" className="hover:text-white transition-colors">
+                <address className="not-italic">{companyInfo.address}</address>
+              </a>
+            </div>
+          )}
         </div>
 
         <div className="flex flex-col items-center md:items-start space-y-4">
