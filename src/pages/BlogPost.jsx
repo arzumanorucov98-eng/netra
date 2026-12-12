@@ -291,6 +291,9 @@ const BlogPost = () => {
               <Calendar size={16} />
               <time dateTime={post.date}>{post.date}</time>
             </span>
+            {post.updated && post.updated !== post.date && (
+              <span>Yeniləndi: <time dateTime={post.updated}>{post.updated}</time></span>
+            )}
             <span className="flex items-center gap-1">
               <Clock size={14} />
               {post.readTime}

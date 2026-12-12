@@ -13,6 +13,7 @@ import CaseCarousel from '../components/CaseCarousel';
 import { enrichPartners } from '../data/partnerLinks';
 import { mergeServices, serviceHref } from '../data/serviceSeo';
 import { webp } from '../utils/img';
+import { pageDates, formatAzDate } from '../data/pageDates';
 
 
 const Home = () => {
@@ -105,7 +106,7 @@ const Home = () => {
                   >
                     <img
                       src={webp(p.logo)}
-                      alt={i < displayPartners.length ? p.name : ''}
+                      alt={`${p.name} loqosu`}
                       title={p.name}
                       width="88"
                       height="88"
@@ -290,6 +291,7 @@ const Home = () => {
               </details>
             ))}
           </div>
+          <p className="mt-8 text-center text-sm text-gray-500">Son yenilənmə: <time dateTime={pageDates['/']}>{formatAzDate(pageDates['/'])}</time></p>
         </div>
       </section>
     </div>

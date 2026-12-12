@@ -29,7 +29,7 @@ SMM və rəqəmsal marketinq agentliyinin saytı (Bakı). Dil: Azərbaycan dili.
 - RSS: build zamanı `dist/rss.xml` (vite.config.js → `rssPlugin`), `index.html`-də `<link rel="alternate">`
 - Schema-larda Netra həmişə `{ '@id': 'https://netramarketing.az/#organization' }` ilə bağlanır
 - AI axtarışı (GEO): `public/llms.txt`, `public/llms-full.txt`, `public/robots.txt`
-- Paket qiymətləri dəyişəndə bunları da yenilə: `faq.js`, `seoConfig.js` (`/paketler`), `llms.txt`, `llms-full.txt`
+- Paket qiymətləri dəyişəndə bunları da yenilə: `faq.js`, `packagesGuide.js`, `seoConfig.js` (`/paketler`), `llms.txt`, `llms-full.txt`
 
 ## Xidmət səhifələri
 - SMM əsas səhifəsi: `/smm-xidmeti` (`src/pages/SmmService.jsx`); `/xidmetlerimiz/sosial-media-idareciliyi` → 301 bura

@@ -5,6 +5,7 @@ import { caseStudies, getCaseBySlug, caseImages, caseCard } from '../data/caseSt
 import ParticleNetwork from '../components/ParticleNetwork';
 import { CaseCard } from '../components/CaseCarousel';
 import { webp } from '../utils/img';
+import { pageDates, formatAzDate } from '../data/pageDates';
 
 const SITE = 'https://netramarketing.az';
 const WA = 'https://wa.me/994519784946?text=Salam%2C%20i%C5%9F%20n%C3%BCmun%C9%99l%C9%99rinizi%20g%C3%B6rd%C3%BCm%2C%20m%C9%99lumat%20almaq%20ist%C9%99yir%C9%99m';
@@ -60,6 +61,7 @@ const CaseStudy = () => {
           url,
           image: [`${SITE}${card}`, ...caseImages(c.slug).map((i) => `${SITE}${i}`)],
           inLanguage: 'az',
+          dateModified: pageDates.caseStudy,
           about: { '@type': 'Organization', name: c.name },
           author: { '@id': `${SITE}/#organization`, '@type': 'Organization', name: 'Netra Marketing', url: SITE },
           publisher: { '@id': `${SITE}/#organization`, '@type': 'Organization', name: 'Netra Marketing' },
@@ -83,6 +85,7 @@ const CaseStudy = () => {
             <h1 className="mt-4 text-3xl md:text-5xl font-extrabold leading-tight">
               <span className="text-white">{titleA}:</span> <span className="metal-text">{titleB}</span>
             </h1>
+            <p className="mt-3 text-sm text-slate-400">Son yenilənmə: <time dateTime={pageDates.caseStudy}>{formatAzDate(pageDates.caseStudy)}</time></p>
 
             <img
               src={webp(card)}
