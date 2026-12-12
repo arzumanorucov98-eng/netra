@@ -8,6 +8,7 @@ import { getSnapshot } from '../firebase/snapshot';
 import { blogCategories } from '../data/blogData';
 import { mergeBlogPosts } from '../data/blogSeo';
 import { webp } from '../utils/img';
+import { formatAzDate } from '../data/pageDates';
 
 const Blog = () => {
   const { category } = useParams();
@@ -33,30 +34,38 @@ const Blog = () => {
     return matchesCategory && matchesSearch;
   });
 
+  // Siyahının real son yenilənməsi: kateqoriyadakı ən yeni yazının (updated || date) tarixi
+  const lastModified = posts
+    .filter((p) => selectedCategory === 'Hamısı' || p.category === selectedCategory)
+    .map((p) => p.updated || p.date)
+    .filter((d) => /^\d{4}-\d{2}-\d{2}$/.test(d || ''))
+    .sort()
+    .pop();
+
   // SEO meta tag-ları kateqoriyaya görə dəyişir
   const categoryMeta = {
     'Hamisi': {
-      title: 'Blog | SMM, Reklam və Rəqəmsal Marketinq Məqalələri | Netra',
+      title: 'Marketinq Blogu: SMM, Reklam, SEO Məqalələri | Netra Marketing',
       description: 'SMM, Instagram reklamları, Google Ads, SEO və rəqəmsal marketinq haqqında peşəkar məqalələr. Azərbaycan biznesləri üçün praktiki marketinq tövsiyələri.',
       keywords: 'marketinq blog Azərbaycan, SMM məqalələr, rəqəmsal marketinq blogu, Instagram reklam bələdçi, SEO öyrən, sosial media tövsiyələri',
     },
     'SMM': {
-      title: 'SMM Haqqında Məqalələr | Sosial Media Marketinq Blogu | Netra',
+      title: 'SMM Məqalələri: Sosial Media Marketinq | Netra Marketing',
       description: 'SMM strategiyası, sosial media idarəçiliyi, kontent planlasırması və SMM xidmətləri haqqında peşəkar məqalələr. Biznesinizi sosial mediada böyüdün.',
       keywords: 'SMM məqalələri, sosial media marketinq, SMM strategiyası, kontent planlasırma, Instagram idarəçiliyi, SMM ne bələdçi',
     },
     'Reklam': {
-      title: 'Reklam Məqalələri | Instagram və Google Ads Bələdçiləri | Netra',
+      title: 'Reklam Məqalələri: Instagram, Google Ads | Netra Marketing',
       description: 'Instagram sponsorlu reklam, Meta Ads, Google Ads, TikTok reklamı və performans marketinq haqqında ətraflı bələdçilər. Hədəfli reklam ilə satış artırın.',
       keywords: 'Instagram reklam bələdçi, Meta Ads tövsiyələri, Google Ads Azərbaycan, target reklam məqalə, performans marketinq',
     },
     'Strategiya': {
-      title: 'Marketinq Strategiyası Məqalələri | Rəqəmsal Strategiya | Netra',
+      title: 'Marketinq Strategiyası Məqalələri | Netra Marketing',
       description: 'Rəqəmsal marketinq strategiyası, brendinq, satış artırma tünləri və AI marketinq haqqında peşəkar məqalələr. Azərbaycanda bizneslər üçün.',
       keywords: 'marketinq strategiyası Azərbaycan, brendinq məqalə, satış artırmaq yolları, AI marketinq, rəqəmsal strategiya',
     },
     'Veb Sayt': {
-      title: 'Veb Sayt Haqqında Məqalələr | SEO və Sayt Məsləhətləri | Netra',
+      title: 'Veb Sayt və SEO Məqalələri | Netra Marketing',
       description: 'Veb sayt hazırlanması, SEO optimizasiyası, sayt növləri və veb saytın vacibləyi haqqında ətraflı məqalələr. Biznesiniz üçün doğru saytı seçin.',
       keywords: 'veb sayt hazırlanması məqalə, SEO Azərbaycan, sayt növ seçimi, landing page, e-ticarət saytı məsləhət',
     },
@@ -109,6 +118,7 @@ const Blog = () => {
           description: pageDescription,
           url: canonicalUrl,
           inLanguage: 'az',
+          ...(lastModified ? { dateModified: lastModified } : {}),
           isPartOf: { '@id': 'https://netramarketing.az/#website' },
           publisher: {
             '@id': 'https://netramarketing.az/#organization',
@@ -145,6 +155,9 @@ const Blog = () => {
             <p className="text-xl text-gray-600">
               Rəqəmsal marketinq, SMM və biznes inkişafı haqqında peşəkar məqalələr
             </p>
+            {lastModified && (
+              <p className="mt-3 text-sm text-gray-500">Son yenilənmə: <time dateTime={lastModified}>{formatAzDate(lastModified)}</time></p>
+            )}
           </motion.div>
 
           {/* Axtarış və Kateqoriya Filtri */}

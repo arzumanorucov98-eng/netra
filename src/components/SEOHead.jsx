@@ -113,6 +113,20 @@ const getBreadcrumbSchema = (path) => {
   };
 };
 
+// WebSite + Organization (ProfessionalService) schema-ları bütün ictimai səhifələrdə.
+// AI axtarış sistemləri səhifəni ayrıca oxuyur: yalnız @id istinadı kifayət etmir, ad, loqo,
+// telefon və ünvan hər səhifədə olmalıdır. Bloq/xidmət/iş nümunəsi səhifələri də bunu alır.
+export const SiteSchema = () => {
+  const { pathname } = useLocation();
+  if (pathname.startsWith('/admin')) return null;
+  return (
+    <Helmet defer={false}>
+      <script type="application/ld+json">{JSON.stringify(WEBSITE_SCHEMA)}</script>
+      <script type="application/ld+json">{JSON.stringify(ORGANIZATION_SCHEMA)}</script>
+    </Helmet>
+  );
+};
+
 const SEOHead = () => {
   const location = useLocation();
   const path = location.pathname;
@@ -169,17 +183,7 @@ const SEOHead = () => {
       <meta name="twitter:image" content={DEFAULT_IMAGE} />
       <meta name="twitter:image:alt" content={`${SITE_NAME} — Rəqəmsal Marketinq`} />
 
-      {/* JSON-LD: WebSite Schema (hər səhifədə) */}
-      <script type="application/ld+json">
-        {JSON.stringify(WEBSITE_SCHEMA)}
-      </script>
-
-      {/* JSON-LD: Organization + LocalBusiness (yalnız ana səhifədə) */}
-      {isHome && (
-        <script type="application/ld+json">
-          {JSON.stringify(ORGANIZATION_SCHEMA)}
-        </script>
-      )}
+      {/* WebSite və Organization schema-ları hər səhifədə SiteSchema-dan gəlir */}
       {isHome && (
         <script type="application/ld+json">
           {JSON.stringify(FAQ_SCHEMA)}

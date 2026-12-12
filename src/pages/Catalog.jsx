@@ -4,8 +4,68 @@ import { categories, websitesData as staticWebsitesData } from '../data/catalogD
 import WebsiteCard from '../components/WebsiteCard';
 import { getWebsites } from '../firebase/api';
 import { getSnapshot } from '../firebase/snapshot';
+import { Link } from 'react-router-dom';
+import { Helmet } from 'react-helmet-async';
+import { pageDates, formatAzDate } from '../data/pageDates';
+import { catalogTypes, catalogIncluded, catalogFaq } from '../data/catalogGuide';
 
 const sortWebsites = (data) => [...(data || [])].sort((a, b) => (a.order || 0) - (b.order || 0));
+
+// Kataloqun altında izah, sayt növləri və FAQ (qiymətlər yalnız kartlarda)
+const CatalogGuide = () => (
+  <div className="max-w-4xl mx-auto mt-20 space-y-14 text-gray-700">
+    <Helmet defer={false}>
+      <script type="application/ld+json">{JSON.stringify({
+        '@context': 'https://schema.org',
+        '@type': 'FAQPage',
+        mainEntity: catalogFaq.map(({ question, answer }) => ({ '@type': 'Question', name: question, acceptedAnswer: { '@type': 'Answer', text: answer } })),
+      })}</script>
+    </Helmet>
+
+    <section>
+      <h2 className="text-2xl md:text-3xl font-bold text-secondary mb-5">Kataloqdan sayt sifarişi necə işləyir?</h2>
+      <p className="text-lg leading-relaxed">
+        Kataloqdakı hər sayt demosu açılan hazır şablondur. Bəyəndiyiniz şablonu demo olaraq açıb baxırsınız və kartın üzərindən sifariş verirsiniz.
+        Qiymət hər şablonun kartında yazılıb.
+        Ətraflı məlumat <Link to="/xidmetlerimiz/veb-saytlarin-hazirlanmasi" className="text-primary font-semibold underline">veb sayt hazırlanması xidməti</Link> səhifəsindədir.
+      </p>
+    </section>
+
+    <section>
+      <h2 className="text-2xl md:text-3xl font-bold text-secondary mb-6">Hansı saytları hazırlayırıq?</h2>
+      <ul className="grid md:grid-cols-2 gap-4">
+        {catalogTypes.map((t) => (
+          <li key={t.name} className="bg-white rounded-xl border border-gray-200 p-5 shadow-sm">
+            <h3 className="font-bold text-gray-900 mb-1">{t.name}</h3>
+            <p>{t.text}</p>
+          </li>
+        ))}
+      </ul>
+    </section>
+
+    <section>
+      <h2 className="text-2xl md:text-3xl font-bold text-secondary mb-5">Hər saytda nə olur?</h2>
+      <ul className="list-disc pl-6 space-y-2">
+        {catalogIncluded.map((item) => <li key={item}>{item}</li>)}
+      </ul>
+      <p className="mt-4">
+        Sayt hazır olandan sonra Google-da görünməsi üçün <Link to="/xidmetlerimiz/seo-geo-xidmeti" className="text-primary font-semibold underline">SEO və GEO xidmətindən</Link> istifadə edə bilərsiniz.
+      </p>
+    </section>
+
+    <section>
+      <h2 className="text-2xl md:text-3xl font-bold text-secondary mb-6">Sayt sifarişi haqqında tez-tez verilən suallar</h2>
+      <div className="space-y-4">
+        {catalogFaq.map(({ question, answer }) => (
+          <div key={question} className="bg-white rounded-xl border border-gray-200 p-5 shadow-sm">
+            <h3 className="font-bold text-gray-900 mb-2">{question}</h3>
+            <p>{answer}</p>
+          </div>
+        ))}
+      </div>
+    </section>
+  </div>
+);
 
 const Catalog = () => {
   const [selectedCategory, setSelectedCategory] = useState("Bütün");
@@ -47,6 +107,7 @@ const Catalog = () => {
             Biznesiniz üçün ən uyğun, müasir və sürətli veb sayt şablonunu seçin.
             Bəyəndiyiniz saytı demo olaraq incələyin və bir kliklə sifariş verin.
           </p>
+          <p className="text-sm text-gray-500">Son yenilənmə: <time dateTime={pageDates['/kataloq']}>{formatAzDate(pageDates['/kataloq'])}</time></p>
         </div>
 
         {/* Categories Filter */}
@@ -93,6 +154,8 @@ const Catalog = () => {
             </AnimatePresence>
           </motion.div>
         )}
+
+        <CatalogGuide />
       </div>
     </div>
   );

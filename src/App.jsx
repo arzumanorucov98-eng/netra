@@ -4,7 +4,7 @@ import { HelmetProvider } from 'react-helmet-async';
 import Header from './components/Header';
 import Footer from './components/Footer';
 import FloatingWhatsApp from './components/FloatingWhatsApp';
-import SEOHead from './components/SEOHead';
+import SEOHead, { SiteSchema } from './components/SEOHead';
 
 import Home from './pages/Home';
 import About from './pages/About';
@@ -55,6 +55,7 @@ function App() {
         <CartProvider>
           <Router>
             <SEOHead />
+            <SiteSchema />
             <Layout>
               <Routes>
                 <Route path="/" element={<Home />} />

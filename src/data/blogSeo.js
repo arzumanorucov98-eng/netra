@@ -232,8 +232,8 @@ Instagram reklamı düzgün qurulanda biznes üçün ən sürətli müştəri m�
 
   'performans-marketinq-ve-hedefli-reklamlar': {
     title: 'Performans marketinq nədir? Ödədiyiniz hər manatın nəticəsini ölçmək',
-    metaTitle: 'Performans Marketinq Nədir? CPA, CPL, ROAS — Sadə İzah',
-    metaDescription: 'Performans marketinq nədir, adi reklamdan nə ilə fərqlənir? CPL, CPA, ROAS göstəriciləri, kanallar, ölçmə alətləri və Bakıdakı bizneslər üçün necə başlamaq lazım olduğu.',
+    metaTitle: 'Performans Marketinq Nədir? Bizneslər üçün Sadə Bələdçi',
+    metaDescription: 'Performans marketinq: reklama xərclənən hər manatın neçə müraciət və satış gətirdiyini ölçmək. CPL, CPA, ROAS nədir, hansı kanal işləyir, necə başlamalı.',
     summary: 'Performans marketinqin nə olduğunu, hansı göstəricilərlə ölçüldüyünü və biznesinizdə necə tətbiq etmək lazım olduğunu sadə dildə izah edirik.',
     readTime: '8 dəq',
     updated: '2026-12-12',

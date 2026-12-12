@@ -13,7 +13,7 @@ import ParticleNetwork from '../components/ParticleNetwork';
 const SITE = 'https://netramarketing.az';
 const URL = `${SITE}/smm-xidmeti`;
 const WA = 'https://wa.me/994519784946?text=Salam%2C%20SMM%20xidm%C9%99ti%20bar%C9%99d%C9%99%20m%C9%99lumat%20almaq%20ist%C9%99yir%C9%99m';
-const TITLE = 'SMM Xidməti Bakıda: Aylıq Paketlər və Qiymətlər | Netra';
+const TITLE = 'SMM Xidməti Bakıda: Paketlər və Qiymətlər | Netra Marketing';
 const DESCRIPTION = 'Bakıda SMM xidməti: Instagram, TikTok və Facebook idarəçiliyi, video çəkiliş, Reels, dizayn və target reklam. Aylıq paketlər 650 AZN-dən.';
 
 const included = [

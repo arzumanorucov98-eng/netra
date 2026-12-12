@@ -10,6 +10,8 @@ const FloatingWhatsApp = () => {
   useEffect(() => {
     // Sessiya ərzində bağlanıb-bağlanmadığını yoxlayır
     const hasClosed = sessionStorage.getItem('whatsappMessageClosed');
+    // Prerender HTML-ə bu açılan mesaj düşməsin (statik səhifədə görünməz mətn kimi qalırdı)
+    if (window.__PRERENDER_INJECTED !== undefined) return;
     
     if (!hasClosed) {
       // 4 saniyə sonra mesajı göstərir

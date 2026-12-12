@@ -6,8 +6,83 @@ import { pageDates, formatAzDate } from '../data/pageDates';
 import PackageModal from '../components/PackageModal';
 import { getPackages } from '../firebase/api';
 import { getSnapshot } from '../firebase/snapshot';
+import { Helmet } from 'react-helmet-async';
+import { packagesIntro, packagesComparison, packagesWhoFor, packagesFaq } from '../data/packagesGuide';
 
 import { packagesData as staticPackages } from '../data/content';
+
+// Yalnız /paketler səhifəsində (Ana səhifədəki bölmədə yox) göstərilən izah, müqayisə və FAQ
+const PackagesGuide = () => (
+  <div className="max-w-5xl mx-auto mt-20 space-y-16 text-gray-700">
+    <Helmet defer={false}>
+      <script type="application/ld+json">{JSON.stringify({
+        '@context': 'https://schema.org',
+        '@type': 'FAQPage',
+        mainEntity: packagesFaq.map(({ question, answer }) => ({ '@type': 'Question', name: question, acceptedAnswer: { '@type': 'Answer', text: answer } })),
+      })}</script>
+    </Helmet>
+
+    <section>
+      <h2 className="text-2xl md:text-3xl font-bold text-primary mb-5">SMM paketlərinə nə daxildir?</h2>
+      <p className="text-lg leading-relaxed">{packagesIntro}</p>
+    </section>
+
+    <section>
+      <h2 className="text-2xl md:text-3xl font-bold text-primary mb-6">SMM paketlərinin müqayisəsi</h2>
+      <div className="overflow-x-auto rounded-2xl border border-gray-200 bg-white shadow-sm">
+        <table className="w-full text-left text-sm md:text-base">
+          <caption className="sr-only">Start, Standart, Premium və VIP paketlərinin aylıq tərkibi</caption>
+          <thead className="bg-primary text-white">
+            <tr>
+              <th scope="col" className="p-4">Paket</th>
+              {packagesComparison.columns.map((c) => (
+                <th key={c} scope="col" className="p-4">{c}</th>
+              ))}
+            </tr>
+          </thead>
+          <tbody>
+            {packagesComparison.rows.map((row) => (
+              <tr key={row.label} className="border-t border-gray-100">
+                <th scope="row" className="p-4 font-semibold text-gray-900">{row.label}</th>
+                {row.values.map((v, i) => (
+                  <td key={i} className="p-4">{v}</td>
+                ))}
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      <p className="mt-3 text-sm text-gray-500">Reklam büdcəsi bütün paketlərdə ayrıca ödənilir.</p>
+    </section>
+
+    <section>
+      <h2 className="text-2xl md:text-3xl font-bold text-primary mb-6">Hansı paket sizə uyğundur?</h2>
+      <ul className="space-y-4">
+        {packagesWhoFor.map((item) => (
+          <li key={item.name} className="bg-white rounded-xl border border-gray-200 p-5 shadow-sm">
+            <h3 className="font-bold text-gray-900 mb-1">{item.name}</h3>
+            <p>{item.text}</p>
+          </li>
+        ))}
+      </ul>
+      <p className="mt-4">
+        Paketlərdəki işin necə qurulduğunu <Link to="/smm-xidmeti" className="text-primary font-semibold underline">SMM xidməti</Link> səhifəsində, nəticələri isə <Link to="/real-is-numuneleri" className="text-primary font-semibold underline">real iş nümunələrində</Link> görə bilərsiniz.
+      </p>
+    </section>
+
+    <section>
+      <h2 className="text-2xl md:text-3xl font-bold text-primary mb-6">SMM paketləri haqqında tez-tez verilən suallar</h2>
+      <div className="space-y-4">
+        {packagesFaq.map(({ question, answer }) => (
+          <div key={question} className="bg-white rounded-xl border border-gray-200 p-5 shadow-sm">
+            <h3 className="font-bold text-gray-900 mb-2">{question}</h3>
+            <p>{answer}</p>
+          </div>
+        ))}
+      </div>
+    </section>
+  </div>
+);
 
 const Packages = ({ asSection = false }) => {
   const [selectedPackage, setSelectedPackage] = useState(null);
@@ -105,6 +180,8 @@ const Packages = ({ asSection = false }) => {
             />
           ))}
         </div>
+
+        {!asSection && <PackagesGuide />}
       </div>
 
       <AnimatePresence>

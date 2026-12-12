@@ -17,7 +17,7 @@ export const seoConfig = {
     schema: 'home',
   },
   '/haqqimizda': {
-    title: 'Haqqımızda | 5 İllik Təcrübəli Marketinq Agentliyi | Netra',
+    title: 'Haqqımızda: 5 İllik Marketinq Agentliyi | Netra Marketing',
     description: 'Netra Marketing — Azərbaycanda 5 illik təcrübəyə malik rəqəmsal marketinq agentliyidir. SMM, reklam, veb sayt və brend inkişafı ilə bizneslərinizi böyüdürük.',
     keywords: 'Netra Marketing haqqında, marketinq agentliyi Bakı, rəqəmsal marketinq komandası, SMM mütəxəssisləri Azərbaycan, peşəkar marketinq agentliyi',
     ogType: 'website',
@@ -25,7 +25,7 @@ export const seoConfig = {
     schema: 'about',
   },
   '/xidmetlerimiz': {
-    title: 'Marketinq Xidmətləri Bakıda: SMM, Reklam, SEO | Netra',
+    title: 'Marketinq Xidmətləri Bakıda: SMM, Reklam, SEO | Netra Marketing',
     description: 'Sosial media idarəçiliyi, Instagram/Meta reklamları, Google Ads, TikTok marketinqi, video çəkiliş, SEO və veb sayt hazırlanması xidmətləri. Pulsuz konsultasiya alın.',
     keywords: 'SMM xidməti Bakı, Instagram reklam xidməti, Google Ads Azərbaycan, TikTok marketinq, video çəkiliş xidməti, veb sayt hazırlanması, SEO xidməti Bakı',
     ogType: 'website',
@@ -41,7 +41,7 @@ export const seoConfig = {
     schema: 'packages',
   },
   '/kataloq': {
-    title: 'Veb Sayt Sifarişi Bakıda: Nümunələr və Qiymətlər | Netra',
+    title: 'Veb Sayt Sifarişi: Nümunələr və Qiymətlər | Netra Marketing',
     description: 'Netra Marketing tərəfindən hazırlanmış veb sayt nümunələri. Korporativ sayt, e-ticarət, landing page. Saytınızı sifariş etmək üçün kataloqa baxın.',
     keywords: 'veb sayt sifarişi Bakı, sayt hazırlanması nümunə, korporativ sayt dizayn, e-ticarət saytı Azərbaycan, landing page hazırlanması, veb dizayner Bakı',
     ogType: 'website',
@@ -49,7 +49,7 @@ export const seoConfig = {
     schema: 'catalog',
   },
   '/blog': {
-    title: 'Blog | SMM, Reklam və Rəqəmsal Marketinq Məqalələri | Netra',
+    title: 'Marketinq Blogu: SMM, Reklam, SEO Məqalələri | Netra Marketing',
     description: 'SMM, Instagram reklamları, Google Ads, SEO və rəqəmsal marketinq haqqında peşəkar məqalələr. Azərbaycan biznesləri üçün praktiki marketinq tövsiyələri.',
     keywords: 'marketinq blog Azərbaycan, SMM məqalələr, sosial media tövsiyələri, rəqəmsal marketinq blogu, Instagram reklam bələdçi, SEO öyrən',
     ogType: 'website',

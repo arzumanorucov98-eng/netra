@@ -150,6 +150,21 @@ function normalizeHead(html, route) {
   return html
 }
 
+// framer-motion-un başlanğıc stili (opacity: 0; transform: ...) Puppeteer-in çəkdiyi HTML-də qalırdı:
+// JS işlətməyən AI botları və brauzer JS yüklənənə qədər mətni görünməz alırdı (başlıq da daxil).
+// Statik HTML-də bu blokları son, görünən vəziyyətinə gətiririk.
+function revealMotion(html) {
+  return html.replace(/style="([^"]*)"/g, (m, css) => {
+    if (!/opacity:\s*0(\.0+)?(;|$)/.test(css)) return m
+    const rest = css
+      .split(';')
+      .map((d) => d.trim())
+      .filter((d) => d && !/^(opacity|transform)\s*:/.test(d))
+      .join('; ')
+    return rest ? `style="${rest};"` : ''
+  })
+}
+
 const xmlEscape = (s = '') => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;')
 
 // Bloq üçün RSS lenti: dist/rss.xml (Firestore + kod yazıları, ən yeni 50)
@@ -263,7 +278,7 @@ export default defineConfig(async () => {
         },
         postProcess(renderedRoute) {
           renderedRoute.route = renderedRoute.originalRoute
-          renderedRoute.html = normalizeHead(renderedRoute.html, renderedRoute.originalRoute)
+          renderedRoute.html = revealMotion(normalizeHead(renderedRoute.html, renderedRoute.originalRoute))
           if (renderedRoute.originalRoute === NOT_FOUND_ROUTE) renderedRoute.outputPath = '404.html'
         },
       }),

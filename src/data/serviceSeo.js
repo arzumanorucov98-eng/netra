@@ -7,7 +7,7 @@
 
 export const serviceSeo = {
   'instagram-ve-facebook-reklamlari': {
-    metaTitle: 'Instagram və Facebook Reklamı Bakıda | Target Reklam — Netra',
+    metaTitle: 'Instagram və Facebook Reklamı Bakıda — Netra Marketing',
     metaDescription: 'Bakıda Instagram və Facebook (Meta) target reklam xidməti: strategiya, auditoriya, reklam mətni, A/B test və aylıq hesabat. Aylıq 200 AZN.',
     body: `## Target reklam nədir və biznesinizə nə verir?
 Target reklam Instagram və Facebook-da reklamınızı yalnız sizin müştəriniz ola biləcək insanlara göstərməkdir: yaş, cins, şəhər, maraq və davranışa görə. Bakıda fəaliyyət göstərən mağaza, klinika, kurs və ya xidmət şirkəti üçün bu, büdcəni boş göstərişlərə deyil, mesaj və sifariş yazacaq insanlara xərcləmək deməkdir.
@@ -63,7 +63,7 @@ TikTok reklamının idarə olunması aylıq 150 AZN-dir. TikTok-a ödənilən re
   },
 
   'professional-video-cekilis': {
-    metaTitle: 'Video Çəkiliş Bakıda | Reklam və Məhsul Çəkilişi — Netra',
+    metaTitle: 'Video Çəkiliş Bakıda | Reklam Çəkilişi — Netra Marketing',
     metaDescription: 'Bakıda professional video çəkiliş: reklam videoları, məhsul çəkilişi, Reels və TikTok üçün kontent. Saatı 50 AZN.',
     body: `## Sosial media üçün video çəkiliş
 Instagram və TikTok-da ən çox izlənən kontent qısa videodur. Biz videonu sosial media üçün çəkirik: şaquli format, ilk saniyədə diqqət çəkən kadr, məhsulu və ya xidməti aydın göstərən səhnələr.
@@ -115,7 +115,7 @@ Videonu özünüz telefonla çəkə bilərsiniz, ya da [professional video çək
   },
 
   'post-dizaynlari': {
-    metaTitle: 'Post Dizaynı Bakıda | Instagram Post və Story Dizaynı — Netra',
+    metaTitle: 'Post Dizaynı Bakıda | Instagram Dizaynı — Netra Marketing',
     metaDescription: 'Instagram və Facebook üçün post, karusel və kampaniya dizaynları, brend üslubunda. Sadə dizayn 15 AZN, qəliz dizayn 30 AZN.',
     body: `## Niyə vahid üslubda dizayn vacibdir?
 İnsan səhifənizə ilk dəfə girəndə profilin ümumi görünüşünə baxır. Rənglər, şriftlər və post stili bir-birinə uyğundursa, brend peşəkar və etibarlı görünür. Dağınıq dizayn isə müştərini, xüsusən də baha məhsul və xidmətlərdə, şübhəyə salır.
@@ -140,7 +140,7 @@ Brendinizin hələ rəng və üslub qaydaları yoxdursa, əvvəlcə [brend inki�
   },
 
   'ai-suni-intellekt-video-hazirlanmasi': {
-    metaTitle: 'AI Video Hazırlanması Bakıda | Süni İntellekt Reklam Videosu',
+    metaTitle: 'AI Video Hazırlanması Bakıda | Süni İntellekt — Netra Marketing',
     metaDescription: 'Süni intellekt ilə reklam və sosial media videoları: AI animasiya, AI səsləndirmə, məhsul videoları. Sadə 40 AZN, qəliz 80 AZN.',
     body: `## AI video nədir?
 AI video süni intellekt alətləri ilə hazırlanan videodur: animasiya, məhsulun fərqli mühitlərdə göstərilməsi, səsləndirmə və ya çəkilişi çətin olan səhnələr. Çəkiliş, məkan və aktyor lazım olmadan qısa müddətdə diqqətçəkən vizual əldə etmək imkanı verir.
@@ -218,7 +218,7 @@ Hazır sayt nümunələri və qiymətlər [veb sayt kataloqumuzdadır](/kataloq)
   },
 
   'google-ads-reklamlari': {
-    metaTitle: 'Google Ads Reklamı Bakıda | Google Reklam Xidməti — Netra',
+    metaTitle: 'Google Ads Reklamı Bakıda | Google Reklam — Netra Marketing',
     metaDescription: 'Bakıda Google Ads xidməti: açar söz araşdırması, axtarış reklamları, kampaniya qurulması və optimallaşdırma. Aylıq 200 AZN.',
     body: `## Google Ads niyə fərqlidir?
 Instagram reklamı insana marağına görə göstərilir. Google Ads isə insanın həmin anda axtardığı şeyə cavab verir: "Bakıda kondisioner təmiri", "diş implantı qiyməti", "ingilis dili kursu". Yəni reklam artıq almağa hazır olan insana göstərilir.
@@ -269,7 +269,7 @@ YouTube reklamının idarə olunması aylıq 200 AZN-dir; YouTube-a ödənilən 
   },
 
   'seo-geo-xidmeti': {
-    metaTitle: 'SEO və GEO Xidməti Bakıda | Google və AI Axtarışında Görünün',
+    metaTitle: 'SEO və GEO Xidməti Bakıda: Google və AI | Netra Marketing',
     metaDescription: 'Bakıda SEO xidməti: texniki SEO, açar söz araşdırması, məzmun və Google Biznes Profili. GEO ilə ChatGPT və Perplexity cavablarında görünün.',
     body: `## SEO nədir?
 SEO (axtarış sistemi optimallaşdırması) saytınızın Google-da pulsuz axtarış nəticələrində yuxarı çıxması üçün görülən işdir. Müştəri "Bakıda diş klinikası" və ya "ofis mebeli qiyməti" yazanda birinci səhifədə görünən şirkətlər zənglərin böyük hissəsini alır. Reklamdan fərqli olaraq, SEO nəticəsi büdcə dayananda itmir.

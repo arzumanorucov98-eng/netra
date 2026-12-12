@@ -11,7 +11,7 @@ export const caseStudies = [
   {
     slug: 'lumi',
     // Google nəticəsində kəsilməsin deyə qısa <title> (≤60 simvol)
-    metaTitle: 'LUMI uşaq geyimləri: Instagram SMM işi | Netra',
+    metaTitle: 'LUMI uşaq geyimləri: Instagram SMM işi | Netra Marketing',
     name: 'LUMI — Uşaq Geyimləri',
     instagram: null,
     industry: 'Uşaq geyimləri mağazası',
@@ -32,7 +32,7 @@ export const caseStudies = [
   },
   {
     slug: 'cleaning-express',
-    metaTitle: 'Cleaning Express: təmizlik şirkəti SMM işi | Netra',
+    metaTitle: 'Cleaning Express: təmizlik şirkəti SMM işi | Netra Marketing',
     name: 'Cleaning Express Service',
     instagram: null,
     industry: 'Təmizlik xidməti',
@@ -74,7 +74,7 @@ export const caseStudies = [
   },
   {
     slug: 'lux-cleaner',
-    metaTitle: 'Lux Cleaner: təmizlik şirkəti SMM işi | Netra',
+    metaTitle: 'Lux Cleaner: təmizlik şirkəti SMM işi | Netra Marketing',
     name: 'Lux Cleaner',
     instagram: null,
     industry: 'Təmizlik xidməti',
@@ -94,7 +94,7 @@ export const caseStudies = [
   },
   {
     slug: 'xezer-stone',
-    metaTitle: 'Xəzər Stone: tikinti şirkəti SMM işi | Netra',
+    metaTitle: 'Xəzər Stone: tikinti şirkəti SMM işi | Netra Marketing',
     name: 'Xəzər Stone',
     instagram: 'xezer.stone',
     industry: 'Tikinti və təmir',
@@ -114,7 +114,7 @@ export const caseStudies = [
   },
   {
     slug: 'terlanoglu-insaat',
-    metaTitle: 'Tərlanoğlu İnşaat: tikinti bürosu SMM işi | Netra',
+    metaTitle: 'Tərlanoğlu İnşaat: tikinti bürosu SMM işi | Netra Marketing',
     name: 'Tərlanoğlu İnşaat',
     instagram: null,
     industry: 'Memarlıq və tikinti',
@@ -135,7 +135,7 @@ export const caseStudies = [
   },
   {
     slug: 'arv-doors',
-    metaTitle: 'ARV Doors: avtomatik qapı şirkəti SMM işi | Netra',
+    metaTitle: 'ARV Doors: avtomatik qapı şirkəti SMM işi | Netra Marketing',
     name: 'ARV Doors',
     instagram: null,
     industry: 'Avtomatik qapılar və şlaqbaumlar',
@@ -155,7 +155,7 @@ export const caseStudies = [
   },
   {
     slug: 'mehecceraz',
-    metaTitle: 'Məhəccər.az: məhəccər şirkəti SMM işi | Netra',
+    metaTitle: 'Məhəccər.az: məhəccər şirkəti SMM işi | Netra Marketing',
     name: 'Məhəccər.az',
     instagram: 'mehecceraz',
     industry: 'Məhəccər sistemləri',
@@ -176,7 +176,7 @@ export const caseStudies = [
   },
   {
     slug: 'dr-konul-necefli',
-    metaTitle: 'Dr. Könül Nəcəfli: həkim üçün SMM işi | Netra',
+    metaTitle: 'Dr. Könül Nəcəfli: həkim üçün SMM işi | Netra Marketing',
     name: 'Dr. Könül Nəcəfli',
     instagram: 'drkonulnecefli',
     industry: 'Tibb — nevrologiya',
