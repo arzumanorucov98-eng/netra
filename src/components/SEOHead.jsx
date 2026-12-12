@@ -24,6 +24,13 @@ const ORGANIZATION_SCHEMA = {
   telephone: '+994519784946',
   email: 'info@netramarketing.az',
   foundingDate: '2021',
+  founder: {
+    '@type': 'Person',
+    '@id': `${SITE_URL}/arzuman-orucov#person`,
+    name: 'Arzuman Orucov',
+    jobTitle: 'Marketoloq, təsisçi',
+    url: `${SITE_URL}/arzuman-orucov`,
+  },
   geo: {
     '@type': 'GeoCoordinates',
     latitude: 40.4093,
@@ -116,6 +123,7 @@ const SEOHead = () => {
     (path.startsWith('/blog/') && path !== '/blog') ||
     (path.startsWith('/xidmetlerimiz/') && path !== '/xidmetlerimiz') ||
     path === '/smm-xidmeti' ||
+    path === '/arzuman-orucov' ||
     path.startsWith('/real-is-numuneleri')
   ) {
     return null;

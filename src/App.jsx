@@ -13,6 +13,7 @@ import ServiceDetail from './pages/ServiceDetail';
 import Packages from './pages/Packages';
 import SmmService from './pages/SmmService';
 import CaseStudies from './pages/CaseStudies';
+import Founder from './pages/Founder';
 import CaseStudy from './pages/CaseStudy';
 import Catalog from './pages/Catalog';
 import Blog from './pages/Blog';
@@ -57,6 +58,7 @@ function App() {
               <Routes>
                 <Route path="/" element={<Home />} />
                 <Route path="/haqqimizda" element={<About />} />
+                <Route path="/arzuman-orucov" element={<Founder />} />
                 <Route path="/xidmetlerimiz" element={<Services />} />
                 <Route path="/xidmetlerimiz/:slug" element={<ServiceDetail />} />
                 <Route path="/paketler" element={<Packages />} />

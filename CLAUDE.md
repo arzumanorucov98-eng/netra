@@ -38,6 +38,10 @@ SMM və rəqəmsal marketinq agentliyinin saytı (Bakı). Dil: Azərbaycan dili.
 - Mətndə uydurma statistika/qiymət yazma; Netra qiymətləri: target idarəsi 200 AZN/ay (büdcə ayrıca), SMM paketləri 650 AZN-dən
 - Hər yazı ən azı bir xidmət səhifəsinə daxili link verməlidir
 
+## Təsisçi səhifəsi
+- `/arzuman-orucov` (`src/pages/Founder.jsx`): Person/ProfilePage schema; Organization schema-da `founder` eyni `@id`-yə bağlıdır
+- Məlum faktlar: Arzuman Orucov, marketoloq, Netra-nın təsisçisi, 5 il təcrübə. Şəkil və şəxsi linklər hələ verilməyib — uydurma
+
 ## İş nümunələri
 - `/real-is-numuneleri` və `/real-is-numuneleri/:slug`; data `src/data/caseStudies.js`, şəkillər `public/is-numuneleri/<slug>-N.jpg`
 - Yalnız müştərinin təsdiqlədiyi və ya ekran görüntüsündə görünən faktlar

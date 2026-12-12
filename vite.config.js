@@ -29,6 +29,7 @@ async function getDynamicRoutes() {
   const staticRoutes = [
     '/',
     '/haqqimizda',
+    '/arzuman-orucov',
     '/xidmetlerimiz',
     '/paketler',
     '/kataloq',
