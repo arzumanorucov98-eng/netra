@@ -57,6 +57,10 @@
     ],
     "rewrites": [
       {
+        "source": "/.well-known/ai.txt",
+        "destination": "/ai/ai.txt"
+      },
+      {
         "source": "/admin{,/**}",
         "destination": "/index_fallback.html"
       },
@@ -70,6 +74,11 @@
       }
     ],
     "redirects": [
+      {
+        "source": "/about",
+        "destination": "/haqqimizda",
+        "type": 301
+      },
       {
         "source": "/xidmetlerimiz/sosial-media-idareciliyi",
         "destination": "/smm-xidmeti",

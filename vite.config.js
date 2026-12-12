@@ -8,7 +8,10 @@ import { blogCategories } from './src/data/blogData.js'
 import { caseStudies } from './src/data/caseStudies.js'
 import { mergeBlogPosts, blogOverrides, newBlogPosts, retiredBlogPosts } from './src/data/blogSeo.js'
 import { pageDates } from './src/data/pageDates.js'
-import { serviceSeo } from './src/data/serviceSeo.js'
+import { serviceSeo, mergeServices, serviceHref } from './src/data/serviceSeo.js'
+import { homeFaq } from './src/data/faq.js'
+import { packagesFaq } from './src/data/packagesGuide.js'
+import { servicesList } from './src/data/content.js'
 
 const lastModByRoute = {}
 let fetchedDynamicRoutes = false
@@ -138,6 +141,14 @@ function normalizeHead(html, route) {
     descs.forEach((t) => { if (t !== keep) html = html.replace(t, '') })
   }
 
+  // og:title brend adı ilə başlayır: sosial paylaşımda və AI sistemlərində şirkət adı
+  // title, og:title və schema-da eyni görünsün ("Netra Marketing | Səhifə başlığı")
+  html = html.replace(/<meta([^>]*?)property="og:title"([^>]*?)content="([^"]*)"([^>]*)>/g, (m, a, b, content, c) => {
+    if (content.startsWith('Netra Marketing')) return m
+    const page = content.replace(/\s*(\||—|-)\s*Netra( Marketing)?\s*$/, '')
+    return `<meta${a}property="og:title"${b}content="Netra Marketing | ${page}"${c}>`
+  })
+
   const cfg = seoConfig[route]
   if (cfg) {
     if (html.includes(`<title>${DEFAULT_TITLE}</title>`)) {
@@ -190,6 +201,51 @@ function rssPlugin() {
 }
 
 const maxDate = (dates) => dates.filter(Boolean).map((d) => String(d).slice(0, 10)).sort().pop()
+
+// AI axtarış sistemləri üçün maşın oxuya bilən fayllar: dist/ai/*.json və ai.txt
+// (/.well-known/ai.txt firebase.json-da /ai/ai.txt-ə rewrite olunur, çünki "**/.*" upload-dan çıxarılır).
+// Mənbə: faq.js, packagesGuide.js, content.js + serviceSeo.js — ayrıca yeniləmək lazım deyil.
+function aiDiscoveryPlugin() {
+  return {
+    name: 'netra-ai-discovery',
+    apply: 'build',
+    writeBundle(options) {
+      const dir = path.join(options.dir || 'dist', 'ai')
+      fs.mkdirSync(dir, { recursive: true })
+      const lastModified = maxDate(Object.values(pageDates))
+      const write = (name, data) => fs.writeFileSync(path.join(dir, name), JSON.stringify(data, null, 2) + '\n')
+      write('summary.json', {
+        name: 'Netra Marketing',
+        description: seoConfig['/'].description,
+        url: SITE_URL,
+        inLanguage: 'az',
+        areaServed: 'Bakı, Azərbaycan',
+        telephone: '+994519784946',
+        address: 'Qara Qarayev 81, Nizami rayonu, Bakı, Azərbaycan',
+        llms: `${SITE_URL}/llms.txt`,
+        lastModified,
+      })
+      write('faq.json', {
+        faqs: [
+          ...homeFaq.map(({ q, a }) => ({ question: q, answer: a })),
+          ...packagesFaq.map(({ question, answer }) => ({ question, answer })),
+        ],
+      })
+      write('service.json', {
+        name: 'Netra Marketing',
+        url: SITE_URL,
+        capabilities: mergeServices(servicesList).map((s) => ({
+          name: s.title,
+          description: s.description || '',
+          url: SITE_URL + serviceHref(s.slug),
+        })),
+        packages: `${SITE_URL}/paketler`,
+      })
+      fs.writeFileSync(path.join(dir, 'ai.txt'),
+        `# Netra Marketing — ${SITE_URL}\n# AI sistemləri üçün icazələr. Ətraflı: ${SITE_URL}/llms.txt\nUser-Agent: *\nAllow: /\n`)
+    },
+  }
+}
 
 // Blog kateqoriyası slug-ı → həmin kateqoriyadakı yazıların marşrutları
 function blogRoutesByCategory() {
@@ -284,6 +340,7 @@ export default defineConfig(async () => {
       }),
       sitemapPlugin(dynamicRoutes),
       rssPlugin(),
+      aiDiscoveryPlugin(),
     ],
   }
 })
