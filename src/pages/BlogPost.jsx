@@ -1,11 +1,11 @@
 import { useState, useEffect } from 'react';
-import { useParams, Link, useNavigate } from 'react-router-dom';
+import { useParams, Link, useNavigate, Navigate } from 'react-router-dom';
 import { Helmet } from 'react-helmet-async';
 import { motion } from 'framer-motion';
 import { Calendar, Clock, ArrowLeft, Tag, ArrowRight } from 'lucide-react';
 import { getBlogPosts } from '../firebase/api';
 import { blogCategories } from '../data/blogData';
-import { mergeBlogPosts } from '../data/blogSeo';
+import { mergeBlogPosts, retiredBlogPosts } from '../data/blogSeo';
 import { webp } from '../utils/img';
 
 /**
@@ -114,6 +114,9 @@ const BlogPost = () => {
     };
     loadPost();
   }, [slug]);
+
+  // Birləşdirilmiş yazılar (server tərəfdə də 301 var, firebase.json)
+  if (retiredBlogPosts[slug]) return <Navigate to={retiredBlogPosts[slug]} replace />;
 
   // Yüklənmə zamanı
   if (loading) {

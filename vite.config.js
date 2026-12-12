@@ -6,7 +6,7 @@ import path from 'node:path'
 import { seoConfig, SITE_URL } from './src/data/seoConfig.js'
 import { blogCategories } from './src/data/blogData.js'
 import { caseStudies } from './src/data/caseStudies.js'
-import { mergeBlogPosts, blogOverrides, newBlogPosts } from './src/data/blogSeo.js'
+import { mergeBlogPosts, blogOverrides, newBlogPosts, retiredBlogPosts } from './src/data/blogSeo.js'
 import { pageDates } from './src/data/pageDates.js'
 import { serviceSeo } from './src/data/serviceSeo.js'
 
@@ -66,11 +66,12 @@ async function getDynamicRoutes() {
           .replace(/[^a-z0-9]+/g, '-')
           .replace(/(^-|-$)/g, '');
         
-        if (slug) {
+        if (slug && !retiredBlogPosts[slug]) {
           blogRoutes.push('/blog/' + slug);
           lastModByRoute['/blog/' + slug] = d.updateTime;
         }
         
+        if (retiredBlogPosts[slug]) return;
         const cat = d.fields.category?.stringValue;
         const catSlug = blogCategories.find((c) => c.name === cat)?.slug
         if (catSlug && catSlug !== 'hamisi') categories.add('/blog/category/' + catSlug);
