@@ -29,6 +29,9 @@ jobs:
     - name: Install Dependencies
       run: npm ci
 
+    - name: Save live sitemap (IndexNow müqayisəsi üçün)
+      run: curl -fsS https://netramarketing.az/sitemap.xml -o /tmp/old-sitemap.xml || true
+
     - name: Build Project
       run: npm run build
 
@@ -40,6 +43,10 @@ jobs:
         firebaseServiceAccount: ${{ secrets.FIREBASE_SERVICE_ACCOUNT_NETRA_CSM }}
         channelId: live
         projectId: netra-csm
+
+    - name: IndexNow (Bing, Yandex) — yeni/dəyişən URL-lər
+      if: env.HAS_FIREBASE_SA == 'true'
+      run: python3 scripts/indexnow.py /tmp/old-sitemap.xml dist/sitemap.xml
 
     - name: Missing Firebase secret
       if: env.HAS_FIREBASE_SA != 'true'

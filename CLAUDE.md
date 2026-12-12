@@ -22,6 +22,7 @@ SMM və rəqəmsal marketinq agentliyinin saytı (Bakı). Dil: Azərbaycan dili.
 - Bloq/xidmət detal səhifələri öz `<Helmet>`-lərini istifadə edir
 - `sitemap.xml` build zamanı Firestore-dan avtomatik yaranır; Firestore əlçatan deyilsə, `public/sitemap.xml` istifadə olunur
 - `vite.config.js` → `normalizeHead`: hər prerender səhifəsində bir canonical, bir description
+- IndexNow: açar faylı `public/<32 hex>.txt`; deploy-dan sonra `scripts/indexnow.py` köhnə və yeni sitemap-ı müqayisə edib dəyişən URL-ləri göndərir (Bing → ChatGPT/Copilot, Yandex)
 - AI axtarışı (GEO): `public/llms.txt`, `public/llms-full.txt`, `public/robots.txt`
 - Paket qiymətləri dəyişəndə bunları da yenilə: `faq.js`, `seoConfig.js` (`/paketler`), `llms.txt`, `llms-full.txt`
 
