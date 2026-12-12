@@ -99,6 +99,26 @@
         "source": "/en{,/**}",
         "destination": "/",
         "type": 301
+      },
+      {
+        "source": "/blog/smm-xidmetleri",
+        "destination": "/smm-xidmeti",
+        "type": 301
+      },
+      {
+        "source": "/blog/smm-xidmeti-650-azn",
+        "destination": "/smm-xidmeti",
+        "type": 301
+      },
+      {
+        "source": "/blog/smm-xidmeti-qiymetleri-2026",
+        "destination": "/smm-xidmeti",
+        "type": 301
+      },
+      {
+        "source": "/blog/smm-xidmetleri-neleri-ehate-edir",
+        "destination": "/smm-xidmeti",
+        "type": 301
       }
     ]
   }
