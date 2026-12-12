@@ -1,0 +1,34 @@
+name: Search Console report via mcp-gsc (read-only)
+# Ayrıca, yalnız oxuyan servis hesabı: secret GSC_SERVICE_ACCOUNT (Search Console-da "Məhdud" icazə).
+on:
+  push:
+    branches: [seo-audit]
+  workflow_dispatch:
+jobs:
+  gsc:
+    runs-on: ubuntu-latest
+    env:
+      HAS_GSC: ${{ secrets.GSC_SERVICE_ACCOUNT != '' }}
+    steps:
+      - if: env.HAS_GSC != 'true'
+        run: echo "::notice::GSC_SERVICE_ACCOUNT secret yoxdur — hesabat atlandı."
+      - if: env.HAS_GSC == 'true'
+        uses: actions/checkout@v4
+      - if: env.HAS_GSC == 'true'
+        uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - if: env.HAS_GSC == 'true'
+        run: pip install mcp-search-console
+      - name: Write credentials (never printed)
+        if: env.HAS_GSC == 'true'
+        env:
+          SA: ${{ secrets.GSC_SERVICE_ACCOUNT }}
+        run: printf '%s' "$SA" > "$RUNNER_TEMP/gsc.json"
+      - name: Report
+        if: env.HAS_GSC == 'true'
+        env:
+          GSC_CREDENTIALS_PATH: ${{ runner.temp }}/gsc.json
+          GSC_SKIP_OAUTH: 'true'
+        run: python3 scripts/gsc_report.py
+      - if: always()
+        run: rm -f "$RUNNER_TEMP/gsc.json"
