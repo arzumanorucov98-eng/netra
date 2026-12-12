@@ -1,0 +1,30 @@
+name: GEO audit (read-only)
+on:
+  push:
+    branches: [seo-audit]
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - run: pip install geo-optimizer-skill
+      - name: Home page audit
+        run: |
+          geo audit --url https://netramarketing.az --format text --verbose > home.txt || true
+          geo audit --url https://netramarketing.az --format json --output home.json || true
+      - name: Multi-page audit (sitemap sample)
+        run: geo audit --url https://netramarketing.az --max-pages 25 --format json --output pages.json || true
+      - name: Key pages
+        run: |
+          for p in smm-xidmeti blog/smm-nedir-ve-ne-ucun-vacibdir xidmetlerimiz/instagram-ve-facebook-reklamlari real-is-numuneleri arzuman-orucov paketler haqqimizda; do
+            geo audit --url "https://netramarketing.az/$p" --format text > "page-$(echo $p | tr '/' '_').txt" 2>&1 || true
+          done
+      - name: Fix preview (no --apply)
+        run: geo fix --help > fix-help.txt 2>&1; geo fix --url https://netramarketing.az > fix-preview.txt 2>&1 || true
+      - uses: actions/upload-artifact@v4
+        with:
+          name: geo-audit
+          path: |
+            *.txt
+            *.json
