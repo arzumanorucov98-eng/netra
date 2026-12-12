@@ -22,6 +22,11 @@ jobs:
           done
       - name: Fix preview (no --apply)
         run: geo fix --help > fix-help.txt 2>&1; geo fix --url https://netramarketing.az > fix-preview.txt 2>&1 || true
+      - name: Print results
+        run: |
+          for f in home.txt page-*.txt fix-preview.txt; do echo "=====FILE $f"; cat "$f"; done
+          echo "=====FILE pages.json"; python3 -c "import json;d=json.load(open('pages.json'));print(json.dumps(d,ensure_ascii=False)[:60000])" || true
+          echo "=====FILE home.json"; python3 -c "import json;d=json.load(open('home.json'));print(json.dumps(d,ensure_ascii=False)[:60000])" || true
       - uses: actions/upload-artifact@v4
         with:
           name: geo-audit
