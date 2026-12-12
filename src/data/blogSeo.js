@@ -1019,6 +1019,19 @@ const slugify = (title = '') =>
     .replace(/(^-|-$)/g, '');
 
 /**
+ * Birləşdirilmiş (söndürülmüş) yazılar: slug → yönləndiyi səhifə.
+ * Bu yazılar /smm-xidmeti ilə eyni "SMM xidməti" sorğusu üçün yarışırdı. Onlar saytda göstərilmir,
+ * prerender/sitemap/RSS-ə düşmür, ünvanları firebase.json-da 301 ilə yönləndirilir.
+ * Firestore-dakı yazılar silinmir: geri qaytarmaq üçün buradan və firebase.json-dan çıxarmaq kifayətdir.
+ */
+export const retiredBlogPosts = {
+  'smm-xidmetleri': '/smm-xidmeti',
+  'smm-xidmeti-650-azn': '/smm-xidmeti',
+  'smm-xidmeti-qiymetleri-2026': '/smm-xidmeti',
+  'smm-xidmetleri-neleri-ehate-edir': '/smm-xidmeti',
+};
+
+/**
  * Firestore + kod yazılarını birləşdirir:
  * kod defaultları + yeni yazılar → Firestore eyni slug-da qalib gəlir → blogOverrides ən sonda tətbiq olunur.
  */
@@ -1032,6 +1045,7 @@ export const mergeBlogPosts = (firestorePosts = []) => {
   Object.entries(blogOverrides).forEach(([slug, o]) => {
     if (bySlug.has(slug)) bySlug.set(slug, { ...bySlug.get(slug), ...o });
   });
+  Object.keys(retiredBlogPosts).forEach((slug) => bySlug.delete(slug));
   return [...bySlug.values()].sort((a, b) => String(b.date || '').localeCompare(String(a.date || '')));
 };
 
