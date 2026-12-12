@@ -6,11 +6,25 @@ import path from 'node:path'
 import { seoConfig, SITE_URL } from './src/data/seoConfig.js'
 import { blogCategories } from './src/data/blogData.js'
 import { caseStudies } from './src/data/caseStudies.js'
+import { mergeBlogPosts, blogOverrides, newBlogPosts } from './src/data/blogSeo.js'
 
 const lastModByRoute = {}
 let fetchedDynamicRoutes = false
 
 // Məlumatları Firebase REST API vasitəsilə asinxron çəkmək üçün funksiya
+// Kodda olan bloq yazıları (köhnə defaultlar + yeni yazılar) Firestore-dan asılı olmadan prerender və sitemap-a düşür
+function withCodeBlogRoutes(routes) {
+  const set = new Set(routes);
+  mergeBlogPosts([]).forEach((p) => {
+    set.add('/blog/' + p.slug);
+    const catSlug = blogCategories.find((c) => c.name === p.category)?.slug;
+    if (catSlug && catSlug !== 'hamisi') set.add('/blog/category/' + catSlug);
+  });
+  Object.entries(blogOverrides).forEach(([slug, o]) => { if (o.updated) lastModByRoute['/blog/' + slug] = o.updated; });
+  newBlogPosts.forEach((p) => { lastModByRoute['/blog/' + p.slug] = p.date; });
+  return [...set];
+}
+
 async function getDynamicRoutes() {
   const staticRoutes = [
     '/',
@@ -81,10 +95,10 @@ async function getDynamicRoutes() {
     }
 
     fetchedDynamicRoutes = blogRoutes.length > 0;
-    return [...staticRoutes, ...serviceRoutes, ...blogRoutes, ...Array.from(categories)];
+    return withCodeBlogRoutes([...staticRoutes, ...serviceRoutes, ...blogRoutes, ...Array.from(categories)]);
   } catch (error) {
     console.error("Route-ları çəkərkən xəta:", error);
-    return staticRoutes;
+    return withCodeBlogRoutes(staticRoutes);
   }
 }
 

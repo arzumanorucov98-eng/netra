@@ -4,11 +4,12 @@ import { Helmet } from 'react-helmet-async';
 import { motion } from 'framer-motion';
 import { Calendar, Clock, ArrowRight, Search } from 'lucide-react';
 import { getBlogPosts } from '../firebase/api';
-import { defaultBlogPosts, blogCategories } from '../data/blogData';
+import { blogCategories } from '../data/blogData';
+import { mergeBlogPosts } from '../data/blogSeo';
 
 const Blog = () => {
   const { category } = useParams();
-  const [posts, setPosts] = useState(defaultBlogPosts);
+  const [posts, setPosts] = useState(() => mergeBlogPosts([]));
   const [searchQuery, setSearchQuery] = useState('');
 
   // URL-dəki kateqoriyaya əsasən seçilmiş kateqoriyanı müəyyənləşdir
@@ -17,25 +18,9 @@ const Blog = () => {
     : 'Hamısı';
 
   useEffect(() => {
-    getBlogPosts().then(data => {
-      if (data && data.length > 0) {
-        // Firebase postlarına slug əlavə et (əgər yoxdursa)
-        const postsWithSlugs = data.map(p => ({
-          ...p,
-          slug: p.slug || p.title.toLowerCase()
-            .replace(/ə/g, 'e').replace(/ü/g, 'u').replace(/ö/g, 'o')
-            .replace(/ş/g, 's').replace(/ç/g, 'c').replace(/ğ/g, 'g')
-            .replace(/ı/g, 'i').replace(/İ/g, 'i')
-            .replace(/[^a-z0-9]+/g, '-')
-            .replace(/(^-|-$)/g, '')
-        }));
-        setPosts(postsWithSlugs);
-      } else {
-        setPosts(defaultBlogPosts);
-      }
-    }).catch(() => {
-      setPosts(defaultBlogPosts);
-    });
+    getBlogPosts()
+      .then((data) => setPosts(mergeBlogPosts(data || [])))
+      .catch(() => setPosts(mergeBlogPosts([])));
   }, []);
 
   const filteredPosts = posts.filter(post => {

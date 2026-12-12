@@ -30,6 +30,13 @@ SMM və rəqəmsal marketinq agentliyinin saytı (Bakı). Dil: Azərbaycan dili.
 - Xidmət SEO məzmunu (meta, uzun mətn, FAQ) kodda: `src/data/serviceSeo.js` — Firestore mətni qısadır, bu onun altında göstərilir
 - Firestore-da olmayan xidmətlər `extraServices`-dədir (məs. `seo-geo-xidmeti`); `mergeServices` hər iki mənbəni birləşdirir
 
+## Bloq
+- Siyahı və yazı səhifəsi `mergeBlogPosts` (`src/data/blogSeo.js`) ilə Firestore + kod yazılarını birləşdirir; prerender/sitemap da kod yazılarını daxil edir
+- `blogOverrides`: genişləndirilmiş yazılar (slug ilə) Firestore versiyasını əvəz edir — bu yazıları admin paneldə yox, kodda dəyiş
+- `newBlogPosts`: yalnız kodda olan yeni yazılar; `faq` sahəsi səhifədə FAQ bölməsi + FAQPage schema verir
+- Mətndə uydurma statistika/qiymət yazma; Netra qiymətləri: target idarəsi 200 AZN/ay (büdcə ayrıca), SMM paketləri 650 AZN-dən
+- Hər yazı ən azı bir xidmət səhifəsinə daxili link verməlidir
+
 ## İş nümunələri
 - `/real-is-numuneleri` və `/real-is-numuneleri/:slug`; data `src/data/caseStudies.js`, şəkillər `public/is-numuneleri/<slug>-N.jpg`
 - Yalnız müştərinin təsdiqlədiyi və ya ekran görüntüsündə görünən faktlar

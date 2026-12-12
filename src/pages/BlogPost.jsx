@@ -4,7 +4,8 @@ import { Helmet } from 'react-helmet-async';
 import { motion } from 'framer-motion';
 import { Calendar, Clock, ArrowLeft, Tag, ArrowRight } from 'lucide-react';
 import { getBlogPosts } from '../firebase/api';
-import { defaultBlogPosts, blogCategories } from '../data/blogData';
+import { blogCategories } from '../data/blogData';
+import { mergeBlogPosts } from '../data/blogSeo';
 
 /**
  * Markdown məzmunundakı linkləri React Router <Link> komponentinə çevirən parser
@@ -71,7 +72,15 @@ const renderMarkdownContent = (content) => {
       );
     }
     if (line.trim() === '') return <br key={i} />;
-    return <p key={i} className="mb-3 text-gray-700 leading-relaxed">{renderContentWithLinks(line)}</p>;
+    return (
+      <p key={i} className="mb-3 text-gray-700 leading-relaxed">
+        {line.split(/(\*\*.*?\*\*)/g).map((part, j) =>
+          part.startsWith('**') && part.endsWith('**')
+            ? <strong key={j}>{part.replace(/\*\*/g, '')}</strong>
+            : <span key={j}>{renderContentWithLinks(part)}</span>
+        )}
+      </p>
+    );
   });
 };
 
@@ -80,9 +89,10 @@ const BlogPost = () => {
   const navigate = useNavigate();
   
   // Statik datadan ilkin post-u tap (prerender üçün)
-  const initialPost = defaultBlogPosts.find(p => p.slug === slug) || null;
+  const codePosts = mergeBlogPosts([]);
+  const initialPost = codePosts.find(p => p.slug === slug) || null;
   const [post, setPost] = useState(initialPost);
-  const [allPosts, setAllPosts] = useState(defaultBlogPosts);
+  const [allPosts, setAllPosts] = useState(codePosts);
   const [loading, setLoading] = useState(false);
 
   useEffect(() => {
@@ -91,27 +101,13 @@ const BlogPost = () => {
       if (!initialPost) setLoading(true);
       try {
         const firebasePosts = await getBlogPosts();
-        let posts = firebasePosts && firebasePosts.length > 0 ? firebasePosts : defaultBlogPosts;
-        
-        // Firebase postlarına slug əlavə et (əgər yoxdursa)
-        posts = posts.map(p => ({
-          ...p,
-          slug: p.slug || p.title.toLowerCase()
-            .replace(/ə/g, 'e').replace(/ü/g, 'u').replace(/ö/g, 'o')
-            .replace(/ş/g, 's').replace(/ç/g, 'c').replace(/ğ/g, 'g')
-            .replace(/ı/g, 'i').replace(/İ/g, 'i')
-            .replace(/[^a-z0-9]+/g, '-')
-            .replace(/(^-|-$)/g, '')
-        }));
-
+        const posts = mergeBlogPosts(firebasePosts || []);
         setAllPosts(posts);
         const found = posts.find(p => p.slug === slug);
         setPost(found || initialPost || null);
       } catch {
-        const posts = defaultBlogPosts;
-        setAllPosts(posts);
-        const found = posts.find(p => p.slug === slug);
-        setPost(found || null);
+        setAllPosts(codePosts);
+        setPost(initialPost);
       }
       setLoading(false);
     };
@@ -199,7 +195,7 @@ const BlogPost = () => {
           description: post.metaDescription || post.summary,
           image: post.image || 'https://netramarketing.az/logo.jpg',
           datePublished: post.date,
-          dateModified: post.date,
+          dateModified: post.updated || post.date,
           author: {
             '@type': 'Organization',
             name: 'Netra Marketing',
@@ -234,6 +230,13 @@ const BlogPost = () => {
             { '@type': 'ListItem', position: 3, name: post.title, item: `https://netramarketing.az/blog/${post.slug}` },
           ],
         })}</script>
+        {post.faq && (
+          <script type="application/ld+json">{JSON.stringify({
+            '@context': 'https://schema.org',
+            '@type': 'FAQPage',
+            mainEntity: post.faq.map(({ q, a }) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })),
+          })}</script>
+        )}
       </Helmet>
 
       <motion.article 
@@ -286,6 +289,23 @@ const BlogPost = () => {
           >
             {renderMarkdownContent(post.content)}
           </div>
+
+          {post.faq && (
+            <section className="mb-12">
+              <h2 className="text-2xl font-bold text-primary mb-4">Tez-tez verilən suallar</h2>
+              <div className="space-y-3">
+                {post.faq.map(({ q, a }) => (
+                  <details key={q} className="group bg-white rounded-xl border border-gray-200 shadow-sm">
+                    <summary className="cursor-pointer list-none p-5 font-semibold text-gray-900 flex justify-between gap-4">
+                      <h3 className="text-base md:text-lg m-0">{q}</h3>
+                      <span className="text-primary transition-transform group-open:rotate-45 text-xl leading-none">+</span>
+                    </summary>
+                    <p className="px-5 pb-5 text-gray-600 leading-relaxed">{a}</p>
+                  </details>
+                ))}
+              </div>
+            </section>
+          )}
 
           {post.tags && (
             <div className="flex flex-wrap gap-2 mt-8 pt-6 border-t border-gray-200">
