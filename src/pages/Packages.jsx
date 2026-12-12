@@ -2,6 +2,7 @@ import { Link } from 'react-router-dom';
 import { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import PackageCard from '../components/PackageCard';
+import { pageDates, formatAzDate } from '../data/pageDates';
 import PackageModal from '../components/PackageModal';
 import { getPackages } from '../firebase/api';
 
@@ -87,6 +88,9 @@ const Packages = ({ asSection = false }) => {
             <p className="mt-3 text-gray-600">
               Paketlərə nə daxildir və hansını seçmək lazımdır — <Link to="/smm-xidmeti" className="text-primary font-semibold underline">SMM xidməti haqqında ətraflı</Link>.
             </p>
+          )}
+          {!asSection && (
+            <p className="mt-2 text-sm text-gray-500">Qiymətlər son dəfə yeniləndi: <time dateTime={pageDates['/paketler']}>{formatAzDate(pageDates['/paketler'])}</time></p>
           )}
         </motion.div>
 

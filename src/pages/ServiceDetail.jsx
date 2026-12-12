@@ -6,7 +6,7 @@ import { ArrowLeft, ArrowRight, CheckCircle2 } from 'lucide-react';
 import { servicesList as defaultServicesList } from '../data/content';
 import { getServices } from '../firebase/api';
 import { serviceSeo, mergeServices, serviceHref } from '../data/serviceSeo';
-import { pageDates } from '../data/pageDates';
+import { pageDates, formatAzDate } from '../data/pageDates';
 
 /**
  * Markdown məzmunundakı linkləri React Router <Link> komponentinə çevirən parser
@@ -257,6 +257,7 @@ const ServiceDetail = () => {
           {seo?.body && (
             <div className="prose prose-lg max-w-none text-gray-700 leading-relaxed bg-white p-8 rounded-2xl shadow-md border border-gray-100 mb-8">
               {renderMarkdownContent(seo.body)}
+              <p className="mt-6 text-sm text-gray-500 not-prose">Son yenilənmə: <time dateTime={pageDates.serviceDetail}>{formatAzDate(pageDates.serviceDetail)}</time></p>
             </div>
           )}
 

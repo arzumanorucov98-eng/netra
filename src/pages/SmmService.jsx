@@ -4,7 +4,7 @@ import { Helmet } from 'react-helmet-async';
 import { ArrowRight, Check, MessageCircle, CalendarCheck, Clapperboard, Target, BarChart3, Palette, Smartphone } from 'lucide-react';
 import { packagesData as staticPackages } from '../data/content';
 import { getPackages } from '../firebase/api';
-import { pageDates } from '../data/pageDates';
+import { pageDates, formatAzDate } from '../data/pageDates';
 
 const SITE = 'https://netramarketing.az';
 const URL = `${SITE}/smm-xidmeti`;
@@ -163,6 +163,7 @@ const SmmService = () => {
           <section id="paketler" className="scroll-mt-24">
             <h2 className="text-2xl md:text-3xl font-bold text-primary mb-3 text-center">SMM paketləri və qiymətləri</h2>
             <p className="text-center text-gray-600 max-w-2xl mx-auto mb-8">Bütün aylıq paketlərə Instagram, TikTok və Facebook səhifələrinin idarə olunması və target reklam xidməti daxildir. Reklam büdcəsi ayrıca ödənilir.</p>
+            <p className="text-center text-sm text-gray-500 -mt-5 mb-8">Qiymətlər son dəfə yeniləndi: <time dateTime={pageDates['/smm-xidmeti']}>{formatAzDate(pageDates['/smm-xidmeti'])}</time></p>
             <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
               {monthly.map((p) => (
                 <div key={p.name} className="bg-white rounded-xl border border-gray-200 shadow-sm p-6 flex flex-col">

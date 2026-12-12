@@ -4,7 +4,7 @@ import { ArrowRight, MessageCircle, Target, LineChart, Layers, Eye } from 'lucid
 import ParticleNetwork from '../components/ParticleNetwork';
 import { caseStudies } from '../data/caseStudies';
 import { companyInfo } from '../data/content';
-import { pageDates } from '../data/pageDates';
+import { pageDates, formatAzDate } from '../data/pageDates';
 
 const SITE = 'https://netramarketing.az';
 // Şəkil hazır olanda: public/arzuman-orucov.jpg (4:5, ~640x800, <250 KB) qoy və aşağıdakını '/arzuman-orucov.jpg' et
@@ -194,6 +194,7 @@ const Founder = () => {
           <p className="mt-6 text-sm text-gray-500">
             Sahələr: {industries.map((c) => c.industry.toLowerCase()).join(', ')}.
           </p>
+          <p className="mt-2 text-xs text-gray-400">Son yenilənmə: <time dateTime={pageDates['/arzuman-orucov']}>{formatAzDate(pageDates['/arzuman-orucov'])}</time></p>
         </div>
       </section>
 
