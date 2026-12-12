@@ -74,15 +74,37 @@ const Founder = () => {
             <Link to="/haqqimizda" className="hover:text-white">Haqqımızda</Link> <span className="mx-1">/</span>
             <span>Arzuman Orucov</span>
           </nav>
-          <div className="grid md:grid-cols-[1.15fr_0.85fr] gap-8 md:gap-12 items-center">
-            <div className="order-2 md:order-1">
-              <p className="text-xs md:text-sm font-semibold uppercase tracking-[0.22em] text-slate-300">
+          <div className="grid grid-cols-[7.5rem_1fr] sm:grid-cols-[10rem_1fr] md:grid-cols-[0.8fr_1.2fr] gap-x-4 sm:gap-x-6 md:gap-x-12 gap-y-6 items-center">
+            <div className="row-span-1 md:row-span-2 self-center">
+              <div className="relative w-full md:max-w-sm">
+                <div className="absolute -inset-2 md:-inset-3 rounded-[1.5rem] md:rounded-[2rem] bg-gradient-to-br from-white/25 via-white/5 to-transparent blur-sm" aria-hidden="true" />
+                <div className="relative aspect-[4/5] overflow-hidden rounded-2xl md:rounded-[1.75rem] border border-white/30 bg-gradient-to-b from-[#1d3aa8] to-[#0a1a5c] shadow-2xl">
+                  {PHOTO ? (
+                    <img src={PHOTO} alt="Arzuman Orucov — marketoloq, Netra Marketing-in təsisçisi"
+                      width="640" height="800" className="h-full w-full object-cover" />
+                  ) : (
+                    <div className="flex h-full w-full flex-col items-center justify-center" aria-hidden="true">
+                      <span className="metal-text text-4xl sm:text-5xl md:text-8xl font-extrabold tracking-wide">AO</span>
+                      <span className="hidden md:block mt-3 h-px w-16 bg-white/30" />
+                      <span className="hidden md:block mt-3 text-xs uppercase tracking-[0.3em] text-slate-300">Netra Marketing</span>
+                    </div>
+                  )}
+                </div>
+              </div>
+            </div>
+
+            <div className="self-center md:self-end">
+              <p className="text-[10px] sm:text-xs md:text-sm font-semibold uppercase tracking-[0.18em] md:tracking-[0.22em] text-slate-300 leading-snug">
                 Marketoloq · Netra Marketing-in təsisçisi
               </p>
-              <h1 className="mt-3 text-4xl md:text-6xl font-extrabold leading-[1.05]">
+              <h1 className="mt-2 md:mt-3 text-3xl sm:text-4xl md:text-6xl font-extrabold leading-[1.05]">
                 <span className="metal-text">Arzuman Orucov</span>
               </h1>
-              <p className="mt-5 text-lg md:text-xl text-slate-100 leading-relaxed">
+              <p className="mt-2 text-sm text-slate-300 md:hidden">5 il təcrübə · Bakı</p>
+            </div>
+
+            <div className="col-span-2 md:col-span-1 md:col-start-2 md:self-start">
+              <p className="text-lg md:text-xl text-slate-100 leading-relaxed">
                 5 ildir bizneslərin sosial mediada sadəcə “görünməsi” ilə yox, oradan müştəri qazanması ilə məşğulam.
               </p>
               <p className="mt-4 text-slate-300 leading-relaxed">
@@ -103,28 +125,6 @@ const Founder = () => {
                   className="inline-flex items-center justify-center gap-2 rounded-full border border-white/40 px-6 py-3 font-bold hover:bg-white/10">
                   İşlərimə baxın <ArrowRight size={18} />
                 </Link>
-              </div>
-            </div>
-
-            <div className="order-1 md:order-2 flex justify-center md:justify-end">
-              <div className="relative w-60 sm:w-72 md:w-full md:max-w-sm">
-                <div className="absolute -inset-3 rounded-[2rem] bg-gradient-to-br from-white/25 via-white/5 to-transparent blur-sm" aria-hidden="true" />
-                <div className="relative aspect-[4/5] overflow-hidden rounded-[1.75rem] border border-white/30 bg-gradient-to-b from-[#1d3aa8] to-[#0a1a5c] shadow-2xl">
-                  {PHOTO ? (
-                    <img src={PHOTO} alt="Arzuman Orucov — marketoloq, Netra Marketing-in təsisçisi"
-                      width="640" height="800" className="h-full w-full object-cover" />
-                  ) : (
-                    <div className="flex h-full w-full flex-col items-center justify-center" aria-hidden="true">
-                      <span className="metal-text text-7xl md:text-8xl font-extrabold tracking-wide">AO</span>
-                      <span className="mt-3 h-px w-16 bg-white/30" />
-                      <span className="mt-3 text-xs uppercase tracking-[0.3em] text-slate-300">Netra Marketing</span>
-                    </div>
-                  )}
-                  <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/60 to-transparent p-4">
-                    <p className="text-sm font-semibold text-white">Arzuman Orucov</p>
-                    <p className="text-xs text-slate-300">Təsisçi · Bakı</p>
-                  </div>
-                </div>
               </div>
             </div>
           </div>
