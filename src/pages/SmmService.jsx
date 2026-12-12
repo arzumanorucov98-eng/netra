@@ -5,6 +5,7 @@ import { ArrowRight, Check, MessageCircle, CalendarCheck, Clapperboard, Target, 
 import { packagesData as staticPackages } from '../data/content';
 import { getPackages } from '../firebase/api';
 import { pageDates, formatAzDate } from '../data/pageDates';
+import ParticleNetwork from '../components/ParticleNetwork';
 
 const SITE = 'https://netramarketing.az';
 const URL = `${SITE}/smm-xidmeti`;
@@ -51,6 +52,9 @@ const SmmService = () => {
   }, []);
 
   const monthly = packages.filter((p) => /Paket/i.test(p.name) && /Ay/i.test(p.price || ''));
+  const priceNum = (p) => parseInt(String(p?.price || '').replace(/\D/g, ''), 10) || Infinity;
+  const start = [...monthly].sort((x, y) => priceNum(x) - priceNum(y))[0];
+  const startPrice = start ? priceNum(start) : null;
 
   return (
     <>
@@ -112,22 +116,69 @@ const SmmService = () => {
       </Helmet>
 
       {/* Başlıq */}
-      <section className="bg-gradient-to-b from-secondary to-primary text-white">
-        <div className="container mx-auto px-4 py-16 md:py-24 max-w-4xl text-center">
-          <nav className="text-sm text-slate-300 mb-6" aria-label="Breadcrumb">
+      <section className="relative overflow-hidden bg-secondary text-white">
+        <ParticleNetwork />
+        <div className="relative z-10 container mx-auto px-4 max-w-6xl py-10 md:py-16">
+          <nav className="text-sm text-slate-400 mb-6 md:mb-8" aria-label="Breadcrumb">
             <Link to="/" className="hover:text-white">Ana Səhifə</Link> <span className="mx-1">/</span> <span>SMM xidməti</span>
           </nav>
-          <h1 className="text-3xl md:text-5xl font-bold leading-tight">SMM xidməti Bakıda: aylıq paketlər və qiymətlər</h1>
-          <p className="mt-6 text-lg text-slate-200 max-w-3xl mx-auto">
-            Instagram, TikTok və Facebook səhifələrinizi A-dan Z-yə idarə edirik: kontent planı, video çəkiliş, Reels, dizayn və target reklam. Məqsədimiz səhifənin sadəcə aktiv görünməsi yox, sizə mesaj, müraciət və satış gətirməsidir.
-          </p>
-          <div className="mt-8 flex flex-col sm:flex-row gap-3 justify-center">
-            <a href={WA} target="_blank" rel="noopener noreferrer" className="inline-flex items-center justify-center gap-2 rounded-md px-8 py-4 font-semibold text-secondary bg-gradient-to-b from-white via-slate-100 to-slate-300 border border-slate-300">
-              Pulsuz konsultasiya al <ArrowRight size={18} />
-            </a>
-            <a href="#paketler" className="inline-flex items-center justify-center rounded-md px-8 py-4 font-semibold border border-slate-300/50 hover:border-white">
-              Paketlərə bax
-            </a>
+          <div className="grid lg:grid-cols-[1.15fr_0.85fr] gap-10 lg:gap-14 items-center">
+            <div>
+              <p className="text-xs md:text-sm font-semibold uppercase tracking-[0.22em] text-slate-300">SMM agentliyi · Bakı</p>
+              <h1 className="mt-3 font-extrabold leading-[1.05]">
+                <span className="metal-text block text-4xl md:text-6xl">SMM xidməti Bakıda</span>
+                <span className="metal-text-soft block mt-2 text-xl md:text-3xl font-bold">aylıq paketlər və qiymətlər</span>
+              </h1>
+              <p className="mt-5 text-base md:text-lg text-slate-200 leading-relaxed max-w-xl">
+                Instagram, TikTok və Facebook səhifələrinizi biz idarə edirik — siz isə gələn mesaj və sifarişlərlə məşğul olursunuz.
+              </p>
+              <ul className="mt-6 flex flex-wrap gap-2 text-sm">
+                {['Kontent planı', 'Video çəkiliş', 'Reels', 'Dizayn', 'Target reklam'].map((t) => (
+                  <li key={t} className="rounded-full border border-white/25 bg-white/10 px-3 py-1 text-slate-100">{t}</li>
+                ))}
+              </ul>
+              <div className="mt-7 flex flex-col sm:flex-row gap-3">
+                <a href={WA} target="_blank" rel="noopener noreferrer"
+                  className="inline-flex items-center justify-center gap-2 rounded-full bg-gradient-to-b from-white to-slate-300 text-secondary px-7 py-3.5 font-bold shadow-lg hover:from-slate-100">
+                  <MessageCircle size={20} aria-hidden="true" /> Pulsuz konsultasiya
+                </a>
+                <a href="#paketler" className="inline-flex items-center justify-center gap-2 rounded-full border border-white/40 px-7 py-3.5 font-bold hover:bg-white/10">
+                  Paketlərə bax <ArrowRight size={18} aria-hidden="true" />
+                </a>
+              </div>
+            </div>
+
+            {start && (
+              <div className="relative mx-auto w-full max-w-md">
+                <div className="absolute -inset-3 rounded-[2rem] bg-gradient-to-br from-white/25 via-white/5 to-transparent blur-sm" aria-hidden="true" />
+                <div className="relative rounded-[1.75rem] border border-white/25 bg-white/[0.07] backdrop-blur-md p-6 md:p-7 shadow-2xl">
+                  <div className="flex items-start justify-between gap-4">
+                    <div>
+                      <p className="text-xs uppercase tracking-[0.2em] text-slate-300">Başlanğıc paketi</p>
+                      <p className="mt-1 text-xl font-bold text-white">{start.name}</p>
+                    </div>
+                    <span className="rounded-full bg-white/15 px-3 py-1 text-xs font-semibold text-slate-100">Aylıq</span>
+                  </div>
+                  <p className="mt-4 flex items-baseline gap-2">
+                    <span className="metal-text text-5xl font-extrabold">{startPrice}</span>
+                    <span className="text-slate-300 font-semibold">AZN / ay</span>
+                  </p>
+                  <ul className="mt-5 space-y-2.5">
+                    {(start.features || []).slice(0, 6).map((f) => (
+                      <li key={f} className="flex gap-3 text-sm text-slate-100">
+                        <Check size={18} className="mt-0.5 shrink-0 text-emerald-300" aria-hidden="true" />
+                        <span>{f.trim()}</span>
+                      </li>
+                    ))}
+                  </ul>
+                  <a href="#paketler" className="mt-6 flex items-center justify-between rounded-xl border border-white/20 bg-white/5 px-4 py-3 text-sm font-semibold hover:bg-white/10">
+                    <span>Daha geniş paketlər — {monthly.length - 1} variant</span>
+                    <ArrowRight size={16} aria-hidden="true" />
+                  </a>
+                  <p className="mt-3 text-xs text-slate-400">Reklam büdcəsi ayrıca ödənilir.</p>
+                </div>
+              </div>
+            )}
           </div>
         </div>
       </section>
