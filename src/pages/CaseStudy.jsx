@@ -1,7 +1,7 @@
 import { Link, useParams } from 'react-router-dom';
 import { Helmet } from 'react-helmet-async';
 import { ArrowRight } from 'lucide-react';
-import { caseStudies, getCaseBySlug, caseImages } from '../data/caseStudies';
+import { caseStudies, getCaseBySlug, caseImages, caseCard } from '../data/caseStudies';
 import ParticleNetwork from '../components/ParticleNetwork';
 import { CaseCard } from '../components/CaseCarousel';
 
@@ -34,7 +34,7 @@ const CaseStudy = () => {
   }
 
   const url = `${SITE}/real-is-numuneleri/${c.slug}`;
-  const card = `/is-numuneleri/${c.slug}-card.jpg`;
+  const card = caseCard(c.slug);
   const shots = caseImages(c.slug).slice(1);
   const others = caseStudies.filter((x) => x.slug !== c.slug).slice(0, 3);
   const [titleA, ...titleRest] = c.title.split(':');

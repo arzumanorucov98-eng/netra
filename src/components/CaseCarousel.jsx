@@ -1,7 +1,7 @@
 import { useRef } from 'react';
 import { Link } from 'react-router-dom';
 import { ChevronLeft, ChevronRight } from 'lucide-react';
-import { caseStudies } from '../data/caseStudies';
+import { caseStudies, caseCard } from '../data/caseStudies';
 
 /** Beyinix üslubunda: oxlarla sürüşən real iş nümunəsi kartları */
 export const CaseCard = ({ c, className = '' }) => (
@@ -11,7 +11,7 @@ export const CaseCard = ({ c, className = '' }) => (
   >
     <div className="aspect-[720/936] overflow-hidden">
       <img
-        src={`/is-numuneleri/${c.slug}-card.jpg`}
+        src={caseCard(c.slug)}
         alt={`${c.name} — Netra Marketing SMM işi`}
         width="720"
         height="936"

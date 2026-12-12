@@ -9,6 +9,26 @@ export const CASES_DATE = '11 dekabr 2026';
 
 export const caseStudies = [
   {
+    slug: 'lumi',
+    name: 'LUMI — Uşaq Geyimləri',
+    instagram: null,
+    industry: 'Uşaq geyimləri mağazası',
+    logo: '/partners/lumi.jpg',
+    title: 'LUMI: uşaq geyimləri mağazası üçün Instagram səhifəsinin sıfırdan qurulması',
+    metaDescription: 'LUMI uşaq geyimləri mağazası üçün Instagram səhifəsinin sıfırdan qurulması: brend üslubu, endirim kampaniyaları, məhsul postları və Reels.',
+    services: ['Brend quruculuğu', 'Post dizaynı', 'Reels və video'],
+    about: 'LUMI Bakıda körpə və uşaq geyimləri mağazasıdır: qız və oğlan uşaqları üçün geyim, ayaqqabı və aksesuarlar satır, bütün bölgələrə çatdırılma edir.',
+    challenge: 'Yeni açılan mağaza üçün Instagram səhifəsi ilk gündən peşəkar görünməli, məhsulları və kampaniyaları aydın təqdim etməli idi.',
+    whatWeDid: [
+      'Səhifənin sıfırdan qurulması: brend rəngləri, highlight qapaqları (Donlar, Endirim, Oğlan tişörtləri, Aksesuarlar).',
+      'Endirim kampaniyaları: "Endirim 25%", "Bütün ayaqqabılara 20% endirim", "Böyük endirim başladı".',
+      'Profildə bir-birinə bağlanan 6 postluq "Yeni il endirimi 25%" kampaniya dizaynı.',
+      'Məhsul postları: "Çəhrayı atlaz don", "Nano don" və uşaq modelləri ilə çəkilişlər.',
+      'Reels və interaktiv postlar ("1, yoxsa 2?").',
+    ],
+    resultText: 'Səhifə yeni qurulub: brend üslubu, highlight bölmələri və ilk kampaniya paylaşımları hazırdır.',
+  },
+  {
     slug: 'cleaning-express',
     name: 'Cleaning Express Service',
     instagram: null,
@@ -164,30 +184,13 @@ export const caseStudies = [
     ],
     resultText: 'Pasiyentlərin həqiqətən axtardığı suallara cavab verən ekspert videoları ən geniş auditoriyaya çatır və həkimə etibarı reklamdan daha güclü formalaşdırır.',
   },
-  {
-    slug: 'lumi',
-    name: 'LUMI — Uşaq Geyimləri',
-    instagram: null,
-    industry: 'Uşaq geyimləri mağazası',
-    logo: '/partners/lumi.jpg',
-    title: 'LUMI: uşaq geyimləri mağazası üçün Instagram səhifəsinin sıfırdan qurulması',
-    metaDescription: 'LUMI uşaq geyimləri mağazası üçün Instagram səhifəsinin sıfırdan qurulması: brend üslubu, endirim kampaniyaları, məhsul postları və Reels.',
-    services: ['Brend quruculuğu', 'Post dizaynı', 'Reels və video'],
-    about: 'LUMI Bakıda körpə və uşaq geyimləri mağazasıdır: qız və oğlan uşaqları üçün geyim, ayaqqabı və aksesuarlar satır, bütün bölgələrə çatdırılma edir.',
-    challenge: 'Yeni açılan mağaza üçün Instagram səhifəsi ilk gündən peşəkar görünməli, məhsulları və kampaniyaları aydın təqdim etməli idi.',
-    whatWeDid: [
-      'Səhifənin sıfırdan qurulması: brend rəngləri, highlight qapaqları (Donlar, Endirim, Oğlan tişörtləri, Aksesuarlar).',
-      'Endirim kampaniyaları: "Endirim 25%", "Bütün ayaqqabılara 20% endirim", "Böyük endirim başladı".',
-      'Profildə bir-birinə bağlanan 6 postluq "Yeni il endirimi 25%" kampaniya dizaynı.',
-      'Məhsul postları: "Çəhrayı atlaz don", "Nano don" və uşaq modelləri ilə çəkilişlər.',
-      'Reels və interaktiv postlar ("1, yoxsa 2?").',
-    ],
-    resultText: 'Səhifə yeni qurulub: brend üslubu, highlight bölmələri və ilk kampaniya paylaşımları hazırdır.',
-  },
 ];
 
 export const getCaseBySlug = (slug) => caseStudies.find((c) => c.slug === slug);
+// Şəkil dəyişəndə IMG_V-ni yenilə: brauzer keşi (7 gün) köhnə şəkli göstərməsin.
+export const IMG_V = '?v=20261212';
+export const caseCard = (slug) => `/is-numuneleri/${slug}-card.jpg${IMG_V}`;
 export const caseImages = (slug) => {
   const counts = { 'arv-doors': 3, 'terlanoglu-insaat': 3, mehecceraz: 3, lumi: 3 };
-  return Array.from({ length: counts[slug] || 2 }, (_, i) => `/is-numuneleri/${slug}-${i + 1}.jpg`);
+  return Array.from({ length: counts[slug] || 2 }, (_, i) => `/is-numuneleri/${slug}-${i + 1}.jpg${IMG_V}`);
 };
