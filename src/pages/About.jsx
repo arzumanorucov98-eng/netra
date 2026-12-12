@@ -131,7 +131,6 @@ const About = () => {
             <h2 className="text-xl font-bold text-primary mb-2">Əlaqə</h2>
             <p>Bakı, Azərbaycan · Bazar ertəsi – şənbə, 09:00–18:00</p>
             <p>Telefon və WhatsApp: <a href={`tel:${companyInfo.phone}`} className="text-blue-600 font-semibold">{companyInfo.phone}</a></p>
-            <p>E-poçt: <a href="mailto:info@netramarketing.az" className="text-blue-600 font-semibold">info@netramarketing.az</a></p>
           </div>
         </div>
       </section>

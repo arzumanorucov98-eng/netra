@@ -1,11 +1,11 @@
-import { Phone, MapPin, Clock, Mail, Instagram } from 'lucide-react';
+import { Phone, MapPin, Clock, Instagram } from 'lucide-react';
 import PageHero from '../components/PageHero';
 import ProblemForm from '../components/ProblemForm';
 import CallbackForm from '../components/CallbackForm';
 import { MapEmbed } from '../components/HomeSections';
 import { useData } from '../context/DataContext';
 import { waLink } from '../utils/wa';
-import { workingHours, contactEmail } from '../data/siteExtras';
+import { workingHours } from '../data/siteExtras';
 
 const Contact = () => {
   const { companyInfo } = useData();
@@ -13,7 +13,6 @@ const Contact = () => {
     { icon: <Phone size={20} />, label: 'Telefon və WhatsApp', value: <a href={`tel:${companyInfo.phone}`} className="hover:underline">+994 51 978 49 46</a> },
     { icon: <MapPin size={20} />, label: 'Ünvan', value: <a href={companyInfo.mapsUrl} target="_blank" rel="noopener noreferrer" className="hover:underline"><address className="not-italic">{companyInfo.address}</address></a> },
     { icon: <Clock size={20} />, label: 'İş saatları', value: workingHours },
-    { icon: <Mail size={20} />, label: 'E-poçt', value: <a href={`mailto:${contactEmail}`} className="hover:underline">{contactEmail}</a> },
     { icon: <Instagram size={20} />, label: 'Instagram', value: <a href={companyInfo.instagram} target="_blank" rel="noopener noreferrer" className="hover:underline">@netra.marketing</a> },
   ];
   return (
