@@ -229,9 +229,278 @@ Instagram reklamı düzgün qurulanda biznes üçün ən sürətli müştəri m�
       { q: 'Reklam büdcəsi necə ödənilir?', a: 'Reklam büdcəsi Meta reklam hesabına əlavə etdiyiniz bank kartından birbaşa ödənilir.' },
     ],
   },
+
+  'performans-marketinq-ve-hedefli-reklamlar': {
+    title: 'Performans marketinq nədir? Ödədiyiniz hər manatın nəticəsini ölçmək',
+    metaTitle: 'Performans Marketinq Nədir? CPA, CPL, ROAS — Sadə İzah',
+    metaDescription: 'Performans marketinq nədir, adi reklamdan nə ilə fərqlənir? CPL, CPA, ROAS göstəriciləri, kanallar, ölçmə alətləri və Bakıdakı bizneslər üçün necə başlamaq lazım olduğu.',
+    summary: 'Performans marketinqin nə olduğunu, hansı göstəricilərlə ölçüldüyünü və biznesinizdə necə tətbiq etmək lazım olduğunu sadə dildə izah edirik.',
+    readTime: '8 dəq',
+    updated: '2026-12-12',
+    content: `Performans marketinq nəticəyə görə ölçülən və idarə olunan marketinqdir. Burada sual "reklamımızı neçə nəfər gördü?" deyil, "reklama xərclədiyimiz pul bizə neçə müraciət, neçə satış və nə qədər gəlir gətirdi?"dir.
+
+Adi reklamda büdcə xərclənir və nəticə təxmini qiymətləndirilir. Performans marketinqdə isə hər kampaniya konkret məqsədə bağlanır, nəticə ölçülür və büdcə işləyən kanala köçürülür.
+
+## Performans marketinq ilə brend reklamı arasındakı fərq
+- **Brend reklamı:** tanınma yaratmaq üçündür. Nəticəsi uzun müddətdə görünür və birbaşa ölçmək çətindir.
+- **Performans marketinq:** konkret hərəkət üçündür — mesaj, zəng, müraciət, satış. Nəticəsi günlər ərzində görünür və rəqəmlə ölçülür.
+
+Ən yaxşı nəticə ikisinin birlikdə işlədiyi zaman alınır: tanınan brendin performans reklamı daha ucuz başa gəlir.
+
+## Əsas göstəricilər
+Performans marketinqdə bir neçə qısaltma tez-tez işlədilir:
+- **CPM:** reklamın 1000 dəfə göstərilməsinin qiyməti.
+- **CTR:** reklamı görənlərin neçə faizinin basdığı.
+- **CPC:** bir kliklə gələn ziyarətçinin qiyməti.
+- **CPL:** bir müraciətin (lead) qiyməti — mesaj, zəng, forma.
+- **CPA:** bir hədəf hərəkətin (məsələn, satışın) qiyməti.
+- **ROAS:** reklama xərclənən hər manatın gətirdiyi gəlir.
+
+Xidmət biznesləri üçün ən vacib göstərici adətən CPL-dir: bir müraciət neçəyə başa gəlir və o müraciətlərin neçəsi satışa çevrilir.
+
+## Hansı kanallar istifadə olunur?
+- **Instagram və Facebook reklamı:** Azərbaycanda ən geniş yayılmış kanal. Mesaj və müraciət məqsədli kampaniyalar burada yaxşı işləyir. Ətraflı: [Instagram reklamı necə verilir](/blog/instagram-reklami-nece-verilir-tam-beledci).
+- **Google Ads:** insan artıq axtarır — "Bakıda kondisioner təmiri", "SMM agentliyi". Alış niyyəti yüksək olan müştərilər üçün güclü kanaldır.
+- **TikTok reklamı:** gənc auditoriya və qısa video üçün.
+- **Remarketinq:** saytınıza girən və ya səhifənizlə əlaqə quran, amma hələ almayan insanlara yenidən göstərilən reklam. Bunun üçün [Meta Pixel](/blog/meta-pixel-nedir-ve-remarketing-sirlari) lazımdır.
+
+## Nəticəni necə ölçmək olar?
+Ölçmək mümkün olmayan şeyi idarə etmək olmaz. Ona görə performans marketinq ölçmə sistemi ilə başlayır:
+1. Meta Pixel və ya Conversions API — saytda baş verən hərəkətləri reklam sisteminə ötürür.
+2. Google Analytics — saytdakı davranışı və mənbələri göstərir.
+3. Müraciətlərin uçotu — gələn mesajların harada qeyd edildiyi və hansının satışa çevrildiyi.
+4. Mütəmadi hesabat — həftəlik və ya aylıq: xərc, müraciət, müraciətin qiyməti, satış.
+
+Sadə bir cədvəl belə çox şeyi dəyişir: hansı reklamdan gələn müraciətin satışa çevrildiyini bilən biznes büdcəsini daha düzgün bölür.
+
+## Performans marketinq necə qurulur?
+1. **Məqsəd:** ayda neçə müraciət və ya satış lazımdır?
+2. **İqtisadiyyat:** bir satış sizə nə qədər qazanc gətirir? Bir müraciətə maksimum nə qədər ödəyə bilərsiniz?
+3. **Kanal seçimi:** müştəriniz harada axtarır və vaxt keçirir?
+4. **Kreativ və təklif:** reklamda aydın fayda və çağırış.
+5. **Test:** bir neçə kreativ, auditoriya və təklif paralel yoxlanılır.
+6. **Optimallaşdırma:** baha işləyən dayandırılır, ucuz nəticə verənin büdcəsi artırılır.
+
+## Ən çox edilən səhvlər
+- Bəyənmə və baxış sayını əsas nəticə saymaq.
+- Ölçmə qurmadan reklama başlamaq.
+- Müraciətin satışa çevrilib-çevrilmədiyini izləməmək.
+- Bir kanala bağlı qalmaq və alternativləri test etməmək.
+- Nəticəni bir neçə günə qiymətləndirib dayanmaq.
+
+## Nəticə
+Performans marketinq reklamı xərcdən investisiyaya çevirir: hər manatın nə gətirdiyini bilirsiniz və büdcəni ona görə idarə edirsiniz. Reklamlarınızı bu yanaşma ilə qurmaq istəyirsinizsə, [Instagram və Facebook reklamı](/xidmetlerimiz/instagram-ve-facebook-reklamlari) və [Google Ads](/xidmetlerimiz/google-ads-reklamlari) xidmətlərimizə baxın.`,
+    faq: [
+      { q: 'Performans marketinq nədir?', a: 'Performans marketinq nəticəyə görə ölçülən marketinqdir: reklam konkret hərəkət — mesaj, müraciət və ya satış — üçün qurulur və hər nəticənin neçəyə başa gəldiyi izlənir.' },
+      { q: 'CPL və CPA arasında fərq nədir?', a: 'CPL bir müraciətin (mesaj, zəng, forma) qiymətidir. CPA isə seçilmiş hədəf hərəkətin, məsələn satışın qiymətidir.' },
+      { q: 'ROAS nədir?', a: 'ROAS reklama xərclənən hər manatın nə qədər gəlir gətirdiyini göstərir. Məsələn, 100 AZN reklamdan 400 AZN gəlir gəlibsə, ROAS 4-dür.' },
+      { q: 'Kiçik biznes performans marketinqdən istifadə edə bilər?', a: 'Bəli. Kiçik büdcə ilə də müraciətlərin sayını və qiymətini izləmək, işləyən reklama büdcəni yönəltmək mümkündür.' },
+    ],
+  },
+
+  'local-seo-ve-google-my-business-qeydiyyati': {
+    title: 'Google Biznes Profili necə açılır? Xəritədə görünmək üçün tam bələdçi',
+    metaTitle: 'Google Biznes Profili Necə Açılır? Yerli SEO Bələdçisi',
+    metaDescription: 'Google Biznes Profilini (Google My Business) necə açmaq, təsdiqləmək və doldurmaq olar? "Yaxınlıqda" axtarışlarda və Google Xəritədə yuxarı çıxmaq üçün addımlar.',
+    summary: 'Google Biznes Profilinin necə açıldığını, təsdiqləndiyini və Bakıda yerli axtarışlarda yuxarı çıxmaq üçün necə doldurulmalı olduğunu addım-addım izah edirik.',
+    readTime: '8 dəq',
+    updated: '2026-12-12',
+    content: `Müştəri telefonda "yaxınlıqda diş həkimi", "Bakıda avtoservis" və ya "kafe Nərimanov" yazanda Google ilk olaraq xəritə və bir neçə şirkət göstərir. Bu siyahıya düşmək üçün Google Biznes Profili (əvvəlki adı Google My Business) lazımdır. Pulsuzdur və yerli biznes üçün ən sərfəli müştəri mənbələrindən biridir.
+
+## Google Biznes Profili nə verir?
+- Google Axtarış və Google Xəritədə şirkətinizin kartı görünür.
+- Müştəri bir toxunuşla zəng edir, yol tapır, sayta keçir.
+- İş saatları, şəkillər, xidmətlər və rəylər bir yerdə göstərilir.
+- Profilə neçə nəfərin baxdığını, zəng etdiyini və yol soruşduğunu görürsünüz.
+
+## Addım 1. Profili yaradın
+1. Google hesabınızla Google Biznes Profili səhifəsinə daxil olun.
+2. Şirkətin adını yazın — reklam sözləri əlavə etmədən, real adı ilə.
+3. Əsas kateqoriyanı seçin. Bu, ən vacib seçimlərdən biridir: "Marketinq agentliyi", "Diş klinikası", "Təmizlik xidməti" kimi.
+4. Müştərilər sizə gəlirsə, ünvanı əlavə edin. Siz müştəriyə gedirsinizsə (məsələn, təmizlik, təmir), ünvanı gizlədib xidmət ərazisini göstərə bilərsiniz.
+5. Telefon nömrəsini və saytı əlavə edin.
+
+## Addım 2. Təsdiqləyin
+Profil təsdiqlənməyənə qədər tam görünmür. Google təsdiq üsulunu biznesə görə özü təklif edir: video, telefon, SMS, e-poçt və ya başqa üsul. Video təsdiqdə adətən iş yerini, lövhəni və biznesin sizə aid olduğunu göstərən sənəd və ya avadanlığı çəkmək lazımdır. Təsdiq bir neçə gün çəkə bilər.
+
+## Addım 3. Profili tam doldurun
+Google daha tam profilə daha çox etibar edir:
+- **Əlavə kateqoriyalar:** göstərdiyiniz digər xidmətlər.
+- **İş saatları:** bayram günləri də daxil olmaqla.
+- **Xidmətlər və qiymətlər:** hər xidmət üçün qısa təsvir.
+- **Təsvir:** biznesiniz nə edir, kimə xidmət göstərir, harada işləyir.
+- **Şəkillər:** fasad, interyer, komanda, real işlər. Stok şəkillər yox, öz şəkilləriniz.
+- **Məhsullar və təkliflər:** mövcud kampaniyalar.
+
+## Addım 4. Rəy toplayın
+Rəylər yerli sıralamaya və müştərinin qərarına birbaşa təsir edir:
+- Razı qalan müştərilərdən rəy istəyin — xidmətdən dərhal sonra, birbaşa link göndərərək.
+- Hər rəyə, mənfi rəy də daxil olmaqla, nəzakətli cavab verin.
+- Saxta rəy yazmayın və pul qarşılığı rəy almayın: Google bunu aşkarlayır və profili cəzalandıra bilər.
+
+## Addım 5. Mütəmadi yeniləyin
+Profilə yeniliklər (post), yeni şəkillər əlavə etmək və suallara cavab vermək onu aktiv saxlayır. Ayda bir neçə yenilik kifayətdir.
+
+## Yerli sıralamaya nə təsir edir?
+Google yerli nəticələri əsasən üç faktora görə sıralayır:
+- **Uyğunluq:** profiliniz axtarışa nə qədər uyğundur — kateqoriya, xidmətlər, təsvir.
+- **Məsafə:** axtaran insanın sizə nə qədər yaxın olduğu.
+- **Tanınma:** rəylər, saytınızın gücü, internetdə şirkətiniz haqqında məlumat.
+
+Ona görə yerli SEO təkcə profillə bitmir: saytınızda da şirkətin adı, ünvanı və telefonu eyni formada yazılmalı, hər xidmət üçün ayrıca səhifə olmalıdır. Bu barədə [SEO nədir](/blog/seo-nedir-ve-biznes-ucun-niye-vacibdir) yazısında ətraflı danışmışıq.
+
+## Ən çox edilən səhvlər
+- Şirkət adına açar sözlər əlavə etmək ("X Klinika — ən ucuz diş müalicəsi Bakı").
+- Səhv və ya çox ümumi kateqoriya seçmək.
+- Fərqli yerlərdə fərqli telefon və ünvan yazmaq.
+- Rəylərə cavab verməmək.
+- Profili açıb bir də heç vaxt yeniləməmək.
+
+## Nəticə
+Google Biznes Profili yerli biznes üçün pulsuz, amma çox güclü alətdir. Düzgün kateqoriya, tam məlumat, real şəkillər və mütəmadi rəylərlə xəritədə görünmək və zəng almaq mümkündür. Profilin qurulması və saytınızın yerli SEO-su üçün [SEO və GEO xidmətimizə](/xidmetlerimiz/seo-geo-xidmeti) baxın.`,
+    faq: [
+      { q: 'Google Biznes Profili pulsuzdur?', a: 'Bəli, Google Biznes Profilini açmaq və idarə etmək pulsuzdur.' },
+      { q: 'Ofisim yoxdursa, profil aça bilərəm?', a: 'Bəli. Müştəriyə gedən bizneslər ünvanı gizlədib xidmət göstərdikləri ərazini qeyd edə bilərlər.' },
+      { q: 'Profil nə vaxt xəritədə görünür?', a: 'Profil təsdiqləndikdən sonra görünməyə başlayır. Təsdiq üsulu biznesə görə dəyişir və bir neçə gün çəkə bilər.' },
+      { q: 'Xəritədə yuxarı çıxmaq üçün nə vacibdir?', a: 'Düzgün kateqoriya, tam doldurulmuş profil, real şəkillər, mütəmadi rəylər və onlara cavablar, həmçinin saytda eyni ad, ünvan və telefon.' },
+    ],
+  },
+
+  'instagram-izleyici-artirmaq-orqanik-yollar': {
+    title: 'Instagram-da izləyici necə artırılır? Pulsuz və real üsullar (2026)',
+    metaTitle: 'Instagram İzləyici Artırmaq — 2026-da İşləyən Real Üsullar',
+    metaDescription: 'Instagram-da izləyicini necə artırmaq olar? Reels, profil, paylaşım planı, əməkdaşlıqlar və reklam. Niyə izləyici almaq səhifənizə zərər verir — biznes səhifələri üçün bələdçi.',
+    summary: 'Instagram-da real izləyici artırmağın işləyən yollarını — profil, Reels, kontent planı, əməkdaşlıqlar və reklam — və izləyici almağın niyə zərərli olduğunu izah edirik.',
+    readTime: '8 dəq',
+    updated: '2026-12-12',
+    content: `"Instagram-da izləyici necə artırılır?" sualı ilə tez-tez qarşılaşırıq. Cavabdan əvvəl bir vacib məqam: biznes üçün məqsəd izləyici sayı deyil, sizdən alacaq insanların sayıdır. Min nəfər real və maraqlı izləyici on min saxta izləyicidən daha çox satış gətirir.
+
+## Niyə izləyici almaq olmaz?
+Saxta izləyicilər bəyənmir, izləmir, şərh yazmır və heç nə almır. Amma alqoritm postlarınızı onlara da göstərir. Nəticədə paylaşımların əlaqə faizi düşür və Instagram real insanlara daha az göstərir. Üstəlik, belə hesablar vaxtaşırı silinir. Yəni izləyici almaq səhifəni zəiflədir.
+
+## 1. Profili hazırlayın
+Profilinizə gələn insan 3-5 saniyədə qərar verir: izləsinmi?
+- **Ad sahəsi:** şirkət adı ilə yanaşı nə etdiyinizi də yazın — "Netra | SMM agentliyi Bakı" kimi. Bu sahə Instagram axtarışında nəzərə alınır.
+- **Bio:** kimə, nə təklif edirsiniz və niyə sizi izləmək lazımdır. Sonda aydın çağırış.
+- **Highlight-lar:** qiymətlər, rəylər, işlər, ünvan.
+- **Sabitlənmiş postlar:** ən güclü 3 paylaşım — kim olduğunuz, nəticələriniz, necə sifariş vermək olar.
+
+## 2. Reels-ə üstünlük verin
+Yeni insanlara çatmağın ən güclü yolu Reels-dir. Instagram Reels-i sizi izləməyən insanlara da göstərir. İşləyən Reels-in xüsusiyyətləri:
+- İlk 1-2 saniyədə diqqət çəkən sual və ya görüntü.
+- Qısa və bir mövzuya fokuslanmış.
+- Ekranda yazı (çox insan səssiz izləyir).
+- İzləyicinin saxlamaq və ya dostuna göndərmək istəyəcəyi faydalı məlumat.
+
+Instagram alqoritmində göndərmələr (share) və saxlamalar xüsusilə güclü siqnaldır. "Bunu dostuna göndər" dediyiniz kontent daha çox yayılır.
+
+## 3. Kontent planı ilə işləyin
+Mütəmadilik təsadüfi viral videodan daha vacibdir. Həftəlik plan nümunəsi:
+- 3-4 Reels (faydalı məsləhət, əvvəl/sonra, kulis).
+- 1-2 karusel (addım-addım izah, siyahı).
+- Hər gün story (gündəlik iş, sorğular, suallar).
+
+Mövzuları müştərilərinizin real suallarından götürün: Direct-də nə soruşurlar, o videonuzdur.
+
+## 4. Auditoriya ilə ünsiyyət
+- Şərhlərə və mesajlara tez cavab verin.
+- Story-də sorğu, sual qutusu və testlərdən istifadə edin.
+- Sahənizdəki digər səhifələrdə mənalı şərhlər yazın.
+
+## 5. Əməkdaşlıqlar
+- **Collab postlar:** başqa səhifə ilə birgə paylaşım hər iki auditoriyaya göstərilir.
+- **Bloqerlər:** sahənizə uyğun kiçik və orta bloqerlər çox vaxt daha səmimi və sərfəli nəticə verir. Ətraflı: [influencer marketinq](/blog/influencer-marketinq-nedir-azerbaycanda-bloqerle-reklam).
+- **Tərəfdaş bizneslər:** eyni auditoriyaya xidmət edən, amma rəqib olmayan şirkətlər.
+
+## 6. Reklamla sürətləndirin
+Orqanik böyümə vaxt aparır. Reklamla ən yaxşı Reels-lərinizi hədəf auditoriyaya göstərmək izləyici və müraciət axınını sürətləndirir. Burada vacib olan izləyici "almaq" deyil, real potensial müştərilərə kontent göstərməkdir. Reklamın necə qurulduğunu [bu bələdçidə](/blog/instagram-reklami-nece-verilir-tam-beledci) izah etmişik.
+
+## Nəyi ölçmək lazımdır?
+- Reels-in izlənmə müddəti və tam izlənmə faizi.
+- Saxlama və göndərmə sayı.
+- Profilə keçid və izləmə sayı.
+- Ən vacibi: Direct-ə yazanların və sifariş verənlərin sayı.
+
+## Nəticə
+Instagram-da real böyümə hazır profil, faydalı Reels, mütəmadi plan, ünsiyyət və düzgün reklamın birləşməsidir. Bu sistemi sizin üçün qurmağımızı istəyirsinizsə, [SMM xidmətimizə](/smm-xidmeti) baxın.`,
+    faq: [
+      { q: 'Instagram izləyici almaq olar?', a: 'Tövsiyə etmirik. Saxta izləyicilər əlaqə qurmur, paylaşımlarınızın əlaqə faizini aşağı salır və alqoritm səhifənizi real insanlara daha az göstərir.' },
+      { q: 'Instagram-da izləyici artırmağın ən sürətli yolu nədir?', a: 'Faydalı Reels-lər və ən yaxşı Reels-lərin hədəf auditoriyaya reklamla göstərilməsi. Hazır profil və mütəmadi paylaşım bunun təməlidir.' },
+      { q: 'Instagram-da nə qədər tez-tez paylaşım etmək lazımdır?', a: 'Kiçik biznes üçün həftədə 3-4 Reels, 1-2 karusel və gündəlik story yaxşı başlanğıcdır. Mütəmadilik sayından daha vacibdir.' },
+    ],
+  },
 };
 
 export const newBlogPosts = [
+  {
+    id: 'targeting-nedir',
+    slug: 'targeting-nedir',
+    title: 'Targeting (target reklam) nədir və necə qurulur?',
+    metaTitle: 'Targeting Nədir? Target Reklam Necə Qurulur — Bələdçi',
+    metaDescription: 'Targeting nədir, target reklam necə işləyir? Məkan, yaş, maraqlar, xüsusi və oxşar auditoriyalar, remarketinq. Instagram və Facebook-da düzgün hədəfləmə üçün praktik bələdçi.',
+    summary: 'Targetingin nə olduğunu, hansı hədəfləmə növlərinin olduğunu və Instagram, Facebook reklamlarında auditoriyanı necə düzgün qurmaq lazım olduğunu izah edirik.',
+    category: 'Reklam',
+    tags: ['Targeting', 'Target reklam', 'Instagram reklamı'],
+    date: '2026-12-12',
+    readTime: '8 dəq',
+    image: '/blog_img_20.jpg',
+    content: `Targeting (hədəfləmə) reklamınızın kimə göstəriləcəyini seçməkdir. "Target reklam" deyəndə Azərbaycanda adətən Instagram və Facebook-da seçilmiş auditoriyaya göstərilən pullu reklam nəzərdə tutulur. Düzgün targeting reklamı sizdən almaq ehtimalı olan insanlara göstərir. Səhv targeting isə büdcəni maraqlanmayan insanlara xərcləyir.
+
+## Targeting necə işləyir?
+Meta (Instagram və Facebook) istifadəçilərin yaşı, yeri, maraqları və platformadakı davranışı haqqında məlumata əsaslanır. Siz auditoriyanı müəyyən edirsiniz, sistem isə həmin auditoriya içində kampaniya məqsədinə uyğun hərəkət etmə ehtimalı ən yüksək olan insanları tapır. Ona görə targeting və kampaniya məqsədi birlikdə işləyir.
+
+## Hədəfləmə növləri
+### 1. Məkan
+Ölkə, şəhər, rayon və ya xəritədə nöqtə ətrafında radius. Bakıda xidmət göstərən biznes reklamı bütün ölkəyə göstərməməlidir. Ofisinizin ətrafında xidmət göstərirsinizsə, radius hədəfləmə uyğundur.
+
+### 2. Demoqrafiya
+Yaş, cins və dil. Burada real müştərinizə baxın, təxminə yox. Məsələn, uşaq məhsulları alan çox vaxt valideynlərdir, uşaqlar deyil.
+
+### 3. Maraqlar və davranışlar
+İnsanların bəyəndiyi, izlədiyi və maraqlandığı mövzular: gözəllik, idman, daşınmaz əmlak, biznes və s. Maraqları həddindən artıq daraltmaq tövsiyə olunmur — çox dar auditoriyada reklam bahalaşır və sistem öyrənə bilmir.
+
+### 4. Xüsusi auditoriyalar (Custom Audiences)
+Sizinlə artıq əlaqəsi olan insanlar:
+- Instagram və Facebook səhifənizlə əlaqə quranlar.
+- Videolarınıza baxanlar.
+- Saytınıza girənlər (Meta Pixel ilə).
+- Müştəri siyahınız (telefon və ya e-poçt).
+
+Bu insanlar sizi artıq tanıyır, ona görə onlara göstərilən reklam (remarketinq) adətən daha ucuz müraciət gətirir. Ətraflı: [Meta Pixel və remarketinq](/blog/meta-pixel-nedir-ve-remarketing-sirlari).
+
+### 5. Oxşar auditoriyalar (Lookalike)
+Meta mövcud müştərilərinizə və ya səhifə ilə əlaqə quranlara bənzəyən yeni insanları tapır. Mənbə auditoriya nə qədər keyfiyyətlidirsə (məsələn, real alıcılar), oxşar auditoriya da bir o qədər yaxşı olur.
+
+### 6. Geniş (Advantage+) auditoriya
+Meta-nın avtomatik hədəfləməsi: siz məkan və minimum şərtləri verirsiniz, sistem auditoriyanı özü tapır. Güclü kreativ və kifayət qədər məlumat olanda çox vaxt yaxşı nəticə verir.
+
+## Auditoriyanı necə qurmaq lazımdır?
+1. **Real müştərinizi təsvir edin:** kimdir, harada yaşayır, nəyə görə sizdən alır?
+2. **Məkanı düzgün seçin:** yalnız xidmət göstərdiyiniz ərazi.
+3. **2-3 auditoriya hazırlayın:** məsələn, maraqlara görə, oxşar auditoriya və geniş auditoriya.
+4. **Eyni kreativlə test edin:** hansı auditoriyanın daha ucuz müraciət gətirdiyini görün.
+5. **Remarketinqi əlavə edin:** səhifə ilə əlaqə quran, amma yazmayanlar üçün ayrıca reklam.
+
+## Targetingdə ən çox edilən səhvlər
+- Auditoriyanı həddindən artıq daraltmaq.
+- Bütün Azərbaycanı seçmək, halbuki xidmət yalnız Bakıdadır.
+- Remarketinqdən istifadə etməmək.
+- Auditoriya ilə kreativi uyğunlaşdırmamaq: tələbəyə və şirkət rəhbərinə eyni mesaj.
+- Targetingi düzgün qurub zəif kreativlə reklam vermək. Bu gün kreativ çox vaxt auditoriyadan da vacibdir.
+
+## Targeting tək kifayət edirmi?
+Xeyr. Reklamın nəticəsi üç şeydən asılıdır: doğru auditoriya, güclü kreativ və mesajlara sürətli cavab. Reklamın niyə nəticə vermədiyini [bu yazıda](/blog/reklam-verirem-niye-musteri-gelmir) ətraflı izah etmişik.
+
+## Nəticə
+Targeting reklam büdcəsinin hara xərcləndiyini müəyyən edir. Məkanı düzgün seçmək, bir neçə auditoriyanı test etmək və remarketinqdən istifadə etmək eyni büdcə ilə daha çox müraciət almağa imkan verir. Target reklamınızı biz quraq istəyirsinizsə, [Instagram və Facebook reklamı xidmətimizə](/xidmetlerimiz/instagram-ve-facebook-reklamlari) baxın — idarəetmə aylıq 200 AZN-dir.`,
+    faq: [
+      { q: 'Targeting nədir?', a: 'Targeting reklamın kimə göstəriləcəyini seçməkdir: məkan, yaş, maraqlar, davranış və ya sizinlə artıq əlaqəsi olan insanlar.' },
+      { q: 'Target reklam ilə "Gücləndir" düyməsi eyni şeydir?', a: 'Xeyr. "Gücləndir" düyməsində hədəfləmə və test imkanları məhduddur. Tam targeting imkanları Meta Ads Manager-dədir.' },
+      { q: 'Remarketinq nədir?', a: 'Remarketinq saytınıza girən, videolarınıza baxan və ya səhifənizlə əlaqə quran, amma hələ almayan insanlara yenidən reklam göstərməkdir.' },
+      { q: 'Auditoriya nə qədər dar olmalıdır?', a: 'Çox dar auditoriya reklamı bahalaşdırır və sistemin öyrənməsinə mane olur. Məkanı dəqiq seçib maraqları həddindən artıq daraltmamaq daha yaxşıdır.' },
+    ],
+  },
+
   {
     id: 'reklam-verirem-niye-musteri-gelmir',
     slug: 'reklam-verirem-niye-musteri-gelmir',
