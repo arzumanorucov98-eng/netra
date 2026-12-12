@@ -1,8 +1,8 @@
 export const companyInfo = {
   name: "Netra Marketing",
   phone: "+994519784946",
-  instagram: "https://www.instagram.com/netra.marketing?igsh=MTMxYnRpamxhMWZxdQ%3D%3D&utm_source=qr",
-  tiktok: "https://vt.tiktok.com/ZSQ3TcMd7/",
+  instagram: "https://www.instagram.com/netra.marketing/",
+  tiktok: "https://www.tiktok.com/@netra.reqemsal.marketing",
   whatsapp: "https://wa.me/994519784946",
   slogan: "Sosial Media Marketinq Sistemi Qururuq, Biznesləri Böyüdürük."
 };

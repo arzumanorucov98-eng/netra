@@ -48,7 +48,7 @@ const ORGANIZATION_SCHEMA = {
   },
   sameAs: [
     'https://www.instagram.com/netra.marketing',
-    'https://vt.tiktok.com/ZSQ3TcMd7/',
+    'https://www.tiktok.com/@netra.reqemsal.marketing',
   ],
   priceRange: '200 AZN - 1350 AZN',
   openingHoursSpecification: {
