@@ -4,6 +4,7 @@ import { ArrowRight, MessageCircle, Target, LineChart, Layers, Eye } from 'lucid
 import ParticleNetwork from '../components/ParticleNetwork';
 import { caseStudies } from '../data/caseStudies';
 import { companyInfo } from '../data/content';
+import { pageDates } from '../data/pageDates';
 
 const SITE = 'https://netramarketing.az';
 // Şəkil hazır olanda: public/arzuman-orucov.jpg (4:5, ~640x800, <250 KB) qoy və aşağıdakını '/arzuman-orucov.jpg' et
@@ -41,7 +42,11 @@ const Founder = () => {
         <script type="application/ld+json">{JSON.stringify({
           '@context': 'https://schema.org',
           '@type': 'ProfilePage',
+          '@id': `${URL}#webpage`,
           url: URL,
+          inLanguage: 'az',
+          isPartOf: { '@id': `${SITE}/#website` },
+          dateModified: pageDates['/arzuman-orucov'],
           name: TITLE,
           mainEntity: {
             '@type': 'Person',

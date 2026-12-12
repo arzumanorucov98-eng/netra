@@ -4,6 +4,7 @@ import { Helmet } from 'react-helmet-async';
 import { ArrowRight, Check, MessageCircle, CalendarCheck, Clapperboard, Target, BarChart3, Palette, Smartphone } from 'lucide-react';
 import { packagesData as staticPackages } from '../data/content';
 import { getPackages } from '../firebase/api';
+import { pageDates } from '../data/pageDates';
 
 const SITE = 'https://netramarketing.az';
 const URL = `${SITE}/smm-xidmeti`;
@@ -83,6 +84,17 @@ const SmmService = () => {
             price: String(p.price).replace(/[^\d]/g, ''),
             priceCurrency: 'AZN',
           })),
+        })}</script>
+        <script type="application/ld+json">{JSON.stringify({
+          '@context': 'https://schema.org',
+          '@type': 'WebPage',
+          '@id': `${URL}#webpage`,
+          url: URL,
+          name: TITLE,
+          inLanguage: 'az',
+          isPartOf: { '@id': `${SITE}/#website` },
+          publisher: { '@id': `${SITE}/#organization` },
+          dateModified: pageDates['/smm-xidmeti'],
         })}</script>
         <script type="application/ld+json">{JSON.stringify({
           '@context': 'https://schema.org',

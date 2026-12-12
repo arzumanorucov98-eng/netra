@@ -6,6 +6,7 @@ import { ArrowLeft, ArrowRight, CheckCircle2 } from 'lucide-react';
 import { servicesList as defaultServicesList } from '../data/content';
 import { getServices } from '../firebase/api';
 import { serviceSeo, mergeServices, serviceHref } from '../data/serviceSeo';
+import { pageDates } from '../data/pageDates';
 
 /**
  * Markdown məzmunundakı linkləri React Router <Link> komponentinə çevirən parser
@@ -170,6 +171,7 @@ const ServiceDetail = () => {
           description: service.metaDescription,
           url: `https://netramarketing.az/xidmetlerimiz/${service.slug}`,
           provider: {
+            '@id': 'https://netramarketing.az/#organization',
             '@type': 'Organization',
             name: 'Netra Marketing',
             url: 'https://netramarketing.az',
@@ -186,6 +188,18 @@ const ServiceDetail = () => {
               availability: 'https://schema.org/InStock',
             }
           } : {}),
+        })}</script>
+
+        <script type="application/ld+json">{JSON.stringify({
+          '@context': 'https://schema.org',
+          '@type': 'WebPage',
+          '@id': `https://netramarketing.az/xidmetlerimiz/${service.slug}#webpage`,
+          url: `https://netramarketing.az/xidmetlerimiz/${service.slug}`,
+          name: service.metaTitle,
+          inLanguage: 'az',
+          isPartOf: { '@id': 'https://netramarketing.az/#website' },
+          publisher: { '@id': 'https://netramarketing.az/#organization' },
+          ...(seo ? { dateModified: pageDates.serviceDetail } : {}),
         })}</script>
 
         {seo?.faq && (

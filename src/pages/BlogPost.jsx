@@ -197,11 +197,13 @@ const BlogPost = () => {
           datePublished: post.date,
           dateModified: post.updated || post.date,
           author: {
+            '@id': 'https://netramarketing.az/#organization',
             '@type': 'Organization',
             name: 'Netra Marketing',
             url: 'https://netramarketing.az',
           },
           publisher: {
+            '@id': 'https://netramarketing.az/#organization',
             '@type': 'Organization',
             name: 'Netra Marketing',
             url: 'https://netramarketing.az',

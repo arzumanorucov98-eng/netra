@@ -76,6 +76,7 @@ const FloatingWhatsApp = () => {
 
       <motion.a
         href={companyInfo.whatsapp}
+                aria-label="WhatsApp ilə yazın"
         target="_blank"
         rel="noopener noreferrer"
         className="bg-green-500 text-white p-4 rounded-full shadow-2xl hover:bg-green-600 transition-colors flex items-center justify-center relative z-10"

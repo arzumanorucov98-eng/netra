@@ -4,6 +4,7 @@ import { ArrowRight } from 'lucide-react';
 import { caseStudies } from '../data/caseStudies';
 import ParticleNetwork from '../components/ParticleNetwork';
 import { CaseCard } from '../components/CaseCarousel';
+import { pageDates, formatAzDate } from '../data/pageDates';
 
 const SITE = 'https://netramarketing.az';
 const URL = `${SITE}/real-is-numuneleri`;
@@ -24,8 +25,13 @@ const CaseStudies = () => (
       <script type="application/ld+json">{JSON.stringify({
         '@context': 'https://schema.org',
         '@type': 'CollectionPage',
+        '@id': `${URL}#webpage`,
         name: 'Real iş nümunələri',
         url: URL,
+        inLanguage: 'az',
+        isPartOf: { '@id': `${SITE}/#website` },
+        publisher: { '@id': `${SITE}/#organization` },
+        dateModified: pageDates['/real-is-numuneleri'],
         description: DESCRIPTION,
         mainEntity: {
           '@type': 'ItemList',
@@ -64,6 +70,35 @@ const CaseStudies = () => (
         <div className="mt-12 grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
           {caseStudies.map((c) => <CaseCard key={c.slug} c={c} />)}
         </div>
+
+        <section className="mt-16 grid lg:grid-cols-2 gap-8 text-slate-300 leading-relaxed">
+          <div className="space-y-4">
+            <h2 className="text-2xl md:text-3xl font-extrabold text-white">Bu layihələrdə nə edirik?</h2>
+            <p>
+              Bu səhifədə Netra Marketing-in Bakıda müxtəlif sahələrdə çalışan bizneslərlə gördüyü işlər toplanıb: təmizlik şirkətləri,
+              tikinti və təbii daş, məhəccər sistemləri, avtomatik qapılar, tibb (nevroloq həkim) və uşaq geyimləri mağazası.
+              Hər kartda müştərinin kim olduğu, qarşısındakı məsələ, bizim konkret olaraq nə etdiyimiz və Instagram səhifəsindən ekran görüntüləri var.
+            </p>
+            <p>
+              İşlərin çoxu SMM idarəçiliyidir: kontent planı, Reels və video çəkiliş, montaj, post və kampaniya dizaynları, highlight-ların qurulması.
+              Bəzi layihələrdə səhifəni sıfırdan qurmuşuq — brend rəngləri, üslub və ilk kampaniyalar daxil olmaqla.
+            </p>
+          </div>
+          <div className="space-y-4">
+            <h2 className="text-2xl md:text-3xl font-extrabold text-white">Niyə hər layihə fərqlidir?</h2>
+            <p>
+              Təmizlik xidmətində müştəri əvvəlcə qiymətə və etibara baxır, ona görə kontent qiyməti açıq göstərir və işin necə görüldüyünü sübut edir.
+              Həkim üçün isə əsas məsələ bilik və etimaddır — burada faydalı izahlar ön plandadır. Tikinti və təbii daş şirkətlərində ən güclü arqument
+              bitmiş işin özüdür.
+            </p>
+            <p>
+              Ona görə hazır şablon istifadə etmirik: hər biznes üçün auditoriyanı, mesajı və formatı ayrıca seçirik. Nəticə haqqında yalnız müştərinin
+              təsdiqlədiyi və səhifədə görünən faktları yazırıq. Necə işlədiyimiz haqqında ətraflı <Link to="/haqqimizda" className="text-white underline">haqqımızda</Link> səhifəsində,
+              qiymətlər isə <Link to="/smm-xidmeti" className="text-white underline">SMM xidməti</Link> səhifəsindədir.
+            </p>
+            <p className="text-sm text-slate-400">Son yenilənmə: <time dateTime={pageDates['/real-is-numuneleri']}>{formatAzDate(pageDates['/real-is-numuneleri'])}</time></p>
+          </div>
+        </section>
 
         <div className="mt-16 rounded-3xl border border-slate-400/25 bg-[#0b1640]/85 p-8 md:p-12 text-center">
           <h2 className="text-2xl md:text-3xl font-extrabold"><span className="text-white">Növbəti iş nümunəsi</span> <span className="metal-text">sizin biznesiniz ola bilər</span></h2>

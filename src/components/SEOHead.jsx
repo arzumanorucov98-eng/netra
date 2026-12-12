@@ -2,6 +2,7 @@ import { useLocation } from 'react-router-dom';
 import { Helmet } from 'react-helmet-async';
 import { seoConfig, SITE_URL, SITE_NAME, DEFAULT_IMAGE } from '../data/seoConfig';
 import { homeFaq } from '../data/faq';
+import { pageDates } from '../data/pageDates';
 
 /**
  * Dinamik SEO Head komponenti
@@ -181,6 +182,24 @@ const SEOHead = () => {
       {isHome && (
         <script type="application/ld+json">
           {JSON.stringify(FAQ_SCHEMA)}
+        </script>
+      )}
+
+      {/* JSON-LD: WebPage + real dateModified (Haqqımızda öz AboutPage-ini verir) */}
+      {path !== '/haqqimizda' && (
+        <script type="application/ld+json">
+          {JSON.stringify({
+            '@context': 'https://schema.org',
+            '@type': 'WebPage',
+            '@id': `${canonicalUrl}#webpage`,
+            url: canonicalUrl,
+            name: config.title,
+            inLanguage: 'az',
+            isPartOf: { '@id': `${SITE_URL}/#website` },
+            publisher: { '@id': `${SITE_URL}/#organization` },
+            ...(isHome ? { about: { '@id': `${SITE_URL}/#organization` } } : {}),
+            ...(pageDates[path] ? { dateModified: pageDates[path] } : {}),
+          })}
         </script>
       )}
 

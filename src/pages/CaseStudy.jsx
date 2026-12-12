@@ -60,7 +60,7 @@ const CaseStudy = () => {
           image: [`${SITE}${card}`, ...caseImages(c.slug).map((i) => `${SITE}${i}`)],
           inLanguage: 'az',
           about: { '@type': 'Organization', name: c.name },
-          author: { '@type': 'Organization', name: 'Netra Marketing', url: SITE },
+          author: { '@id': `${SITE}/#organization`, '@type': 'Organization', name: 'Netra Marketing', url: SITE },
           publisher: { '@id': `${SITE}/#organization`, '@type': 'Organization', name: 'Netra Marketing' },
         })}</script>
         <script type="application/ld+json">{JSON.stringify({

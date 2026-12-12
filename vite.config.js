@@ -10,6 +10,7 @@ import { mergeBlogPosts, blogOverrides, newBlogPosts } from './src/data/blogSeo.
 
 const lastModByRoute = {}
 let fetchedDynamicRoutes = false
+let firestoreBlogPosts = []
 
 // Məlumatları Firebase REST API vasitəsilə asinxron çəkmək üçün funksiya
 // Kodda olan bloq yazıları (köhnə defaultlar + yeni yazılar) Firestore-dan asılı olmadan prerender və sitemap-a düşür
@@ -49,6 +50,11 @@ async function getDynamicRoutes() {
     const categories = new Set();
     
     if (blogData.documents) {
+      firestoreBlogPosts = blogData.documents.map((d) => {
+        const f = d.fields || {};
+        const v = (k) => f[k]?.stringValue || '';
+        return { title: v('title'), slug: v('slug') || undefined, summary: v('summary'), metaDescription: v('metaDescription'), date: v('date'), category: v('category') };
+      });
       blogData.documents.forEach(d => {
         const title = d.fields.title?.stringValue || '';
         const slug = d.fields.slug?.stringValue || title.toLowerCase()
@@ -135,6 +141,30 @@ function normalizeHead(html, route) {
   return html
 }
 
+const xmlEscape = (s = '') => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;')
+
+// Bloq üçün RSS lenti: dist/rss.xml (Firestore + kod yazıları, ən yeni 50)
+function rssPlugin() {
+  return {
+    name: 'netra-rss',
+    apply: 'build',
+    writeBundle(options) {
+      const posts = mergeBlogPosts(firestoreBlogPosts.filter((p) => p.title)).slice(0, 50)
+      const toDate = (d) => { const t = new Date(d); return isNaN(t) ? null : t.toUTCString() }
+      const items = posts.map((p) => {
+        const url = `${SITE_URL}/blog/${p.slug}`
+        const pub = toDate(p.updated || p.date)
+        return `    <item>\n      <title>${xmlEscape(p.title)}</title>\n      <link>${url}</link>\n      <guid isPermaLink="true">${url}</guid>\n` +
+          (pub ? `      <pubDate>${pub}</pubDate>\n` : '') +
+          (p.category ? `      <category>${xmlEscape(p.category)}</category>\n` : '') +
+          `      <description>${xmlEscape(p.metaDescription || p.summary || '')}</description>\n    </item>`
+      })
+      const xml = `<?xml version="1.0" encoding="UTF-8"?>\n<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">\n  <channel>\n    <title>Netra Marketing Bloq</title>\n    <link>${SITE_URL}/blog</link>\n    <atom:link href="${SITE_URL}/rss.xml" rel="self" type="application/rss+xml" />\n    <description>SMM, reklam, SEO və rəqəmsal marketinq haqqında praktik yazılar — Netra Marketing, Bakı.</description>\n    <language>az</language>\n    <lastBuildDate>${new Date().toUTCString()}</lastBuildDate>\n${items.join('\n')}\n  </channel>\n</rss>\n`
+      fs.writeFileSync(path.join(options.dir || 'dist', 'rss.xml'), xml)
+    },
+  }
+}
+
 function sitemapPlugin(routes) {
   return {
     name: 'netra-sitemap',
@@ -191,6 +221,7 @@ export default defineConfig(async () => {
         },
       }),
       sitemapPlugin(dynamicRoutes),
+      rssPlugin(),
     ],
   }
 })

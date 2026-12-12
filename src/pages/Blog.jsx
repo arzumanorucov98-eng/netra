@@ -107,7 +107,9 @@ const Blog = () => {
           description: pageDescription,
           url: canonicalUrl,
           inLanguage: 'az',
+          isPartOf: { '@id': 'https://netramarketing.az/#website' },
           publisher: {
+            '@id': 'https://netramarketing.az/#organization',
             '@type': 'Organization',
             name: 'Netra Marketing',
             url: 'https://netramarketing.az',
