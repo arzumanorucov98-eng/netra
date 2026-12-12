@@ -37,7 +37,7 @@ export const installLeadTracking = () => {
   if (typeof document === 'undefined') return;
   document.addEventListener('click', (e) => {
     const a = e.target.closest && e.target.closest('a[href]');
-    if (!a) return;
+    if (!a || a.hasAttribute('data-no-track')) return;
     const method = methodFor(a.getAttribute('href') || '');
     if (method) trackLead(method, locationFor(a));
   }, { capture: true });
