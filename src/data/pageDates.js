@@ -10,7 +10,7 @@ export const pageDates = {
   '/smm-xidmeti': '2026-12-11',
   '/real-is-numuneleri': '2026-12-12',
   '/arzuman-orucov': '2026-12-12',
-  serviceDetail: '2026-12-08', // src/data/serviceSeo.js
+  serviceDetail: '2026-12-12', // src/data/serviceSeo.js
 };
 
 const MONTHS = ['yanvar', 'fevral', 'mart', 'aprel', 'may', 'iyun', 'iyul', 'avqust', 'sentyabr', 'oktyabr', 'noyabr', 'dekabr'];

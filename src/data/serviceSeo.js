@@ -324,6 +324,222 @@ SEO işinin həcmi saytın vəziyyətindən, səhifə sayından və rəqabətdə
   },
 };
 
+/**
+ * Xidmət səhifələrinin genişləndirilmiş bölmələri (2026-12-12): kimə uyğundur, praktik məsləhətlər,
+ * real iş nümunələrinə və bloq yazılarına linklər. Mövcud `body`-nin sonuna əlavə olunur.
+ * İş nümunəsi linkləri yalnız həmin müştəri üçün o xidmət həqiqətən göstərilibsə verilir (caseStudies.js → services).
+ */
+const serviceExtras = {
+  'instagram-ve-facebook-reklamlari': {
+    body: `## Kimlər üçün uyğundur
+- **Xidmət bizneslərinə:** təmizlik, təmir, gözəllik salonu, klinika, kurslar — müştərinin Direct-ə və ya WhatsApp-a yazması əsas hədəfdirsə.
+- **Mağazalara:** yeni kolleksiya, endirim və ya kampaniyanı qısa müddətdə geniş auditoriyaya çatdırmaq üçün.
+- **Yeni açılan bizneslərə:** səhifənin hələ izləyicisi azdırsa, reklam ilk müştəriləri gətirməyin ən sürətli yoludur.
+
+## Reklama başlamazdan əvvəl nəyə diqqət edirik
+Reklam yalnız insanı səhifənizə gətirir, qərarı isə səhifə və mesajlara cavab verir. Ona görə başlamazdan əvvəl üç şeyi yoxlayırıq: profil etibar yaradırmı (bio, highlight-lar, son paylaşımlar), təklif aydındırmı (nə satırsınız, qiymət nədir) və mesajlara kim, nə qədər tez cavab verəcək. Bu üçü hazır olmayanda ən yaxşı qurulmuş reklam da baha başa gəlir.
+
+## "Gücləndir" düyməsi ilə fərq
+Postun altındakı "Gücləndir" düyməsi ilə verilən reklamda kampaniya məqsədi, auditoriya testi və ölçmə imkanları məhduddur. Biz reklamları Meta Ads Manager-də qururuq: bir neçə auditoriya və kreativ paralel test olunur, nəticəni müraciətin qiyməti ilə ölçürük.
+
+## Faydalı yazılar
+- [Instagram reklamı necə verilir — addım-addım bələdçi](/blog/instagram-reklami-nece-verilir-tam-beledci)
+- [Targeting nədir və necə qurulur](/blog/targeting-nedir)
+- [Reklam verirəm, niyə müştəri gəlmir? 7 səbəb](/blog/reklam-verirem-niye-musteri-gelmir)
+- [Instagram reklamı neçəyə başa gəlir](/blog/instagram-reklami-qiymeti-2026)`,
+    faq: [
+      { q: 'Reklam hesabına giriş sizdə olacaq, yoxsa məndə?', a: 'Reklam hesabı və ödəniş kartı sizin adınızda qalır. Biz Meta Business vasitəsilə hesaba işçi kimi əlavə olunuruq; əməkdaşlıq bitəndə girişimizi silə bilərsiniz.' },
+    ],
+  },
+
+  'tiktok-reklamlari': {
+    body: `## TikTok reklamında nə işləyir
+TikTok-da insanlar reklam deyil, maraqlı video axtarır. Ən yaxşı nəticəni adətən bunlar verir:
+- **İlk saniyədə sual və ya problem:** "Divanınız da belə ləkələnib?" kimi.
+- **Real insan:** telefona birbaşa danışan sahibkar və ya işçi çox vaxt cilalanmış reklam çəkilişindən daha yaxşı işləyir.
+- **Səs:** TikTok-da insanların çoxu səslə izləyir, musiqi və danışıq vacibdir.
+- **Tez-tez yeni video:** TikTok-da eyni reklam tez "yorulur", ona görə mütəmadi yeni kreativlər lazımdır.
+
+## Spark Ads nədir
+Spark Ads hesabınızdakı mövcud TikTok videosunu reklam kimi işlətməkdir. Videonun bəyənmə və şərhləri orijinal paylaşımda qalır, reklam daha təbii görünür. Orqanik yaxşı yayılan videonu Spark Ads ilə gücləndirmək çox vaxt ən sərfəli başlanğıcdır.
+
+## Instagram, yoxsa TikTok?
+Auditoriyanız əsasən gəncdirsə və məhsulunuz vizual olaraq maraqlıdırsa, TikTok sınamağa dəyər. Direct-də sual-cavabla satılan xidmətlərdə isə çox vaxt Instagram daha rahatdır. Ən doğru cavabı eyni videoları hər iki platformada test etmək verir.
+
+## Faydalı yazılar
+- [TikTok reklamı necə verilir](/blog/tiktok-reklami-nece-verilir)
+- [TikTok-da kəşfətə necə düşmək olar](/blog/tiktok-kesfet-trend-sirleri)`,
+    faq: [
+      { q: 'TikTok reklamı üçün hesabımda izləyici olmalıdır?', a: 'Xeyr. Reklam izləyici sayından asılı olmadan seçdiyiniz auditoriyaya göstərilir. Amma profil boşdursa, reklamdan gələn insan etibar etməyə bilər, ona görə bir neçə paylaşımla başlamaq yaxşıdır.' },
+    ],
+  },
+
+  'professional-video-cekilis': {
+    body: `## Kimlər üçün uyğundur
+- Məhsulunu göstərməli olan **mağazalar və istehsalçılar**
+- İşin nəticəsini göstərən **xidmət şirkətləri:** təmizlik, təmir, tikinti, avtomatik qapı və s.
+- Biliyi ilə etibar qazanan **ekspertlər:** həkim, vəkil, müəllim, məsləhətçi
+- Atmosferi ilə satan **məkanlar:** restoran, kafe, salon
+
+## Çəkilişdən əvvəl hazırlıq
+Bir saatlıq çəkilişdən maksimum fayda almaq üçün əvvəlcədən hansı videoların çəkiləcəyini, hər birinin ilk kadrını və əsas mesajını planlaşdırırıq. Hazır ssenari ilə bir çəkilişdə bir neçə Reels üçün material toplamaq mümkündür. Sizdən isə məkanın hazır olması və lazım olan məhsul və ya işçilərin çəkiliş vaxtı yerində olması tələb olunur.
+
+## İşlərimizdən
+- [ARV Doors](/real-is-numuneleri/arv-doors): avtomatik qapı və şlaqbaumların işini göstərən məhsul videoları.
+- [Dr. Könül Nəcəfli](/real-is-numuneleri/dr-konul-necefli): həkimin kamerada danışdığı maarifləndirici videolar.
+- [Xəzər Stone](/real-is-numuneleri/xezer-stone): təbii daş işlərinin Reels videoları.`,
+    faq: [
+      { q: 'Videoda mən özüm danışmalıyam?', a: 'Məcburi deyil, amma sahibkarın və ya mütəxəssisin danışdığı videolar adətən daha çox etibar yaradır. Kamerada danışmağa çəkinirsinizsə, sual-cavab formatında rahat çəkiliş edirik.' },
+    ],
+  },
+
+  'reels-ve-video-montaj': {
+    body: `## Montajda ən çox edilən səhvlər
+- **Uzun giriş:** loqo, salam və ya yavaş başlanğıc — izləyici ilk saniyədə keçir.
+- **Altyazısız video:** çox insan Reels-i səssiz izləyir, mesaj çatmır.
+- **Kiçik və oxunmayan mətn:** telefonda yazı rahat oxunmalıdır.
+- **Səhv format:** üfüqi video şaquli lentdə kiçik görünür.
+
+## Sizdən nə lazımdır
+Telefonla çəkilmiş xam videolar, varsa loqo və brend rəngləri, videonun mesajı (nə satırıq, nəyi göstəririk). Ssenari yoxdursa, xam materiala baxıb ən güclü hissələri özümüz seçirik.
+
+## İşlərimizdən
+Reels montajı demək olar ki, bütün SMM layihələrimizin əsas hissəsidir. Nümunələr: [Cleaning Express Service](/real-is-numuneleri/cleaning-express), [Lux Cleaner](/real-is-numuneleri/lux-cleaner) və [Tərlanoğlu İnşaat](/real-is-numuneleri/terlanoglu-insaat).
+
+## Faydalı yazılar
+- [Instagram-da izləyici necə artırılır](/blog/instagram-izleyici-artirmaq-orqanik-yollar)
+- [TikTok-da kəşfətə necə düşmək olar](/blog/tiktok-kesfet-trend-sirleri)`,
+    faq: [
+      { q: 'Montajdan sonra düzəliş etmək olar?', a: 'Bəli. Videonu göndəririk, rəyinizə görə mətn, musiqi və ya kəsimlərdə düzəliş edirik.' },
+    ],
+  },
+
+  'post-dizaynlari': {
+    body: `## Yaxşı post dizaynı necə olmalıdır
+- **Bir post — bir fikir:** çox mətn və çox element diqqəti dağıdır.
+- **Telefonda oxunaqlı:** başlıq böyük, mətn qısa, kontrast yüksək.
+- **Brend üslubunda:** eyni rənglər, şriftlər və quruluş — profil vahid görünür.
+- **Aydın çağırış:** "Qiymət üçün yazın", "Linkdən sifariş edin".
+
+## Karusel niyə vacibdir
+Karusel (bir neçə slaydlı post) addım-addım izah, siyahı və müqayisə üçün ən uyğun formatdır. İnsanlar faydalı karuselləri saxlayır və dostlarına göndərir, bu isə postun daha çox insana göstərilməsinə kömək edir.
+
+## İşlərimizdən
+- [LUMI](/real-is-numuneleri/lumi): yeni açılan uşaq geyimləri mağazası üçün kampaniya və məhsul postları.
+- [Məhəccər.az](/real-is-numuneleri/mehecceraz) və [Xəzər Stone](/real-is-numuneleri/xezer-stone): brend üslubunda vahid profil.
+- [Çiçək Təmizlik Xidməti](/real-is-numuneleri/cicek-temizlik): kampaniya ideyaları və postlar.`,
+    faq: [
+      { q: 'Dizaynların faylını mənə verirsiniz?', a: 'Bəli, hazır dizaynları paylaşıma uyğun formatda təhvil veririk.' },
+    ],
+  },
+
+  'ai-suni-intellekt-video-hazirlanmasi': {
+    body: `## AI video nə vaxt yaxşı seçimdir
+- Çəkilişi baha və ya mümkünsüz olan səhnələr lazım olanda: məhsulun fərqli mühitlərdə göstərilməsi, animasiya.
+- Bayram və kampaniya təbrikləri kimi tez hazırlanmalı kontent üçün.
+- Lentdə fərqlənən, diqqət çəkən vizual lazım olanda.
+
+## Nə vaxt real çəkiliş daha yaxşıdır
+İnsanın sizə etibar etməsi vacib olanda — həkim, usta, komanda, real nəticə — real video daha inandırıcıdır. Ən yaxşı nəticə adətən ikisinin birlikdə istifadəsindən alınır: etibar üçün real videolar, diqqət və kampaniyalar üçün AI videolar.
+
+## Dürüstlük
+AI ilə hazırlanmış videoda məhsulu real olduğundan fərqli göstərmirik. Məhsulun görünüşü, ölçüsü və xüsusiyyətləri real olmalıdır, əks halda müştəri məyus olur və brendə etibar azalır.
+
+## Faydalı yazı
+- [Süni intellekt marketinqdə necə tətbiq olunur](/blog/suni-intellekt-ai-marketinq-tetbiqi)`,
+    faq: [
+      { q: 'AI video nə qədər vaxta hazır olur?', a: 'Videonun mürəkkəbliyindən asılıdır. Dəqiq müddəti ssenari razılaşdırıldıqdan sonra bildiririk.' },
+    ],
+  },
+
+  'brend-inkisafi': {
+    body: `## Kimlər üçün uyğundur
+- **Yeni açılan bizneslər:** ilk gündən peşəkar görünmək üçün.
+- **Səhifəsi dağınıq görünən bizneslər:** hər post fərqli rəng və şriftdədirsə.
+- **Yeni xidmət və ya məhsul xətti** açan şirkətlər.
+
+## Proses
+1. **Tanışlıq:** biznesiniz, müştəriniz və rəqibləriniz haqqında suallar.
+2. **İstiqamət:** rəng, şrift və üslub variantları təqdim olunur.
+3. **Seçim və düzəlişlər:** seçdiyiniz istiqamət üzərində işləyirik.
+4. **Təhvil:** loqo faylları, rəng kodları, şriftlər və qaydalar.
+
+## İşlərimizdən
+[LUMI](/real-is-numuneleri/lumi) uşaq geyimləri mağazası üçün Instagram səhifəsini brend rəngləri, highlight qapaqları və ilk kampaniyalarla sıfırdan qurmuşuq. [Xəzər Stone](/real-is-numuneleri/xezer-stone) və [Məhəccər.az](/real-is-numuneleri/mehecceraz) layihələrində də brend üslubu üzərində işləmişik.
+
+## Faydalı yazı
+- [Rəqəmsal dünyada uğurlu brendinq](/blog/reqemsal-dunyada-ugurlu-brendinq)`,
+    faq: [
+      { q: 'Brend inkişafından sonra postları da siz hazırlayırsınız?', a: 'İstəsəniz, bəli. Hazırlanan üslub əsasında post dizaynları və ya aylıq SMM paketi ilə davam edə bilərik.' },
+    ],
+  },
+
+  'veb-saytlarin-hazirlanmasi': {
+    body: `## Sayt sifarişindən əvvəl aydınlaşdırdıqlarımız
+- **Saytın məqsədi:** reklamdan gələn insanı müraciətə çevirmək, şirkəti təqdim etmək, yoxsa onlayn satış?
+- **Domen və hostinq** sizin adınıza olur — sayt sizin mülkünüzdür.
+- **Hansı hissələri özünüz dəyişəcəksiniz:** qiymət, şəkil, xəbər və s.
+- **Ölçmə:** Google Analytics və reklam verəcəksinizsə, Meta Pixel.
+
+## Saytı satış alətinə çevirən detallar
+- Hər səhifədə görünən WhatsApp və zəng düymələri
+- Xidmət və qiymətlərin aydın göstərilməsi
+- Real işlər və müştəri rəyləri
+- Hər xidmət üçün ayrıca səhifə — həm Google, həm də reklam üçün
+
+## Faydalı yazılar
+- [Sayt sifarişi: nəyə diqqət etməli](/blog/sayt-sifarisi-neye-diqqet-etmeli)
+- [Sayt qiyməti 2026](/blog/sayt-qiymeti-2026-veb-sayt-hazirlanmasi-nece-olur)
+- [Hansı veb sayt növü sizə uyğundur](/blog/hansi-veb-sayt-novu-uygundur)`,
+    faq: [
+      { q: 'Domen və hostinq kimin adına olur?', a: 'Sizin adınıza. Sayt və domen sizin mülkünüzdür, əməkdaşlıq bitsə də sizdə qalır.' },
+    ],
+  },
+
+  'google-ads-reklamlari': {
+    body: `## Google Ads-də pulun boşa getməsinin səbəbləri
+- **Mənfi açar sözlərin olmaması:** "pulsuz", "iş elanı", "necə etmək" kimi axtarışlara reklam göstərilir.
+- **Reklamın ana səhifəyə aparması:** insan axtardığı xidməti tapmır və çıxır.
+- **Konversiyanın ölçülməməsi:** hansı açar sözün zəng gətirdiyi bilinmir.
+- **Çox geniş ərazi:** Bakıda xidmət göstərirsinizsə, reklam bütün ölkəyə göstərilməməlidir.
+
+## Google Ads və SEO birlikdə
+Google Ads dərhal görünmə verir, SEO isə vaxt tələb edir, amma büdcə dayananda itmir. Çox vaxt ən yaxşı yol ikisini paralel aparmaqdır: Ads ilə hansı açar sözlərin müştəri gətirdiyini öyrənir, sonra həmin sorğular üçün [SEO](/xidmetlerimiz/seo-geo-xidmeti) ilə pulsuz mövqe qururuq.
+
+## Faydalı yazılar
+- [Google Ads reklamları ilə ilk sırada çıxmaq](/blog/google-ads-reklamlari-ile-ilk-sirada-cixmaq)
+- [Performans marketinq nədir](/blog/performans-marketinq-ve-hedefli-reklamlar)`,
+    faq: [
+      { q: 'Google Ads hesabı kimin adına olur?', a: 'Hesab və ödəniş kartı sizin adınızda qalır. Biz hesaba idarəçi kimi əlavə olunuruq.' },
+    ],
+  },
+
+  'youtube-reklamlari': {
+    body: `## Reklam videosu necə olmalıdır
+- **İlk 5 saniyə:** brend və problem dərhal görünməlidir, çünki izləyici bundan sonra keçə bilər.
+- **Bir mesaj:** bir videoda bir təklif.
+- **Altyazı və ekranda mətn:** səssiz izləyənlər üçün.
+- **Aydın çağırış:** "Sayta keçin", "İndi zəng edin".
+- **Formatlar üçün versiyalar:** üfüqi (16:9) əsas reklam, şaquli (9:16) Shorts və 6 saniyəlik qısa versiya.
+
+## Kimlər üçün uyğundur
+Məhsulunu izah etməli olan bizneslər, kurslar və təhsil mərkəzləri, daşınmaz əmlak, avtomobil və texnika satışı, eləcə də Instagram-dan fərqli, daha geniş yaş auditoriyasına çatmaq istəyən brendlər.
+
+## Faydalı yazı
+- [YouTube reklamı necə verilir](/blog/youtube-reklami-nece-verilir)`,
+    faq: [
+      { q: 'YouTube reklamını Google Ads ilə birlikdə idarə edirsiniz?', a: 'Bəli. YouTube reklamları Google Ads hesabı üzərindən qurulur, ona görə hər ikisini bir hesabda idarə etmək və nəticələri birlikdə görmək mümkündür.' },
+    ],
+  },
+};
+
+Object.entries(serviceExtras).forEach(([slug, extra]) => {
+  const s = serviceSeo[slug];
+  if (!s) return;
+  s.body = `${s.body}\n\n${extra.body}`;
+  s.faq = [...(s.faq || []), ...(extra.faq || [])];
+});
+
 /** Firestore-da olmayan, kodda saxlanılan yeni xidmətlər */
 export const extraServices = [
   {
