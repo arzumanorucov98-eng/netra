@@ -9,6 +9,11 @@ on:
     branches:
       - main
   workflow_dispatch:
+    inputs:
+      indexnow_all:
+        description: 'Bütün sitemap URL-lərini IndexNow-a göndər'
+        type: boolean
+        default: false
 
 jobs:
   build-and-deploy:
@@ -46,7 +51,7 @@ jobs:
 
     - name: IndexNow (Bing, Yandex) — yeni/dəyişən URL-lər
       if: env.HAS_FIREBASE_SA == 'true'
-      run: python3 scripts/indexnow.py /tmp/old-sitemap.xml dist/sitemap.xml
+      run: python3 scripts/indexnow.py ${{ inputs.indexnow_all && '/dev/null' || '/tmp/old-sitemap.xml' }} dist/sitemap.xml
 
     - name: Missing Firebase secret
       if: env.HAS_FIREBASE_SA != 'true'
