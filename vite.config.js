@@ -43,6 +43,11 @@ async function getDynamicRoutes() {
     '/smm-xidmeti',
     '/xidmetlerimiz/seo-geo-xidmeti',
     '/real-is-numuneleri',
+    '/elaqe',
+    '/faq',
+    '/mexfilik-siyaseti',
+    '/vakansiyalar',
+    '/model-ol',
     ...caseStudies.map((c) => '/real-is-numuneleri/' + c.slug)
   ];
 

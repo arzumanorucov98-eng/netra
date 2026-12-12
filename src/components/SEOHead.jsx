@@ -97,6 +97,8 @@ const getBreadcrumbSchema = (path) => {
     breadcrumbs.push({ name: 'Kataloq', url: `${SITE_URL}/kataloq` });
   } else if (path === '/blog') {
     breadcrumbs.push({ name: 'Blog', url: `${SITE_URL}/blog` });
+  } else if (seoConfig[path]?.breadcrumb) {
+    breadcrumbs.push({ name: seoConfig[path].breadcrumb, url: `${SITE_URL}${path}` });
   }
 
   if (breadcrumbs.length <= 1) return null;

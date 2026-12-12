@@ -10,6 +10,9 @@ import { Helmet } from 'react-helmet-async';
 import { packagesIntro, packagesComparison, packagesWhoFor, packagesFaq } from '../data/packagesGuide';
 
 import { packagesData as staticPackages } from '../data/content';
+import PackageBuilder from '../components/PackageBuilder';
+import GreetingAudio from '../components/GreetingAudio';
+import { processSteps } from '../data/siteExtras';
 
 // Yalnız /paketler səhifəsində (Ana səhifədəki bölmədə yox) göstərilən izah, müqayisə və FAQ
 const PackagesGuide = () => (
@@ -53,6 +56,19 @@ const PackagesGuide = () => (
         </table>
       </div>
       <p className="mt-3 text-sm text-gray-500">Reklam büdcəsi bütün paketlərdə ayrıca ödənilir.</p>
+    </section>
+
+    <section>
+      <h2 className="text-2xl md:text-3xl font-bold text-primary mb-6">İş necə başlayır: 5 addım</h2>
+      <ol className="grid sm:grid-cols-2 lg:grid-cols-5 gap-4">
+        {processSteps.map((s, i) => (
+          <li key={s.title} className="bg-white rounded-xl border border-gray-200 p-5 shadow-sm">
+            <span className="inline-flex w-9 h-9 items-center justify-center rounded-full bg-primary text-white font-bold mb-3" aria-hidden="true">{i + 1}</span>
+            <h3 className="font-bold text-gray-900 mb-1">{s.title}</h3>
+            <p className="text-sm">{s.text}</p>
+          </li>
+        ))}
+      </ol>
     </section>
 
     <section>
@@ -166,6 +182,9 @@ const Packages = ({ asSection = false }) => {
             </p>
           )}
           {!asSection && (
+            <GreetingAudio label="Səsli təqdimatı dinləyin" className="mt-5 px-5 py-2.5 text-sm text-primary bg-white border border-primary/30 hover:border-primary" />
+          )}
+          {!asSection && (
             <p className="mt-2 text-sm text-gray-500">Qiymətlər son dəfə yeniləndi: <time dateTime={pageDates['/paketler']}>{formatAzDate(pageDates['/paketler'])}</time></p>
           )}
         </motion.div>
@@ -181,6 +200,7 @@ const Packages = ({ asSection = false }) => {
           ))}
         </div>
 
+        {!asSection && <PackageBuilder />}
         {!asSection && <PackagesGuide />}
       </div>
 

@@ -56,6 +56,45 @@ export const seoConfig = {
     robots: 'index, follow',
     schema: 'blog',
   },
+  '/elaqe': {
+    title: 'Əlaqə: Netra Marketing, Bakı, Qara Qarayev 81',
+    description: 'Netra Marketing ilə əlaqə: +994 51 978 49 46 (WhatsApp), Qara Qarayev 81, Nizami rayonu, Bakı. İş saatları B.e.–Şənbə 09:00–18:00. Probleminizi yazın.',
+    keywords: 'Netra Marketing əlaqə, marketinq agentliyi Bakı ünvan, SMM agentliyi telefon, Netra Marketing WhatsApp',
+    ogType: 'website',
+    robots: 'index, follow',
+    breadcrumb: 'Əlaqə',
+  },
+  '/faq': {
+    title: 'Tez-tez Verilən Suallar: SMM, Reklam, Paketlər | Netra',
+    description: 'SMM xidməti, target reklam, paket qiymətləri, reklam büdcəsi, iş saatları və Netra Marketing ilə işləmək haqqında ən çox verilən suallar və cavablar.',
+    keywords: 'SMM sualları, SMM paket qiyməti, reklam büdcəsi, Netra Marketing FAQ, marketinq agentliyi suallar',
+    ogType: 'website',
+    robots: 'index, follow',
+    breadcrumb: 'FAQ',
+  },
+  '/mexfilik-siyaseti': {
+    title: 'Məxfilik Siyasəti | Netra Marketing',
+    description: 'netramarketing.az saytında formalardan gələn məlumatların necə toplandığı, saxlandığı və istifadə olunduğu, kukilər və analitika haqqında məlumat.',
+    ogType: 'website',
+    robots: 'index, follow',
+    breadcrumb: 'Məxfilik siyasəti',
+  },
+  '/vakansiyalar': {
+    title: 'Vakansiyalar: SMM, Video, Dizayn İşi Bakıda | Netra',
+    description: 'Netra Marketing-də işləmək istəyirsiniz? SMM menecer, videoqraf, montajçı, dizayner və target mütəxəssisi kimi müraciət edin, CV-nizi WhatsApp-a göndərin.',
+    keywords: 'SMM vakansiya Bakı, videoqraf vakansiya, montajçı iş, qrafik dizayner vakansiya, marketinq agentliyi iş elanı',
+    ogType: 'website',
+    robots: 'index, follow',
+    breadcrumb: 'Vakansiyalar',
+  },
+  '/model-ol': {
+    title: 'Model Ol: Reklam Çəkilişlərinə Müraciət | Netra Marketing',
+    description: 'Reklam videoları və reels çəkilişlərində iştirak etmək istəyirsiniz? 18 yaşdan yuxarı namizədlər formanı doldurub şəkillərini WhatsApp-a göndərə bilər.',
+    keywords: 'model ol Bakı, reklam çəkilişi model, reels model, kasting Bakı, video çəkiliş model müraciət',
+    ogType: 'website',
+    robots: 'index, follow',
+    breadcrumb: 'Model ol',
+  },
 };
 
 export { SITE_URL, SITE_NAME, DEFAULT_IMAGE };

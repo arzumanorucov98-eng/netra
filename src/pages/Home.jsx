@@ -16,6 +16,9 @@ import { webp } from '../utils/img';
 import { pageDates, formatAzDate } from '../data/pageDates';
 import CallbackForm from '../components/CallbackForm';
 import { waLink } from '../utils/wa';
+import { caseStudies } from '../data/caseStudies';
+import ProblemForm from '../components/ProblemForm';
+import { SeoGeoBanner, StatsBlock, SocialBlock, ReviewsBlock } from '../components/HomeSections';
 
 
 const Home = () => {
@@ -126,6 +129,8 @@ const Home = () => {
 
       <CaseCarousel />
 
+      <StatsBlock clients={displayPartners.length} cases={caseStudies.length} services={firebaseServices.length} />
+
       {/* Services Section */}
       <section className="pt-6 pb-12 md:py-12 bg-gray-50" aria-label="Xidmətlərimiz">
         <div className="container mx-auto px-4">
@@ -165,6 +170,8 @@ const Home = () => {
         </div>
       </section>
 
+
+      <SeoGeoBanner />
 
       {/* Brief About Section */}
       <section className="py-20 bg-white" aria-label="Haqqımızda">
@@ -270,6 +277,21 @@ const Home = () => {
           </div>
         </div>
       </section>
+      {/* Probleminizi yazın */}
+      <section className="py-16 md:py-20 bg-light" aria-label="Probleminizi yazın">
+        <div className="container mx-auto px-4 max-w-3xl">
+          <div className="text-center mb-8">
+            <h2 className="text-3xl md:text-4xl font-bold text-primary mb-3">Probleminizi yazın, yolunu göstərək</h2>
+            <p className="text-gray-600 text-lg">Satış, reklam və ya səhifə ilə bağlı nə işləmirsə, seçin və ya yazın. Müraciətiniz WhatsApp-a gəlir.</p>
+          </div>
+          <ProblemForm location="home_problem_form" />
+        </div>
+      </section>
+
+      <ReviewsBlock />
+
+      <SocialBlock />
+
       {/* FAQ Section */}
       <section className="py-20 bg-gray-50" aria-label="Tez-tez Verilən Suallar (FAQ)">
         <div className="container mx-auto px-4 max-w-4xl">
