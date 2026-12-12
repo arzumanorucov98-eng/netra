@@ -6,6 +6,7 @@ import { Calendar, Clock, ArrowRight, Search } from 'lucide-react';
 import { getBlogPosts } from '../firebase/api';
 import { blogCategories } from '../data/blogData';
 import { mergeBlogPosts } from '../data/blogSeo';
+import { webp } from '../utils/img';
 
 const Blog = () => {
   const { category } = useParams();
@@ -192,7 +193,7 @@ const Blog = () => {
                   {post.image && (
                     <div className="h-48 overflow-hidden">
                       <img 
-                        src={post.image} 
+                        src={webp(post.image)} 
                         alt={post.title}
                         className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                         loading="lazy"

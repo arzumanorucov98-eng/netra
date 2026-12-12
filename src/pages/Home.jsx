@@ -9,6 +9,7 @@ import ParticleNetwork from '../components/ParticleNetwork';
 import CaseCarousel from '../components/CaseCarousel';
 import { enrichPartners } from '../data/partnerLinks';
 import { mergeServices, serviceHref } from '../data/serviceSeo';
+import { webp } from '../utils/img';
 
 
 const Home = () => {
@@ -93,7 +94,7 @@ const Home = () => {
                     aria-label={i < displayPartners.length ? `${p.name} Instagram səhifəsi` : undefined}
                   >
                     <img
-                      src={p.logo}
+                      src={webp(p.logo)}
                       alt={i < displayPartners.length ? p.name : ''}
                       title={p.name}
                       width="88"
@@ -234,7 +235,7 @@ const Home = () => {
                 >
                   {partner.logo && (
                     <img
-                      src={partner.logo}
+                      src={webp(partner.logo)}
                       alt={partner.name}
                       width="112"
                       height="112"

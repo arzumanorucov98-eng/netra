@@ -14,6 +14,7 @@ SMM və rəqəmsal marketinq agentliyinin saytı (Bakı). Dil: Azərbaycan dili.
 - Əl ilə: `npm run build && npx firebase-tools deploy --only hosting --project netra-csm`
 - Node 22 lazımdır (Puppeteer Node 18-də build-i sındırır)
 - `firebase.json`: `trailingSlash: false`, ona görə `/haqqimizda` → `dist/haqqimizda/index.html`
+- 404: `/404` marşrutu (`src/pages/NotFound.jsx`) prerender olunub `dist/404.html` kimi yazılır; Firebase olmayan ünvanlara onu 404 kodu ilə qaytarır. Ümumi `** → index.html` rewrite yoxdur: yalnız `/admin`, `/blog/**`, `/xidmetlerimiz/**` (deploy-dan sonra admin paneldə əlavə olunan yazı/xidmətlər üçün) `index_fallback.html`-ə (prerender olunmamış SPA qabığı) yönəlir. Yeni marşrut əlavə edəndə onu prerender siyahısına (`vite.config.js`) da əlavə et, yoxsa 404 verəcək
 
 ## SEO qaydaları
 - Statik səhifələrin title/description/keywords: `src/data/seoConfig.js`
@@ -21,6 +22,7 @@ SMM və rəqəmsal marketinq agentliyinin saytı (Bakı). Dil: Azərbaycan dili.
 - Ana səhifə FAQ-ı və onun schema-sı eyni mənbədən: `src/data/faq.js`
 - Bloq/xidmət detal səhifələri öz `<Helmet>`-lərini istifadə edir
 - `sitemap.xml` build zamanı Firestore-dan avtomatik yaranır; Firestore əlçatan deyilsə, `public/sitemap.xml` istifadə olunur
+- Sitemap `lastmod`: `pageDates.js`, Firestore `updateTime`, kod yazılarının tarixləri (`lastmodFor` in `vite.config.js`); tarixi bilinməyən səhifədə `lastmod` yazılmır. Build tarixini heç vaxt qoyma
 - `vite.config.js` → `normalizeHead`: hər prerender səhifəsində bir canonical, bir description
 - IndexNow: açar faylı `public/<32 hex>.txt`; deploy-dan sonra `scripts/indexnow.py` köhnə və yeni sitemap-ı müqayisə edib dəyişən URL-ləri göndərir (Bing → ChatGPT/Copilot, Yandex)
 - `dateModified`: `src/data/pageDates.js` — səhifənin məzmununu dəyişəndə tarixi orada yenilə (build tarixi qoyma); xidmət detalları `serviceDetail` açarını istifadə edir
@@ -50,6 +52,12 @@ SMM və rəqəmsal marketinq agentliyinin saytı (Bakı). Dil: Azərbaycan dili.
 - Yalnız müştərinin təsdiqlədiyi və ya ekran görüntüsündə görünən faktlar
 - İzləyici və baxış saylarını mətndə yazma (sahibin istəyi)
 - Kart şəkilləri `<slug>-card.jpg`: sol brend paneli + Instagram ekran görüntüsü; ana səhifədə `CaseCarousel` loqoların altında
+
+## Şəkillər
+- `public/is-numuneleri`, `public/partners`, `public/blog_img_*.jpg`: hər JPG-nin yanında `.webp` var (`python3 scripts/to-webp.py`). `<img>`-də `webp()` (`src/utils/img.js`) istifadə et; og:image/schema JPG qalır. Yeni şəkil əlavə edəndə skripti işə sal və `.webp`-ni də commit et
+
+## Firebase SDK
+- İctimai səhifələr `firebase/firestore/lite` istifadə edir (realtime yoxdur). Auth yalnız admin chunk-larında: `src/firebase/adminAuth.js` — ana paketə `firebase/auth` və ya tam `firebase/firestore` import etmə
 
 ## Etmə
 - Gizli mətn, açar söz doldurma, saxta reyting/rəy schema-sı əlavə etmə (Google spam qaydaları)
