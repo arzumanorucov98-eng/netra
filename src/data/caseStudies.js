@@ -178,6 +178,7 @@ export const caseStudies = [
     whatWeDid: [
       'Səhifənin sıfırdan qurulması: brend rəngləri, highlight qapaqları (Donlar, Endirim, Oğlan tişörtləri, Aksesuarlar).',
       'Endirim kampaniyaları: "Endirim 25%", "Bütün ayaqqabılara 20% endirim", "Böyük endirim başladı".',
+      'Profildə bir-birinə bağlanan 6 postluq "Yeni il endirimi 25%" kampaniya dizaynı.',
       'Məhsul postları: "Çəhrayı atlaz don", "Nano don" və uşaq modelləri ilə çəkilişlər.',
       'Reels və interaktiv postlar ("1, yoxsa 2?").',
     ],
@@ -187,6 +188,6 @@ export const caseStudies = [
 
 export const getCaseBySlug = (slug) => caseStudies.find((c) => c.slug === slug);
 export const caseImages = (slug) => {
-  const counts = { 'arv-doors': 3, 'terlanoglu-insaat': 3, mehecceraz: 3 };
+  const counts = { 'arv-doors': 3, 'terlanoglu-insaat': 3, mehecceraz: 3, lumi: 3 };
   return Array.from({ length: counts[slug] || 2 }, (_, i) => `/is-numuneleri/${slug}-${i + 1}.jpg`);
 };
