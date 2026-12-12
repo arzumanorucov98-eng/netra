@@ -4,6 +4,7 @@ import { useCart } from '../context/CartContext';
 import { useData } from '../context/DataContext';
 import { createOrder } from '../firebase/api';
 import { webp } from '../utils/img';
+import { trackLead } from '../utils/track';
 
 const CartSidebar = () => {
   const { cartItems, removeFromCart, isCartOpen, setIsCartOpen, cartTotal } = useCart();
@@ -33,6 +34,7 @@ const CartSidebar = () => {
     
     // Açılan pəncərənin qarşısını almamaq üçün birbaşa açırıq
     window.open(`https://wa.me/${phoneNumber}?text=${encodedMessage}`, '_blank');
+    trackLead('cart_order', 'cart', { value: cartTotal, currency: 'AZN' });
     
     // Səbəti bağla
     setIsCartOpen(false);

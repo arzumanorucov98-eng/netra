@@ -14,6 +14,8 @@ import { enrichPartners } from '../data/partnerLinks';
 import { mergeServices, serviceHref } from '../data/serviceSeo';
 import { webp } from '../utils/img';
 import { pageDates, formatAzDate } from '../data/pageDates';
+import CallbackForm from '../components/CallbackForm';
+import { waLink } from '../utils/wa';
 
 
 const Home = () => {
@@ -72,6 +74,7 @@ const Home = () => {
           <div className="mt-9 flex flex-col sm:flex-row gap-3 justify-center">
             <a
               href="https://wa.me/994519784946?text=Salam%2C%20biznesim%20%C3%BC%C3%A7%C3%BCn%20pulsuz%20konsultasiya%20almaq%20ist%C9%99yir%C9%99m"
+              data-cta="home_hero"
               target="_blank"
               rel="noopener noreferrer"
               className="inline-flex items-center justify-center gap-2 rounded-md px-8 py-4 font-semibold text-secondary bg-gradient-to-b from-white via-slate-100 to-slate-300 border border-slate-300 shadow-[inset_0_1px_0_rgba(255,255,255,0.9),0_8px_24px_rgba(0,0,0,0.35)] hover:to-slate-200 transition-colors"
@@ -292,6 +295,32 @@ const Home = () => {
             ))}
           </div>
           <p className="mt-8 text-center text-sm text-gray-500">Son yenilənmə: <time dateTime={pageDates['/']}>{formatAzDate(pageDates['/'])}</time></p>
+        </div>
+      </section>
+
+      {/* Son təklif: səhifə FAQ ilə bitməsin */}
+      <section className="py-16 md:py-20 bg-gradient-to-b from-secondary via-primary to-secondary text-white" aria-label="Pulsuz səhifə analizi">
+        <div className="container mx-auto px-4 max-w-3xl text-center">
+          <h2 className="text-3xl md:text-4xl font-bold">Səhifənizə pulsuz baxaq</h2>
+          <p className="mt-4 text-slate-200 text-base md:text-lg">
+            Instagram və ya TikTok səhifənizin linkini göndərin. Nəyin işlədiyini, nəyin müştəri itirdiyini və sizə hansı paketin uyğun olduğunu deyək.
+          </p>
+          <div className="mt-8 flex flex-col sm:flex-row gap-3 justify-center">
+            <a
+              href={waLink('Salam, səhifəmə pulsuz baxmağınızı istəyirəm. Linki göndərirəm:')}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center justify-center gap-2 rounded-md px-8 py-4 font-semibold text-secondary bg-gradient-to-b from-white via-slate-100 to-slate-300 border border-slate-300"
+            >
+              Linki WhatsApp-a göndər <ArrowRight size={18} />
+            </a>
+            <Link to="/paketler" className="inline-flex items-center justify-center gap-2 rounded-md px-8 py-4 font-semibold text-slate-200 border border-slate-300/50 hover:border-slate-100 hover:text-white transition-colors">
+              Paketlərə bax
+            </Link>
+          </div>
+          <div className="mt-10 pt-8 border-t border-white/15 text-left max-w-2xl mx-auto">
+            <CallbackForm topic="Pulsuz səhifə analizi" location="home_end_form" dark />
+          </div>
         </div>
       </section>
     </div>

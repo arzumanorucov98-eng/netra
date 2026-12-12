@@ -71,3 +71,10 @@ SMM və rəqəmsal marketinq agentliyinin saytı (Bakı). Dil: Azərbaycan dili.
 
 ## Yerli SEO (NAP)
 - Ünvan və Google Maps linki `src/data/content.js` (`address`, `mapsUrl`) və `SEOHead.jsx` schema-sındadır; Google Biznes Profili ilə eyni saxla. Firestore `settings/companyInfo` bu sahələri əvəz edə bilər (DataContext birləşdirir).
+
+## Müraciət yolu (konversiya)
+- WhatsApp linkləri `waLink(mətn)` (`src/utils/wa.js`) ilə: mesaj hazır mətnlə açılır (xidmət, paket, bloq adı)
+- `src/utils/track.js`: bütün `wa.me`/`tel:` kliklərini GA4-ə `generate_lead` kimi göndərir (`method`, `cta_location` = ən yaxın `data-cta` və ya bölmənin `aria-label`-i). Yeni düymə əlavə edəndə `data-cta` ver
+- `CallbackForm` ("Sizə zəng edək"): Firestore `orders`-ə `type: 'callback'` yazır, admin "Sifarişlər"də görünür; ana səhifənin sonu, SMM, xidmət detalı və bloq yazılarının sonunda
+- Bloq təklifi: `src/components/BlogCta.jsx` (`offerForPost`: slug/teq, sonra kateqoriya → xidmət səhifəsi); 3+ H2 olan yazılarda ortada da qısa blok
+- Mobil: `FloatingWhatsApp` mobildə alt zolaq (WhatsApp + Zəng), kompüterdə sağ alt düymə; layout-da `pb-14 md:pb-0`

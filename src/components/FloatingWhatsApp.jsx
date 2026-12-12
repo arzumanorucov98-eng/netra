@@ -1,11 +1,13 @@
 import { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { X, MessageCircle } from 'lucide-react';
+import { X, MessageCircle, Phone } from 'lucide-react';
+import { waLink } from '../utils/wa';
 import { useData } from '../context/DataContext';
 
 const FloatingWhatsApp = () => {
   const { companyInfo } = useData();
   const [showMessage, setShowMessage] = useState(false);
+  const waText = waLink('Salam, saytınızdan yazıram', companyInfo.whatsapp);
 
   useEffect(() => {
     // Sessiya ərzində bağlanıb-bağlanmadığını yoxlayır
@@ -31,7 +33,19 @@ const FloatingWhatsApp = () => {
   };
 
   return (
-    <div className="fixed bottom-6 right-6 z-50 flex flex-col items-end">
+    <>
+    {/* Mobil: ekranın altında həmişə görünən WhatsApp + Zəng zolağı */}
+    <div data-cta="mobile_bar" className="md:hidden fixed bottom-0 inset-x-0 z-50 grid grid-cols-2 bg-white border-t border-gray-200 shadow-[0_-4px_20px_rgba(0,0,0,0.12)]" style={{ paddingBottom: 'env(safe-area-inset-bottom)' }}>
+      <a href={waText} target="_blank" rel="noopener noreferrer" className="flex items-center justify-center gap-2 py-3.5 font-semibold text-white bg-green-600 active:bg-green-700">
+        <MessageCircle size={20} aria-hidden="true" /> WhatsApp
+      </a>
+      <a href={`tel:${companyInfo.phone}`} className="flex items-center justify-center gap-2 py-3.5 font-semibold text-primary bg-white active:bg-gray-100">
+        <Phone size={20} aria-hidden="true" /> Zəng et
+      </a>
+    </div>
+
+    {/* Kompüter: sağ altda WhatsApp düyməsi */}
+    <div data-cta="floating_whatsapp" className="hidden md:flex fixed bottom-6 right-6 z-50 flex-col items-end">
       <AnimatePresence>
         {showMessage && (
           <motion.div
@@ -52,7 +66,7 @@ const FloatingWhatsApp = () => {
             
             {/* Mesajın Məzmunu */}
             <a 
-              href={companyInfo.whatsapp}
+              href={waText}
               target="_blank"
               rel="noopener noreferrer"
               className="flex items-start gap-3 mt-1 cursor-pointer"
@@ -77,7 +91,7 @@ const FloatingWhatsApp = () => {
       </AnimatePresence>
 
       <motion.a
-        href={companyInfo.whatsapp}
+        href={waText}
                 aria-label="WhatsApp ilə yazın"
         target="_blank"
         rel="noopener noreferrer"
@@ -97,6 +111,7 @@ const FloatingWhatsApp = () => {
         </svg>
       </motion.a>
     </div>
+    </>
   );
 };
 

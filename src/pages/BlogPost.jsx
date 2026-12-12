@@ -8,6 +8,7 @@ import { getSnapshot } from '../firebase/snapshot';
 import { blogCategories } from '../data/blogData';
 import { mergeBlogPosts, retiredBlogPosts } from '../data/blogSeo';
 import { webp } from '../utils/img';
+import { BlogCtaInline, BlogCtaEnd } from '../components/BlogCta';
 
 /**
  * Markdown məzmunundakı linkləri React Router <Link> komponentinə çevirən parser
@@ -307,7 +308,20 @@ const BlogPost = () => {
           <div 
             className="prose prose-lg max-w-none prose-headings:text-primary prose-a:text-blue-600 hover:prose-a:text-blue-800 prose-img:rounded-xl bg-white p-8 rounded-2xl shadow-sm border border-gray-100 mb-12"
           >
-            {renderMarkdownContent(post.content)}
+            {(() => {
+              // Mətnin ortasındakı başlıqdan əvvəl qısa təklif bloku (ən azı 3 başlıq olan yazılarda)
+              const lines = post.content.split('\n');
+              const h2 = lines.reduce((acc, l, i) => (l.startsWith('## ') ? [...acc, i] : acc), []);
+              if (h2.length < 3) return renderMarkdownContent(post.content);
+              const cut = h2[Math.floor(h2.length / 2)];
+              return (
+                <>
+                  {renderMarkdownContent(lines.slice(0, cut).join('\n'))}
+                  <BlogCtaInline post={post} />
+                  {renderMarkdownContent(lines.slice(cut).join('\n'))}
+                </>
+              );
+            })()}
           </div>
 
           {post.faq && (
@@ -326,6 +340,8 @@ const BlogPost = () => {
               </div>
             </section>
           )}
+
+          <BlogCtaEnd post={post} />
 
           {post.tags && (
             <div className="flex flex-wrap gap-2 mt-8 pt-6 border-t border-gray-200">

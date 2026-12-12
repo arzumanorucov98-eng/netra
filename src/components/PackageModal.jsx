@@ -1,6 +1,6 @@
 import { motion } from 'framer-motion';
 import { X, CheckCircle2, MessageCircle } from 'lucide-react';
-import { companyInfo } from '../data/content';
+import { waLink } from '../utils/wa';
 
 const PackageModal = ({ pkg, onClose }) => {
   return (
@@ -60,7 +60,8 @@ const PackageModal = ({ pkg, onClose }) => {
 
           <div className="flex flex-col sm:flex-row gap-4 pt-4 border-t">
             <a 
-              href={companyInfo.whatsapp} 
+              href={waLink(`Salam, "${pkg.name}" barədə məlumat almaq istəyirəm`)}
+              data-cta="package_modal"
               target="_blank" 
               rel="noopener noreferrer"
               className="flex-1 bg-green-500 text-white py-4 rounded-xl font-bold flex items-center justify-center hover:bg-green-600 transition-colors"

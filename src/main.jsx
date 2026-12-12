@@ -3,6 +3,9 @@ import { createRoot } from 'react-dom/client'
 import { MotionGlobalConfig } from 'framer-motion'
 import App from './App.jsx'
 import './index.css'
+import { installLeadTracking } from './utils/track'
+
+installLeadTracking()
 
 // Səhifələr Puppeteer ilə prerender olunur: HTML React-in server render-i deyil, brauzerdə
 // çəkilmiş DOM-dur (məs. "{price} AZN" kimi yanaşı mətnlər bir mətnə birləşir). Ona görə
