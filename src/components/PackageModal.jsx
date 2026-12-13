@@ -64,7 +64,7 @@ const PackageModal = ({ pkg, onClose }) => {
               data-cta="package_modal"
               target="_blank" 
               rel="noopener noreferrer"
-              className="flex-1 bg-green-500 text-white py-4 rounded-xl font-bold flex items-center justify-center hover:bg-green-600 transition-colors"
+              className="flex-1 bg-green-500 text-white py-4 rounded-xl font-bold flex items-center justify-center hover:bg-green-700 transition-colors"
             >
               <MessageCircle className="mr-2" size={20} />
               Sifariş Et / Məlumat Al

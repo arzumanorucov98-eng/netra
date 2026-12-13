@@ -58,7 +58,7 @@ const PackageBuilder = () => {
           {chosen.length > 0 && (
             <a href={waLink(message())} target="_blank" rel="noopener noreferrer" data-no-track
               onClick={() => trackLead('whatsapp', 'package_builder', { value: total })}
-              className="mt-5 w-full inline-flex items-center justify-center gap-2 rounded-lg px-5 py-3.5 font-semibold text-white bg-green-600 hover:bg-green-700 transition-colors">
+              className="mt-5 w-full inline-flex items-center justify-center gap-2 rounded-lg px-5 py-3.5 font-semibold text-white bg-green-700 hover:bg-green-800 transition-colors">
               <MessageCircle size={18} aria-hidden="true" /> WhatsApp-a göndər
             </a>
           )}

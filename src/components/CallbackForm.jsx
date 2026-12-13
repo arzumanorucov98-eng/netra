@@ -76,7 +76,7 @@ const CallbackForm = ({ topic = 'Pulsuz konsultasiya', location = 'form', dark =
         <input id={`cb-name-${location}`} className={input} placeholder="Adınız" value={name} onChange={(e) => setName(e.target.value)} autoComplete="name" />
         <label className="sr-only" htmlFor={`cb-phone-${location}`}>Telefon nömrəniz</label>
         <input id={`cb-phone-${location}`} className={input} placeholder="Telefon: 050 000 00 00" type="tel" inputMode="tel" value={phone} onChange={(e) => setPhone(e.target.value)} autoComplete="tel" />
-        <button type="submit" disabled={state === 'sending'} className="shrink-0 rounded-md px-6 py-3 font-semibold text-white bg-green-600 hover:bg-green-700 disabled:opacity-60 transition-colors">
+        <button type="submit" disabled={state === 'sending'} className="shrink-0 rounded-md px-6 py-3 font-semibold text-white bg-green-700 hover:bg-green-800 disabled:opacity-60 transition-colors">
           {state === 'sending' ? 'Göndərilir…' : 'Göndər'}
         </button>
       </div>

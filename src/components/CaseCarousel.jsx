@@ -13,6 +13,8 @@ export const CaseCard = ({ c, className = '' }) => (
     <div className="aspect-[720/936] overflow-hidden">
       <img
         src={webp(caseCard(c.slug))}
+        srcSet={`${webp(caseCard(c.slug)).replace('-card.webp', '-card-420.webp')} 420w, ${webp(caseCard(c.slug))} 720w`}
+        sizes="(min-width: 1024px) 31vw, (min-width: 640px) 46vw, 82vw"
         alt={`${c.name} — Netra Marketing SMM işi`}
         width="720"
         height="936"

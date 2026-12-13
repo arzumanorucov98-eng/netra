@@ -33,11 +33,35 @@ const renderContentWithLinks = (text) => {
   });
 };
 
+// Ardıcıl <li>-ləri <ul>/<ol> içinə yığır (siyahı elementləri siyahısız qalmasın, ekran oxuyucular və Lighthouse üçün)
+const groupListItems = (nodes) => {
+  const out = [];
+  let buf = [];
+  let tag = null;
+  const flush = () => {
+    if (buf.length) {
+      const Tag = tag;
+      out.push(<Tag key={`list-${buf[0].key}`}>{buf}</Tag>);
+    }
+    buf = [];
+    tag = null;
+  };
+  nodes.forEach((node) => {
+    const t = node?.type === 'li' ? (node.props.className.includes('list-decimal') ? 'ol' : 'ul') : null;
+    if (!t) { flush(); out.push(node); return; }
+    if (t !== tag) flush();
+    tag = t;
+    buf.push(node);
+  });
+  flush();
+  return out;
+};
+
 /**
  * Markdown məzmununu HTML elementlərinə çevirən parser
  */
 const renderMarkdownContent = (content) => {
-  return content.split('\n').map((line, i) => {
+  return groupListItems(content.split('\n').map((line, i) => {
     if (line.startsWith('### ')) {
       return <h3 key={i} className="text-xl font-bold text-primary mt-8 mb-3">{renderContentWithLinks(line.replace('### ', ''))}</h3>;
     }
@@ -74,7 +98,7 @@ const renderMarkdownContent = (content) => {
     }
     if (line.trim() === '') return <br key={i} />;
     return <p key={i} className="mb-3 text-gray-700 leading-relaxed">{renderContentWithLinks(line)}</p>;
-  });
+  }));
 };
 
 const ServiceDetail = () => {

@@ -42,7 +42,7 @@ const FaqPage = () => (
       <div className="text-center bg-white rounded-2xl border border-gray-200 p-8">
         <h2 className="text-2xl font-bold text-primary">Sualınızın cavabını tapmadınız?</h2>
         <p className="mt-2 text-gray-600">WhatsApp-dan yazın və ya <Link to="/elaqe" className="text-primary underline font-semibold">Əlaqə səhifəsinə</Link> keçin.</p>
-        <a href={waLink('Salam, saytınızın FAQ səhifəsindən yazıram. Sualım var:')} target="_blank" rel="noopener noreferrer" className="mt-5 inline-flex rounded-lg px-8 py-3.5 font-semibold text-white bg-green-600 hover:bg-green-700">Sual ver</a>
+        <a href={waLink('Salam, saytınızın FAQ səhifəsindən yazıram. Sualım var:')} target="_blank" rel="noopener noreferrer" className="mt-5 inline-flex rounded-lg px-8 py-3.5 font-semibold text-white bg-green-700 hover:bg-green-800">Sual ver</a>
       </div>
     </div>
   </div>
