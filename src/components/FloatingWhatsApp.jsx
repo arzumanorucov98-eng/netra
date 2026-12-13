@@ -36,7 +36,7 @@ const FloatingWhatsApp = () => {
     <>
     {/* Mobil: ekranın altında həmişə görünən WhatsApp + Zəng zolağı */}
     <div data-cta="mobile_bar" className="md:hidden fixed bottom-0 inset-x-0 z-50 grid grid-cols-2 bg-white border-t border-gray-200 shadow-[0_-4px_20px_rgba(0,0,0,0.12)]" style={{ paddingBottom: 'env(safe-area-inset-bottom)' }}>
-      <a href={waText} target="_blank" rel="noopener noreferrer" className="flex items-center justify-center gap-2 py-3.5 font-semibold text-white bg-green-600 active:bg-green-700">
+      <a href={waText} target="_blank" rel="noopener noreferrer" className="flex items-center justify-center gap-2 py-3.5 font-semibold text-white bg-green-700 active:bg-green-700">
         <MessageCircle size={20} aria-hidden="true" /> WhatsApp
       </a>
       <a href={`tel:${companyInfo.phone}`} className="flex items-center justify-center gap-2 py-3.5 font-semibold text-primary bg-white active:bg-gray-100">
@@ -95,7 +95,7 @@ const FloatingWhatsApp = () => {
                 aria-label="WhatsApp ilə yazın"
         target="_blank"
         rel="noopener noreferrer"
-        className="bg-green-500 text-white p-4 rounded-full shadow-2xl hover:bg-green-600 transition-colors flex items-center justify-center relative z-10"
+        className="bg-green-500 text-white p-4 rounded-full shadow-2xl hover:bg-green-700 transition-colors flex items-center justify-center relative z-10"
         whileHover={{ scale: 1.1 }}
         whileTap={{ scale: 0.9 }}
         initial={{ y: 100, opacity: 0 }}

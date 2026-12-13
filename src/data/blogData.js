@@ -544,7 +544,7 @@ Netra Marketing SMM və Veb sayt xidmətləri ilə yanaşı bizneslərin Google-
     id: '18',
     slug: 'mezmun-marketinqi-content-marketing-nedir',
     title: 'Məzmun Marketinqi (Content Marketing) Nədir və Necə Tətbiq Edilir?',
-    metaTitle: 'Məzmun Marketinqi (Content Marketing) Nədir? Staretgiya',
+    metaTitle: 'Məzmun Marketinqi (Content Marketing) Nədir? Strategiya',
     metaDescription: 'Müştəriləri bezdirən reklamlardansa, onlara dəyər qatan məzmun marketinqi (Content Marketing) ilə satışları necə artırmaq olar? Blog, video və SMM rolu.',
     summary: 'İnsanlar reklamlardan bezib. Artıq "Bunu al" deməkdənsə, onlara faydalı məlumat verərək müştəri etibarını qazanmaq dövrüdür. Məzmun marketinqinin sirlərini kəşf edin.',
     content: `Rəqəmsal dünyada hər gün minlərlə reklama məruz qalırıq. İnsanlar artıq "Mənim məhsulum ən yaxşıdır, bunu al!" tipli aqressiv reklamlara fikir vermirlər və hətta onları bloklayırlar. Bəs bu vəziyyətdə müştərinin diqqətini necə çəkmək olar?

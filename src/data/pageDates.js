@@ -5,7 +5,7 @@
 export const pageDates = {
   '/': '2026-12-12',
   '/haqqimizda': '2026-12-12',
-  '/xidmetlerimiz': '2026-12-08',
+  '/xidmetlerimiz': '2026-12-13',
   '/paketler': '2026-12-12',
   '/kataloq': '2026-12-12',
   '/smm-xidmeti': '2026-12-11',

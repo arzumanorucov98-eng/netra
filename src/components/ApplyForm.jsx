@@ -87,7 +87,7 @@ const ApplyForm = ({ kind, intro, fields, location, consent, after }) => {
         </label>
       )}
       {error && <p className="mt-3 text-sm text-red-600">{error}</p>}
-      <button type="submit" disabled={state === 'sending'} className="mt-5 inline-flex items-center justify-center gap-2 rounded-lg px-8 py-3.5 font-semibold text-white bg-green-600 hover:bg-green-700 disabled:opacity-60 transition-colors">
+      <button type="submit" disabled={state === 'sending'} className="mt-5 inline-flex items-center justify-center gap-2 rounded-lg px-8 py-3.5 font-semibold text-white bg-green-700 hover:bg-green-800 disabled:opacity-60 transition-colors">
         <MessageCircle size={18} aria-hidden="true" /> {state === 'sending' ? 'Göndərilir…' : 'WhatsApp ilə göndər'}
       </button>
       <p className="mt-3 text-xs text-gray-500">Məlumatlarınızı yalnız bu müraciət üçün istifadə edirik: <Link to="/mexfilik-siyaseti" className="underline">məxfilik siyasəti</Link>.</p>

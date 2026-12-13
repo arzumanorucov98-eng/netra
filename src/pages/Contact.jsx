@@ -19,7 +19,7 @@ const Contact = () => {
     <div className="bg-light">
       <PageHero title="Netra Marketing ilə əlaqə" text="Ən tez cavabı WhatsApp-da veririk. Probleminizi yazın, zəng sifariş edin və ya ofisimizə gəlin.">
         <a href={waLink('Salam, saytınızın Əlaqə səhifəsindən yazıram')} target="_blank" rel="noopener noreferrer"
-          className="mt-8 inline-flex items-center gap-2 rounded-lg px-8 py-4 font-semibold text-white bg-green-600 hover:bg-green-700 transition-colors">
+          className="mt-8 inline-flex items-center gap-2 rounded-lg px-8 py-4 font-semibold text-white bg-green-700 hover:bg-green-800 transition-colors">
           WhatsApp-dan yazın
         </a>
       </PageHero>

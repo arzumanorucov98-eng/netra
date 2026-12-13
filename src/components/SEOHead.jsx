@@ -122,6 +122,8 @@ export const SiteSchema = () => {
   if (pathname.startsWith('/admin')) return null;
   return (
     <Helmet defer={false}>
+      {/* Öz Helmet-i olan səhifələrdə (xidmət, bloq...) JS-dən sonra lang itməsin */}
+      <html lang="az" />
       <script type="application/ld+json">{JSON.stringify(WEBSITE_SCHEMA)}</script>
       <script type="application/ld+json">{JSON.stringify(ORGANIZATION_SCHEMA)}</script>
     </Helmet>

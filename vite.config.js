@@ -31,6 +31,26 @@ function withCodeBlogRoutes(routes) {
   return [...set];
 }
 
+// Firestore REST: müvəqqəti şəbəkə xətası build-i pozmasın deyə bir neçə dəfə yenidən cəhd edir
+async function fetchFirestore(collection, tries = 4) {
+  const url = `https://firestore.googleapis.com/v1/projects/netra-csm/databases/(default)/documents/${collection}?pageSize=300`
+  let lastError
+  for (let i = 1; i <= tries; i++) {
+    try {
+      const res = await fetch(url)
+      if (!res.ok) throw new Error(`${collection}: HTTP ${res.status}`)
+      const data = await res.json()
+      if (!data.documents?.length) throw new Error(`${collection}: sənəd gəlmədi`)
+      return data
+    } catch (e) {
+      lastError = e
+      console.warn(`[firestore] ${collection} cəhd ${i}/${tries} alınmadı: ${e.message}`)
+      if (i < tries) await new Promise((r) => setTimeout(r, 2000 * i))
+    }
+  }
+  throw lastError
+}
+
 async function getDynamicRoutes() {
   const staticRoutes = [
     '/',
@@ -53,8 +73,7 @@ async function getDynamicRoutes() {
 
   try {
     // Blog postları çək
-    const blogRes = await fetch('https://firestore.googleapis.com/v1/projects/netra-csm/databases/(default)/documents/blogPosts');
-    const blogData = await blogRes.json();
+    const blogData = await fetchFirestore('blogPosts');
     
     const blogRoutes = [];
     const categories = new Set();
@@ -89,8 +108,7 @@ async function getDynamicRoutes() {
     // Xidmətləri çək
     const serviceRoutes = [];
     try {
-      const srvRes = await fetch('https://firestore.googleapis.com/v1/projects/netra-csm/databases/(default)/documents/services');
-      const srvData = await srvRes.json();
+      const srvData = await fetchFirestore('services');
       
       if (srvData.documents) {
         srvData.documents.forEach(d => {
@@ -110,12 +128,20 @@ async function getDynamicRoutes() {
       }
     } catch (e) {
       console.error("Firebase-dən xidmətləri çəkərkən xəta:", e);
+      // CI-da xidmətlər olmadan build canlıya boş xidmət səhifələri çıxarırdı (13 dekabr 2026)
+      if (process.env.CI) throw e;
     }
 
     fetchedDynamicRoutes = blogRoutes.length > 0;
+    if (process.env.CI && (!fetchedDynamicRoutes || serviceRoutes.length === 0)) {
+      throw new Error('Firestore-dan bloq/xidmət məlumatı gəlmədi — natamam sayt canlıya çıxmasın deyə build dayandırıldı');
+    }
     return withCodeBlogRoutes([...staticRoutes, ...serviceRoutes, ...blogRoutes, ...Array.from(categories)]);
   } catch (error) {
     console.error("Route-ları çəkərkən xəta:", error);
+    // GitHub Actions-da (CI=true) Firestore alınmasa build dayanır: köhnə sitemap və boş xidmət səhifələri
+    // səssizcə canlıya çıxmasın. Lokalda isə köhnə qaydada davam edir.
+    if (process.env.CI) throw error;
     return withCodeBlogRoutes(staticRoutes);
   }
 }
@@ -340,6 +366,8 @@ export default defineConfig(async () => {
         postProcess(renderedRoute) {
           renderedRoute.route = renderedRoute.originalRoute
           renderedRoute.html = revealMotion(normalizeHead(renderedRoute.html, renderedRoute.originalRoute))
+            // Puppeteer şrift CSS-nin onload-unu işə salıb media="all" yazır; render-i bloklamasın deyə geri qaytar
+            .replace(/media="all" onload="this\.media='all'"/g, `media="print" onload="this.media='all'"`)
           if (renderedRoute.originalRoute === NOT_FOUND_ROUTE) renderedRoute.outputPath = '404.html'
         },
       }),
