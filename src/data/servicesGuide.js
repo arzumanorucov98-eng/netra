@@ -50,6 +50,6 @@ export const servicesFaq = [
   },
   {
     question: 'Harada yerləşirsiniz?',
-    answer: 'Ofisimiz Bakıda, Nizami rayonu, Qara Qarayev 81 ünvanındadır.',
+    answer: 'Ofisimiz Bakıda, Ziya Bünyadov prospektində yerləşir (AZ1118).',
   },
 ];

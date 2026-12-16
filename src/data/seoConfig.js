@@ -57,8 +57,8 @@ export const seoConfig = {
     schema: 'blog',
   },
   '/elaqe': {
-    title: 'Əlaqə: Netra Marketing, Bakı, Qara Qarayev 81',
-    description: 'Netra Marketing ilə əlaqə: +994 51 978 49 46 (WhatsApp), Qara Qarayev 81, Nizami rayonu, Bakı. İş saatları B.e.–Şənbə 09:00–18:00. Probleminizi yazın.',
+    title: 'Əlaqə: Netra Marketing, Bakı, Ziya Bünyadov prospekti',
+    description: 'Netra Marketing ilə əlaqə: +994 51 978 49 46 (WhatsApp), Ziya Bünyadov prospekti, Bakı, AZ1118. İş saatları B.e.–Şənbə 09:00–18:00. Probleminizi yazın.',
     keywords: 'Netra Marketing əlaqə, marketinq agentliyi Bakı ünvan, SMM agentliyi telefon, Netra Marketing WhatsApp',
     ogType: 'website',
     robots: 'index, follow',

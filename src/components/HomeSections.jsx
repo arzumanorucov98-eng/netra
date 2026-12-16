@@ -89,7 +89,7 @@ export const SocialBlock = () => {
 
 // Ofis xəritəsi (lazy yüklənir)
 export const MapEmbed = ({ className = '' }) => (
-  <iframe title="Netra Marketing ofisi xəritədə: Qara Qarayev 81, Bakı" src={mapEmbedSrc} loading="lazy" referrerPolicy="no-referrer-when-downgrade"
+  <iframe title="Netra Marketing ofisi xəritədə: Ziya Bünyadov prospekti, Bakı" src={mapEmbedSrc} loading="lazy" referrerPolicy="no-referrer-when-downgrade"
     className={`w-full border-0 rounded-2xl ${className}`} allowFullScreen />
 );
 
