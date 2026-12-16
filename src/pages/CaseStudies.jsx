@@ -22,6 +22,10 @@ const CaseStudies = () => (
       <meta property="og:url" content={URL} />
       <meta property="og:type" content="website" />
       <meta property="og:image" content={`${SITE}/is-numuneleri/cleaning-express-card.jpg`} />
+      <meta name="twitter:card" content="summary_large_image" />
+      <meta name="twitter:title" content={TITLE} />
+      <meta name="twitter:description" content={DESCRIPTION} />
+      <meta name="twitter:image" content={`${SITE}/is-numuneleri/cleaning-express-card.jpg`} />
       <script type="application/ld+json">{JSON.stringify({
         '@context': 'https://schema.org',
         '@type': 'CollectionPage',

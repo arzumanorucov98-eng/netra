@@ -64,7 +64,7 @@ TikTok reklamının idarə olunması aylıq 150 AZN-dir. TikTok-a ödənilən re
 
   'professional-video-cekilis': {
     metaTitle: 'Video Çəkiliş Bakıda | Reklam Çəkilişi — Netra Marketing',
-    metaDescription: 'Bakıda professional video çəkiliş: reklam videoları, məhsul çəkilişi, Reels və TikTok üçün kontent. Saatı 50 AZN.',
+    metaDescription: 'Bakıda professional video çəkiliş: reklam videoları, məhsul çəkilişi, Reels və TikTok üçün kontent. Saatı 50 AZN. Çəkiliş planı üçün pulsuz konsultasiya.',
     body: `## Sosial media üçün video çəkiliş
 Instagram və TikTok-da ən çox izlənən kontent qısa videodur. Biz videonu sosial media üçün çəkirik: şaquli format, ilk saniyədə diqqət çəkən kadr, məhsulu və ya xidməti aydın göstərən səhnələr.
 
@@ -168,7 +168,7 @@ Sadə AI video 40 AZN, qəliz AI video 80 AZN-dir. Standart, Premium və VIP [SM
 
   'brend-inkisafi': {
     metaTitle: 'Brend İnkişafı Bakıda | Loqo və Vizual Kimlik — Netra Marketing',
-    metaDescription: 'Bakıda brend inkişafı: loqo, brend rəngləri, şriftlər, vizual üslub və brand book. Birdəfəlik ödəniş 100 AZN.',
+    metaDescription: 'Bakıda brend inkişafı: loqo, brend rəngləri, şriftlər, vizual üslub və brand book. Birdəfəlik ödəniş 100 AZN. Sosial media və sayt üçün vahid görünüş.',
     body: `## Brend nəyə lazımdır?
 Brend müştərinin sizi rəqiblərdən ayırıb yadda saxlamasıdır. Eyni məhsulu satan onlarla səhifə arasında insan tanıdığı, etibar etdiyi və gözəl görünən brendi seçir. Güclü vizual kimlik reklamın da daha ucuz işləməsinə kömək edir, çünki insan sizi tez tanıyır.
 
@@ -244,7 +244,7 @@ Google Ads-in idarə olunması aylıq 200 AZN-dir. Google-a ödənilən reklam b
 
   'youtube-reklamlari': {
     metaTitle: 'YouTube Reklamı Bakıda | YouTube Ads Xidməti — Netra Marketing',
-    metaDescription: 'Bakıda YouTube reklam xidməti: video reklam kampaniyaları, auditoriya seçimi, remarketinq və hesabat. Aylıq 200 AZN.',
+    metaDescription: 'Bakıda YouTube reklam xidməti: video reklam kampaniyaları, auditoriya seçimi, remarketinq və aylıq hesabat. İdarəetmə aylıq 200 AZN, büdcə ayrıca.',
     body: `## YouTube reklamı nə vaxt işləyir?
 YouTube reklamı brendi geniş auditoriyaya tanıtmaq, məhsulu video ilə izah etmək və saytınıza və ya səhifənizə gəlmiş insanlara yenidən göstərilmək (remarketinq) üçün əla vasitədir. Səs və görüntü birlikdə olduğu üçün mesaj yadda daha yaxşı qalır.
 
@@ -269,8 +269,8 @@ YouTube reklamının idarə olunması aylıq 200 AZN-dir; YouTube-a ödənilən 
   },
 
   'seo-geo-xidmeti': {
-    metaTitle: 'SEO və GEO Xidməti Bakıda: Google və AI | Netra Marketing',
-    metaDescription: 'Bakıda SEO xidməti: texniki SEO, açar söz araşdırması, məzmun və Google Biznes Profili. GEO ilə ChatGPT və Perplexity cavablarında görünün.',
+    metaTitle: 'SEO Xidməti Bakıda: Google və AI (GEO) | Netra Marketing',
+    metaDescription: 'SEO xidməti Bakıda: texniki SEO, açar söz araşdırması, məzmun və Google Biznes Profili. GEO ilə ChatGPT və Perplexity cavablarında da görünün.',
     body: `## SEO nədir?
 SEO (axtarış sistemi optimallaşdırması) saytınızın Google-da pulsuz axtarış nəticələrində yuxarı çıxması üçün görülən işdir. Müştəri "Bakıda diş klinikası" və ya "ofis mebeli qiyməti" yazanda birinci səhifədə görünən şirkətlər zənglərin böyük hissəsini alır. Reklamdan fərqli olaraq, SEO nəticəsi büdcə dayananda itmir.
 
@@ -549,8 +549,8 @@ export const extraServices = [
     description: 'Google axtarışında və ChatGPT kimi AI cavablarında şirkətinizin görünməsi.',
     content: 'Saytınızı Google-da pulsuz axtarış nəticələrində yuxarı çıxarır, şirkətinizin AI cavablarında da adının çəkilməsi üçün işləyirik.',
     price: 'Fərdi hesablanır — pulsuz konsultasiya',
-    metaTitle: 'SEO və GEO Xidməti Bakıda | Netra Marketing',
-    metaDescription: 'Bakıda SEO və GEO xidməti.',
+    metaTitle: 'SEO Xidməti Bakıda: Google və AI (GEO) | Netra Marketing',
+    metaDescription: 'SEO xidməti Bakıda: texniki SEO, açar söz araşdırması, məzmun və Google Biznes Profili. GEO ilə ChatGPT və Perplexity cavablarında da görünün.',
     order: 99,
   },
 ];
