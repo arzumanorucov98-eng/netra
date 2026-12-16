@@ -407,6 +407,7 @@ Telefonla çəkilmiş xam videolar, varsa loqo və brend rəngləri, videonun me
 Reels montajı demək olar ki, bütün SMM layihələrimizin əsas hissəsidir. Nümunələr: [Cleaning Express Service](/real-is-numuneleri/cleaning-express), [Lux Cleaner](/real-is-numuneleri/lux-cleaner) və [Tərlanoğlu İnşaat](/real-is-numuneleri/terlanoglu-insaat).
 
 ## Faydalı yazılar
+- [Instagram Reels necə çəkilir: biznes üçün bələdçi](/blog/instagram-reels-nece-cekilir)
 - [Instagram-da izləyici necə artırılır](/blog/instagram-izleyici-artirmaq-orqanik-yollar)
 - [TikTok-da kəşfətə necə düşmək olar](/blog/tiktok-kesfet-trend-sirleri)`,
     faq: [

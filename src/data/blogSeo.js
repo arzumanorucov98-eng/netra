@@ -1107,6 +1107,107 @@ Netra Marketing Bakıda sosial media idarəçiliyi, target reklam, Google reklam
       { q: 'Agentliklə işləyəndə nəticəni nə vaxt görmək olar?', a: 'Reklamdan ilk müraciətlər adətən reklam başlayandan qısa müddət sonra gəlir. Hansı kreativ və auditoriyanın ən yaxşı işlədiyi isə bir neçə həftəlik testdən sonra aydın olur.' },
     ],
   },
+
+  {
+    id: 'instagram-reels-nece-cekilir',
+    slug: 'instagram-reels-nece-cekilir',
+    title: 'Instagram Reels nədir və biznes üçün necə çəkilir? Çəkiliş və montaj bələdçisi (2026)',
+    metaTitle: 'Instagram Reels Necə Çəkilir? Biznes üçün Bələdçi (2026)',
+    metaDescription: 'Instagram Reels nədir, biznesə nə verir və telefonla necə çəkilir? İlk 3 saniyə, ssenari, çəkiliş, montaj, ideyalar, səhvlər və nəticəni ölçmək.',
+    summary: 'Instagram Reels-in biznes üçün niyə vacib olduğunu, telefonla necə çəkildiyini, montajda nəyə diqqət etməli olduğunu və nəticəni necə ölçmək lazım olduğunu addım-addım izah edirik.',
+    category: 'SMM',
+    tags: ['Instagram Reels', 'Video montaj', 'Instagram'],
+    date: '2026-12-16',
+    readTime: '8 dəq',
+    image: 'https://images.unsplash.com/photo-1611162616305-c69b3fa7fbe0?auto=format&fit=crop&w=800&q=80',
+    content: `Bu gün Instagram-da yeni müştəriyə çatmağın ən güclü yolu Reels-dir. Statik post əsasən sizi artıq izləyənlərə görünür, Reels isə Reels bölməsində və Kəşfet-də sizi hələ tanımayan insanlara da göstərilir. Amma "video paylaşırıq, baxış yoxdur" şikayəti də çox eşidilir. Bu yazıda Reels-in nə olduğunu, biznesə nə verdiyini, telefonla necə çəkildiyini və montajda nəyə diqqət etmək lazım olduğunu addım-addım izah edirik.
+
+## Instagram Reels nədir?
+Reels Instagram-ın qısa, şaquli (9:16) video formatıdır. Videonu musiqi, altyazı, effekt və mətnlə birlikdə paylaşırsınız, o da profilinizdə, Reels bölməsində və Kəşfet-də göstərilir. Format TikTok-a çox bənzəyir: insanlar videoları bir-birinin ardınca sürüşdürür və hər videoya bir neçə saniyə şans verir.
+
+## Reels biznesə nə verir?
+- **Yeni auditoriya:** Reels izləyiciniz olmayan insanlara da göstərilir. Kiçik səhifə üçün bu, pulsuz böyümənin əsas yoludur.
+- **Etibar:** məhsulu əldə, xidməti iş başında, sahibkarı kamerada görən insan sizə daha tez inanır.
+- **Satış:** yaxşı Reels-in sonunda insan profilə keçir, mesaj yazır və ya qiymət soruşur.
+- **Hazır reklam kreativi:** yaxşı işləyən Reels-i sonra target reklama çevirmək olar. Bu barədə aşağıda danışırıq.
+
+## Biznes üçün Reels ideyaları
+İdeya tapmaq çətin görünür, amma əslində hər biznesin hər gün çəkiləsi bir hekayəsi var:
+- **Geyim və ayaqqabı mağazası:** yeni gələn məhsullar, ölçü seçimi üzrə məsləhət, bir məhsuldan üç fərqli kombin. Nümunə: [LUMI](/real-is-numuneleri/lumi) uşaq geyim mağazası.
+- **Təmizlik xidməti:** "əvvəl və sonra", iş prosesi, ləkənin necə çıxarıldığı. Nümunələr: [Cleaning Express Service](/real-is-numuneleri/cleaning-express), [Lux Cleaner](/real-is-numuneleri/lux-cleaner).
+- **Tikinti və istehsal:** obyektdə iş prosesi, materialın keyfiyyəti, hazır işin görüntüsü. Nümunələr: [Tərlanoğlu İnşaat](/real-is-numuneleri/terlanoglu-insaat), [Xəzər Stone](/real-is-numuneleri/xezer-stone).
+- **Restoran və kafe:** yeməyin hazırlanması, gün ərzində məkan, aşpazın tövsiyəsi.
+- **Klinika və mütəxəssislər:** müştərilərin ən çox verdiyi suallara 30 saniyəlik cavablar.
+
+Universal formatlar da var: tez-tez verilən sual, "bunu bilirdinizmi?", müştərinin ən çox etdiyi səhv, pərdə arxası və sahibkarın qısa hekayəsi.
+
+## Reels necə çəkilir: addım-addım
+1. **Bir video, bir fikir.** Videonun nə demək istədiyini bir cümlə ilə yaza bilmirsinizsə, çəkməyə hələ tezdir.
+2. **İlk 3 saniyəni düşünün.** İnsan videoya ilk saniyələrdə qərar verir. Ən maraqlı kadrı və ya sualı əvvələ qoyun: "Uşağın ayağına düzgün ölçü belə seçilir", "Bu ləkə 2 dəqiqəyə necə çıxır?". Salam, loqo və uzun giriş sonraya qalsın.
+3. **Qısa ssenari yazın.** 3–5 sətir kifayətdir: giriş cümləsi, əsas hissə, sonda çağırış.
+4. **Çəkin.** Telefon kifayətdir. Texniki tövsiyələr aşağıdadır.
+5. **Montaj edin.** Artıq hissələri kəsin, altyazı və musiqi əlavə edin.
+6. **Örtük və mətn hazırlayın.** Örtükdə (cover) videonun mövzusu bir baxışda oxunmalıdır. Açıqlamanın ilk sətri də videonun mövzusunu deməlidir.
+7. **Çağırışı unutmayın.** "Qiymət üçün yazın", "Ünvan profildədir", "Ölçünüzü mesajla soruşun". İzləyici növbəti addımı bilməlidir.
+
+## Telefonla çəkiliş üçün texniki tövsiyələr
+- **Şaquli çəkin (9:16).** Üfüqi video Reels lentində kiçik görünür.
+- **İşıq:** ən sadə həll pəncərəyə üzlə dayanmaqdır. Arxada pəncərə və ya parlaq lampa olmasın.
+- **Səs:** danışılan videoda səs görüntüdən vacibdir. Ucuz yaxa mikrofonu belə fərqi açıq hiss etdirir. Səs-küylü yerdə çəkməyin.
+- **Stabil kadr:** telefonu ştativə və ya sabit səthə qoyun. Hərəkətli kadrlar üçün yavaş və hamar hərəkət edin.
+- **Arxa kamera:** imkan varsa, arxa kamera ilə çəkin, adətən keyfiyyəti daha yaxşıdır.
+- **Lens təmizliyi:** sadə görünür, amma bulanıq videoların çoxunun səbəbi barmaq izidir.
+- **Bir neçə dubl:** hər hissəni 2–3 dəfə çəkin ki, montajda seçim olsun.
+
+Daha peşəkar görüntü lazımdırsa, [professional video çəkiliş](/xidmetlerimiz/professional-video-cekilis) xidmətimizdən istifadə edə bilərsiniz.
+
+## Montaj: videonu izlənilən edən hissə
+Eyni çəkilişdən zəif və güclü video çıxa bilər. Fərqi montaj yaradır:
+- **Ritm:** pauzaları və təkrarları kəsin, hər kadr işə xidmət etsin.
+- **Altyazı:** çox insan Reels-i səssiz izləyir. Altyazı iri, oxunaqlı olsun və telefonun kənarlarına çox yaxın olmasın ki, düymələrin altında qalmasın.
+- **Musiqi:** videonun əhvalına uyğun olsun, danışığı batırmasın.
+- **Brend:** eyni şrift, rəng və üslub profilinizi tanınan edir.
+- **Uzunluq:** mesaj nə qədər tələb edirsə, o qədər. Çox vaxt 15–60 saniyə kifayət edir. Video uzandıqca hər saniyə maraqlı qalmalıdır.
+
+Montaj üçün telefon proqramları başlanğıcda kifayətdir. Vaxtınız yoxdursa və ya daha dinamik nəticə istəyirsinizsə, [Reels və video montaj](/xidmetlerimiz/reels-ve-video-montaj) xidmətimizdə sadə montaj 40 AZN, qəliz montaj 80 AZN-dir.
+
+## Nə qədər tez-tez paylaşmaq lazımdır?
+Ən vacib qayda müntəzəmlikdir. Bir həftə hər gün paylaşıb sonra bir ay susmaqdansa, həftədə 2–3 Reels-i aylarla davam etdirmək daha yaxşıdır. Bunun ən praktik yolu çəkilişləri toplu etməkdir: həftədə bir gün bir neçə video çəkib, sonra hissə-hissə paylaşmaq.
+
+Paylaşım vaxtını ümumi siyahılardan yox, öz Instagram statistikanızdan seçin: izləyicilərinizin ən aktiv olduğu saatlar orada göstərilir.
+
+## Reels-də ən çox edilən səhvlər
+- **Yavaş başlanğıc:** loqo, salam, "bu gün sizə danışacağam ki..." — izləyici artıq keçib.
+- **Altyazısız danışıq:** səssiz izləyən insan mesajı almır.
+- **Hər videoda yalnız satış:** "endirim, endirim" tipli videolar tez bezdirir. Faydalı və maraqlı videolar satışa zəmin yaradır.
+- **Başqasının videosunu təkrarlamaq:** trendi götürmək olar, amma öz biznesinizə uyğunlaşdırın.
+- **Çağırışın olmaması:** video bəyənilir, amma heç kim yazmır, çünki nə edəcəyini bilmir.
+- **Nəticəyə baxmamaq:** hansı videonun işlədiyini bilmədən eyni səhv təkrarlanır.
+
+## Yaxşı Reels-i reklama çevirmək
+Reels-lərdən biri digərlərindən açıq-aydın yaxşı işləyirsə, o, artıq yoxlanmış reklam kreatividir. Onu target reklamla Bakıda, sizə uyğun yaş və maraq qrupuna göstərmək olar. Bu, reklam büdcəsini "yoxlanmamış" videoya xərcləməkdən daha təhlükəsizdir. Target reklamın necə işlədiyini [targeting nədir](/blog/targeting-nedir), büdcəni isə [Instagram reklamı neçəyə başa gəlir?](/blog/instagram-reklami-qiymeti-2026) yazısında izah etmişik.
+
+## Nəticəni necə ölçmək olar?
+Instagram-ın peşəkar (biznes və ya yaradıcı) hesabında hər Reels üçün statistika var. Ən vacib göstəricilər:
+- **Baxış və çatma (reach):** video neçə nəfərə göstərilib.
+- **İzləmə müddəti:** insanlar videonu sonuna qədər izləyirmi? Ortada düşürsə, video uzundur və ya giriş zəifdir.
+- **Paylaşım və saxlama:** insanlar videonu dostuna göndərirsə və ya saxlayırsa, kontent faydalıdır.
+- **Profil ziyarəti və mesajlar:** biznes üçün ən vacibi budur — videodan sonra sizinlə əlaqə saxlayan oldumu?
+
+Bəyənmə sayı xoşdur, amma əsas sual budur: bu video müraciət gətirdimi?
+
+## Nəticə
+Reels üçün böyük büdcə və bahalı kamera şərt deyil. Lazım olan aydın fikir, güclü ilk 3 saniyə, səliqəli montaj və müntəzəmlikdir. Başlamaq üçün bu həftə 3 video çəkin: bir tez-tez verilən sual, bir iş prosesi və bir "əvvəl və sonra".
+
+Reels-ləri özünüz çəkməyə vaxtınız yoxdursa, Netra Marketing bu işi sizin üçün görür: ssenari, çəkiliş, montaj və paylaşım. [SMM paketləri](/paketler) 650 AZN-dən başlayır və Start paketinə ayda 10 Reels daxildir. Instagram-da necə böyüməyi isə [Instagram-da izləyici necə artırılır](/blog/instagram-izleyici-artirmaq-orqanik-yollar) yazısında ətraflı izah etmişik.`,
+    faq: [
+      { q: 'Reels çəkmək üçün peşəkar kamera lazımdırmı?', a: 'Xeyr. Müasir telefon, yaxşı işıq və aydın səs kifayətdir. Fərqi əsasən ideya, ilk saniyələr və montaj yaradır.' },
+      { q: 'Instagram Reels nə qədər uzun olmalıdır?', a: 'Mesaj nə qədər tələb edirsə, o qədər. Biznes videoları üçün çox vaxt 15–60 saniyə kifayət edir. Video uzandıqca hər saniyə maraqlı qalmalıdır.' },
+      { q: 'Həftədə neçə Reels paylaşmaq lazımdır?', a: 'Ən vacibi müntəzəmlikdir. Həftədə 2–3 Reels-i aylarla davam etdirmək, qısa müddət hər gün paylaşıb sonra dayanmaqdan daha yaxşıdır.' },
+      { q: 'Reels montajı neçəyə başa gəlir?', a: 'Netra Marketing-də sadə montaj 40 AZN, qəliz montaj 80 AZN-dir. Ayda bir neçə Reels lazımdırsa, 650 AZN-dən başlayan SMM paketləri daha sərfəlidir: Start paketinə ayda 10 Reels daxildir.' },
+      { q: 'Reels-i reklama çevirmək olar?', a: 'Bəli. Yaxşı işləyən Reels-i target reklamla hədəf auditoriyaya göstərmək olar. Bu, yoxlanmamış videoya büdcə xərcləməkdən daha təhlükəsizdir.' },
+    ],
+  },
 ];
 
 const slugify = (title = '') =>
