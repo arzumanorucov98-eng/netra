@@ -90,10 +90,10 @@ SMM gözəl səhifə üçün yox, müştəri üçün edilir. Strategiya, mütəm
     metaDescription: 'SEO nədir, Google saytları necə sıralayır və biznesiniz necə yuxarı çıxa bilər? Texniki SEO, məzmun, yerli SEO, GEO və ən çox edilən səhvlər — sadə dildə.',
     summary: 'SEO-nun nə olduğunu, Google-un saytları necə sıraladığını və Bakıdakı bir biznesin axtarışda yuxarı çıxmaq üçün nə etməli olduğunu addım-addım izah edirik.',
     readTime: '9 dəq',
-    updated: '2026-12-12',
+    updated: '2026-12-16',
     content: `SEO (Search Engine Optimization — axtarış sistemi optimallaşdırması) saytınızın Google-da pulsuz axtarış nəticələrində yuxarı çıxması üçün görülən işdir. Müştəri "Bakıda divan təmizliyi" və ya "SMM paketləri qiymət" yazanda ilk səhifədə görünən şirkətlər zənglərin və müraciətlərin böyük hissəsini alır. İkinci səhifəyə isə çox az adam keçir.
 
-Reklamdan fərqli olaraq, SEO nəticəsi büdcə dayananda itmir. Ona görə SEO uzunmüddətli və ən sərfəli müştəri mənbələrindən biri hesab olunur.
+Reklamdan fərqli olaraq, SEO nəticəsi büdcə dayananda itmir. Ona görə SEO uzunmüddətli və ən sərfəli müştəri mənbələrindən biri hesab olunur. Bu işi sizin əvəzinizə görməyimizi istəyirsinizsə, [SEO xidməti](/xidmetlerimiz/seo-geo-xidmeti) səhifəmizə baxın.
 
 ## Google saytları necə sıralayır?
 Google hər axtarış üçün yüzlərlə siqnala baxır, amma onları üç əsas suala bölmək olar:
@@ -141,7 +141,7 @@ Başqa etibarlı saytlar sizə link verəndə Google bunu "bu sayta etibar etmə
 Texniki düzəlişlərin təsiri adətən bir neçə həftəyə görünür. Rəqabətli sorğularda möhkəm mövqe isə bir neçə ay mütəmadi iş tələb edir. Bu müddətdə dərhal müraciət lazımdırsa, [Google Ads](/xidmetlerimiz/google-ads-reklamlari) ilə paralel başlamaq məntiqlidir.
 
 ## Nəticə
-SEO saytınızı müştərinin axtardığı anda onun qarşısına çıxarır. Texniki baza, faydalı məzmun və etibar birlikdə qurulanda sayt hər ay daha çox pulsuz müraciət gətirir. Saytınızın vəziyyətini öyrənmək istəyirsinizsə, [SEO və GEO xidmətimizə](/xidmetlerimiz/seo-geo-xidmeti) baxın.`,
+SEO saytınızı müştərinin axtardığı anda onun qarşısına çıxarır. Texniki baza, faydalı məzmun və etibar birlikdə qurulanda sayt hər ay daha çox pulsuz müraciət gətirir. Saytınızın vəziyyətini öyrənmək istəyirsinizsə, [SEO xidmətimizə](/xidmetlerimiz/seo-geo-xidmeti) baxın.`,
     faq: [
       { q: 'SEO nədir?', a: 'SEO saytın Google-da pulsuz axtarış nəticələrində yuxarı çıxması üçün görülən texniki, məzmun və nüfuz işləridir.' },
       { q: 'SEO ilə Google Ads arasında fərq nədir?', a: 'Google Ads ödənişli reklamdır və dərhal nəticə verir, büdcə dayananda görünmə də dayanır. SEO pulsuz nəticələrdə yuxarı çıxmaq üçündür, vaxt tələb edir, amma uzunmüddətli nəticə verir.' },
@@ -299,8 +299,8 @@ Performans marketinq reklamı xərcdən investisiyaya çevirir: hər manatın n�
   },
 
   'local-seo-ve-google-my-business-qeydiyyati': {
-    title: 'Google Biznes Profili necə açılır? Xəritədə görünmək üçün tam bələdçi',
-    metaTitle: 'Google Biznes Profili Necə Açılır? Yerli SEO Bələdçisi',
+    title: 'Google Biznes Profili (Google My Business) necə açılır? Xəritədə görünmək üçün tam bələdçi',
+    metaTitle: 'Google My Business (Biznes Profili) Necə Açılır? 2026',
     metaDescription: 'Google Biznes Profilini (Google My Business) necə açmaq, təsdiqləmək və doldurmaq olar? "Yaxınlıqda" axtarışlarda və Google Xəritədə yuxarı çıxmaq üçün addımlar.',
     summary: 'Google Biznes Profilinin necə açıldığını, təsdiqləndiyini və Bakıda yerli axtarışlarda yuxarı çıxmaq üçün necə doldurulmalı olduğunu addım-addım izah edirik.',
     readTime: '8 dəq',
@@ -357,7 +357,7 @@ Ona görə yerli SEO təkcə profillə bitmir: saytınızda da şirkətin adı, 
 - Profili açıb bir də heç vaxt yeniləməmək.
 
 ## Nəticə
-Google Biznes Profili yerli biznes üçün pulsuz, amma çox güclü alətdir. Düzgün kateqoriya, tam məlumat, real şəkillər və mütəmadi rəylərlə xəritədə görünmək və zəng almaq mümkündür. Profilin qurulması və saytınızın yerli SEO-su üçün [SEO və GEO xidmətimizə](/xidmetlerimiz/seo-geo-xidmeti) baxın.`,
+Google Biznes Profili yerli biznes üçün pulsuz, amma çox güclü alətdir. Düzgün kateqoriya, tam məlumat, real şəkillər və mütəmadi rəylərlə xəritədə görünmək və zəng almaq mümkündür. Profilin qurulması və saytınızın yerli SEO-su üçün [SEO xidmətimizə](/xidmetlerimiz/seo-geo-xidmeti) baxın.`,
     faq: [
       { q: 'Google Biznes Profili pulsuzdur?', a: 'Bəli, Google Biznes Profilini açmaq və idarə etmək pulsuzdur.' },
       { q: 'Ofisim yoxdursa, profil aça bilərəm?', a: 'Bəli. Müştəriyə gedən bizneslər ünvanı gizlədib xidmət göstərdikləri ərazini qeyd edə bilərlər.' },
@@ -640,7 +640,7 @@ ChatGPT, Perplexity və Google-un AI cavablarında şirkətin adının çəkilm�
 Bunu biznes iqtisadiyyatı ilə müqayisə edin: SEO-dan gələn bir müştəri sizə nə qədər qazanc gətirir və reklamla eyni müştərini əldə etmək neçəyə başa gəlir? SEO-nun nəticəsi vaxt tələb edir, amma reklamdan fərqli olaraq büdcə dayananda dərhal itmir. Ona görə uzunmüddətli planlaşdıran biznes üçün sərfəlidir.
 
 ## Nəticə
-SEO qiyməti saytın vəziyyətindən, rəqabətdən və görüləcək işin həcmindən asılıdır. Ödəmədən əvvəl nə ediləcəyini, necə ölçüləcəyini və hansı nəticənin real olduğunu aydınlaşdırın. Netra-da SEO və GEO xidmətinin qiyməti saytınıza baxdıqdan sonra fərdi hesablanır, konsultasiya pulsuzdur: [SEO və GEO xidməti](/xidmetlerimiz/seo-geo-xidmeti). SEO-nun əsaslarını [SEO nədir](/blog/seo-nedir-ve-biznes-ucun-niye-vacibdir) yazısında izah etmişik.`,
+SEO qiyməti saytın vəziyyətindən, rəqabətdən və görüləcək işin həcmindən asılıdır. Ödəmədən əvvəl nə ediləcəyini, necə ölçüləcəyini və hansı nəticənin real olduğunu aydınlaşdırın. Netra-da SEO və GEO xidmətinin qiyməti saytınıza baxdıqdan sonra fərdi hesablanır, konsultasiya pulsuzdur: [SEO xidməti](/xidmetlerimiz/seo-geo-xidmeti). SEO-nun əsaslarını [SEO nədir](/blog/seo-nedir-ve-biznes-ucun-niye-vacibdir) yazısında izah etmişik.`,
     faq: [
       { q: 'SEO xidmətinin qiyməti nədən asılıdır?', a: 'Saytın ölçüsündən və texniki vəziyyətindən, sahədəki rəqabətdən, hədəf sorğuların sayından və hazırlanacaq məzmunun həcmindən.' },
       { q: 'SEO-da Google-da 1-ci yer zəmanəti vermək olar?', a: 'Xeyr. Google-da yeri heç kim zəmanət edə bilməz. Belə vəd edən xidmətə ehtiyatla yanaşmaq lazımdır.' },
@@ -1001,11 +1001,110 @@ Bu siyahı seçimi asanlaşdırır: sual "kim post paylaşacaq?" deyil, "bu baca
 - **Ünsiyyət:** kimlə və necə əlaqə saxlayacaqsınız?
 
 ## Nəticə
-Hər seçimin öz yeri var. Bir və ya iki işə ehtiyacınız varsa, freelancer kifayət edə bilər. Böyük komanda və gündəlik kontent lazımdırsa, ştatda menecer düşünülə bilər. Strategiya, kontent və reklamı bir yerdən, davamlı və ölçülə bilən şəkildə idarə etmək istəyirsinizsə, agentlik ən balanslı seçimdir. Netra-nın paketlərinə [SMM xidməti](/smm-xidmeti) səhifəsində baxa bilərsiniz.`,
+Hər seçimin öz yeri var. Bir və ya iki işə ehtiyacınız varsa, freelancer kifayət edə bilər. Böyük komanda və gündəlik kontent lazımdırsa, ştatda menecer düşünülə bilər. Strategiya, kontent və reklamı bir yerdən, davamlı və ölçülə bilən şəkildə idarə etmək istəyirsinizsə, agentlik ən balanslı seçimdir. Netra-nın paketlərinə [SMM xidməti](/smm-xidmeti) səhifəsində baxa bilərsiniz. Reklam agentliyi seçərkən hansı sualları vermək lazım olduğunu isə [reklam agentliyi necə seçilir](/blog/reklam-agentliyi-nece-secilir) yazısında topladıq.`,
     faq: [
       { q: 'SMM agentliyi freelancerdən niyə bahadır?', a: 'Agentlikdə strategiya, video çəkiliş, montaj, dizayn və reklamı ayrı-ayrı mütəxəssislər görür, avadanlıq və proqramlar da agentliyə aiddir. Freelancer adətən bir və ya iki iş üzrə güclü olur.' },
       { q: 'Kiçik biznes üçün hansı seçim daha yaxşıdır?', a: 'Kontent, reklam və strategiyanı bir yerdən idarə etmək istəyən kiçik biznes üçün agentlik və ya agentlik paketi adətən ən balanslı seçimdir. Yalnız dar iş lazımdırsa, freelancer kifayət edə bilər.' },
       { q: 'Agentlik seçərkən nəyə baxmaq lazımdır?', a: 'Real iş nümunələrinə, paketlərə nə daxil olduğuna, hesabatın necə veriləcəyinə və ünsiyyətin necə qurulacağına.' },
+    ],
+  },
+
+  {
+    id: 'reklam-agentliyi-nece-secilir',
+    slug: 'reklam-agentliyi-nece-secilir',
+    title: 'Reklam agentliyi nədir və necə seçilir? Bakıda agentlik seçərkən 10 sual (2026)',
+    metaTitle: 'Reklam Agentliyi Necə Seçilir? Bakı üçün Bələdçi (2026)',
+    metaDescription: 'Reklam agentliyi nə iş görür, hansı növləri var, qiyməti necə formalaşır və Bakıda düzgün agentliyi necə seçmək olar? 10 sual və yoxlama siyahısı.',
+    summary: 'Reklam agentliyinin nə iş gördüyünü, növlərini, qiymətin necə formalaşdığını və Bakıda agentlik seçərkən hansı sualları vermək lazım olduğunu izah edirik.',
+    category: 'Strategiya',
+    tags: ['Reklam agentliyi', 'Marketinq agentliyi', 'Agentlik seçimi'],
+    date: '2026-12-16',
+    readTime: '8 dəq',
+    image: 'https://images.unsplash.com/photo-1542744094-3a31f272c490?auto=format&fit=crop&w=800&q=80',
+    content: `"Reklam agentliyi" axtaran sahibkarın sualı adətən sadədir: reklamımı kimə etibar edim ki, pul boşa getməsin? Bakıda onlarla agentlik var və kənardan baxanda hamısı eyni şeyi vəd edir. Bu yazıda reklam agentliyinin əslində nə iş gördüyünü, hansı növlərinin olduğunu, qiymətin necə formalaşdığını və seçim edərkən hansı sualları vermək lazım olduğunu izah edirik.
+
+## Reklam agentliyi nədir?
+Reklam agentliyi biznesin məhsul və ya xidmətini doğru insanlara çatdırmaq üçün reklamın planlanmasını, hazırlanmasını və idarə olunmasını öz üzərinə götürən şirkətdir. Əvvəllər bu, əsasən televiziya, radio və bilbord demək idi. Bu gün kiçik və orta bizneslər üçün reklamın böyük hissəsi rəqəmsal kanallardadır: Instagram, Facebook, TikTok, YouTube və Google.
+
+Yaxşı agentlik sizə sadəcə "reklam verən" deyil. O, sualı belə qoyur: kimə satırıq, nə təklif edirik, müştəri bizi harada görür və bir müraciət neçəyə başa gəlir?
+
+## Reklam agentliyi hansı işləri görür?
+Agentlikdən agentliyə dəyişsə də, əsas işlər bunlardır:
+- **Strategiya:** hədəf auditoriya, təklif, kanallar və büdcənin bölüşdürülməsi.
+- **Kreativ:** reklam videoları, Reels, dizaynlar və reklam mətnləri.
+- **Target reklam:** Instagram, Facebook və TikTok-da reklamın qurulması, test edilməsi və gündəlik optimallaşdırılması.
+- **Axtarış reklamı:** Google Ads ilə məhz sizi axtaran insanlara görünmək.
+- **Sosial media idarəçiliyi (SMM):** səhifənin mütəmadi kontentlə aparılması, çünki reklamı görən insan profilinizə baxıb qərar verir.
+- **Sayt və SEO:** reklamdan gələn insanı qarşılayan sayt və Google-da pulsuz görünmə.
+- **Hesabat:** nə qədər xərcləndiyi, neçə müraciət gəldiyi və hansı reklamın işlədiyi.
+
+Bu işlərin hər biri ayrı bacarıq tələb edir. Ona görə agentliyin dəyəri təkcə "reklamı qurmaq" yox, bu hissələri bir sistem kimi birləşdirməkdir.
+
+## Reklam agentliklərinin növləri
+- **Tam xidmətli (full-service) agentlik:** strategiyadan çəkilişə, reklamdan sayta qədər hər şeyi bir yerdən edir.
+- **Rəqəmsal marketinq agentliyi:** əsasən sosial media, target reklam, Google və sayt üzərində işləyir.
+- **SMM agentliyi:** sosial media səhifələrinin idarə olunması və kontent istehsalı üzrə ixtisaslaşır.
+- **Kreativ agentlik / prodakşn:** video çəkiliş, dizayn, brendinq.
+- **Media agentliyi:** böyük büdcəli reklam yerləşdirmələri (TV, açıq hava, böyük onlayn platformalar) ilə məşğul olur.
+
+Kiçik və orta biznes üçün çox vaxt ən praktik seçim kontenti və reklamı birlikdə aparan rəqəmsal və ya SMM agentliyidir: reklamın nəticəsi kreativin keyfiyyətindən birbaşa asılıdır və bunları ayrı-ayrı adamlara tapşıranda məsuliyyət də bölünür.
+
+Agentlik, freelancer və ştatda SMM menecer arasında seçim edirsinizsə, [SMM agentliyi, freelancer, yoxsa öz SMM menecerin?](/blog/smm-agentliyi-yoxsa-oz-smm-menecer) yazısında üstünlük və riskləri müqayisə etmişik.
+
+## Reklam agentliyinin qiyməti necə formalaşır?
+Qiymət iki ayrı hissədən ibarətdir və bunları qarışdırmamaq vacibdir:
+1. **Agentliyin xidmət haqqı:** strategiya, kontent, reklamın idarə olunması və hesabat üçün ödədiyiniz məbləğ. Adətən aylıq paket və ya ayrı xidmətlər kimi olur.
+2. **Reklam büdcəsi:** Meta, TikTok və ya Google-a reklamın göstərilməsi üçün birbaşa ödənilən pul.
+
+Şəffaf agentlik reklam büdcəsinin sizin hesabınızdan və kartınızdan ödənilməsini təklif edir ki, nə qədər xərcləndiyini özünüz görəsiniz. Məsələn, Netra Marketing-də Instagram və Facebook reklamının idarə olunması aylıq 200 AZN-dir və reklam büdcəsi ayrıca, birbaşa sizin kartınızdan ödənilir. Kontent və reklam birlikdə lazımdırsa, [SMM paketləri](/paketler) 650 AZN-dən başlayır.
+
+Reklam büdcəsinin özünü necə planlamaq lazım olduğunu [Instagram reklamı neçəyə başa gəlir?](/blog/instagram-reklami-qiymeti-2026) yazısında ətraflı izah etmişik.
+
+## Agentlik seçərkən verilməli 10 sual
+1. **Real iş nümunələriniz hansılardır?** Ekran görüntüsü yox, aktiv səhifələrin adını istəyin və özünüz baxın.
+2. **Mənim sahəmə oxşar bizneslə işləmisiniz?** Eyni sahə şərt deyil, amma oxşar müştəri tipi (yerli xidmət, onlayn satış, B2B) təcrübə deməkdir.
+3. **Paketə konkret olaraq nə daxildir?** Ayda neçə video, neçə dizayn, reklam idarəsi daxildirmi, çəkiliş kim tərəfindən aparılır?
+4. **Reklam hesabı kimin adına olacaq?** Hesab və səhifələr sizin adınıza olmalıdır, agentlik isə ona giriş icazəsi ilə işləməlidir.
+5. **Reklam büdcəsi necə ödənilir?** Büdcənin xidmət haqqından ayrı və şəffaf olması vacibdir.
+6. **Nəticəni hansı göstəricilərlə ölçəcəyik?** Bəyənmə və baxış yox: müraciət, zəng, mesaj, satış və bir müraciətin qiyməti.
+7. **Hesabatı nə vaxt və necə alacağam?** Ay sonunda aydın rəqəmlərlə hesabat standart olmalıdır.
+8. **Mənimlə kim əlaqə saxlayacaq?** Konkret bir məsul şəxs olmalıdır ki, suallarınız itməsin.
+9. **İlk ayda nə edəcəksiniz?** Yaxşı agentlik ilk ayı təhlil, səhifənin hazırlanması və testlər kimi izah edə bilir.
+10. **Müqavilə necə bitir?** Əməkdaşlıq bitəndə hesablar, fayllar və kontent sizdə qalmalıdır.
+
+## Ehtiyatlı olmalı olduğunuz vədlər
+- **"Bir ayda 10 000 izləyici zəmanətlə."** İzləyici sayı satış deyil, sürətli artım isə çox vaxt keyfiyyətsiz izləyici deməkdir.
+- **"Satışa zəmanət veririk."** Reklam müştərini qapıya gətirir, satış isə təklifinizdən, qiymətinizdən və mesajlara cavab sürətindən də asılıdır. Dürüst agentlik bunu açıq deyir.
+- **"Reklam hesabı bizdə qalacaq."** Hesab sizin deyilsə, əməkdaşlıq bitəndə bütün tarixçəni itirirsiniz.
+- **Qiymət çox aşağı, amma nə daxil olduğu bəlli deyil.** Sonradan hər video, hər düzəliş ayrıca hesablanır.
+
+## Agentliklə işləməyə necə hazırlaşmalı?
+Agentlik nə qədər yaxşı olsa da, nəticə əməkdaşlıqdan asılıdır. Başlamazdan əvvəl bunları hazırlayın:
+- Məhsul və xidmətləriniz, qiymətləriniz və ən çox satılan təklifiniz.
+- Real müştəriniz kimdir: yaşı, harada yaşayır, niyə sizdən alır?
+- Rəqibləriniz və sizi onlardan fərqləndirən nədir?
+- Ayda nə qədər müraciət və ya satış hədəfləyirsiniz?
+- Mesajlara kim və nə qədər tez cavab verəcək?
+
+Son sual xüsusilə vacibdir: reklamın gətirdiyi müştəriyə gec cavab verilirsə, ən yaxşı agentlik də nəticə göstərə bilməz. Bu barədə [reklam verirəm, niyə müştəri gəlmir?](/blog/reklam-verirem-niye-musteri-gelmir) yazısında daha ətraflı danışmışıq.
+
+## Qısa yoxlama siyahısı
+- Real, yoxlana bilən iş nümunələri var.
+- Paketə nə daxil olduğu yazılı şəkildə aydındır.
+- Reklam hesabı və səhifələr sizin adınızadır.
+- Reklam büdcəsi xidmət haqqından ayrıdır və şəffafdır.
+- Nəticə müraciət və satışla ölçülür.
+- Aylıq hesabat və konkret məsul şəxs var.
+
+## Nəticə
+Düzgün reklam agentliyi sizə ən çox "bəyənmə" yox, ölçülə bilən müraciət gətirən sistem qurur: strategiya, kontent, reklam və hesabat bir yerdə. Seçim edərkən vədlərə yox, real iş nümunələrinə, şəffaf qiymətə və nəticənin necə ölçüləcəyinə baxın.
+
+Netra Marketing Bakıda sosial media idarəçiliyi, target reklam, Google reklamı, sayt və SEO xidmətlərini bir yerdən göstərir. Xidmətlərimizə [buradan](/xidmetlerimiz) baxa, gördüyümüz işlərlə [iş nümunələri](/real-is-numuneleri) səhifəsində tanış ola bilərsiniz. Biznesiniz üçün nəyin işləyəcəyini pulsuz konsultasiyada danışaq.`,
+    faq: [
+      { q: 'Reklam agentliyi ilə SMM agentliyi arasında fərq nədir?', a: 'SMM agentliyi əsasən sosial media səhifələrinin idarə olunması və kontentlə məşğul olur. Reklam agentliyi daha geniş anlayışdır: target reklam, Google reklamı, kreativ və media planlaşdırma da daxil ola bilər. Bir çox rəqəmsal agentlik hər ikisini birlikdə göstərir.' },
+      { q: 'Reklam agentliyi neçəyə başa gəlir?', a: 'Qiymət iki hissədən ibarətdir: agentliyin xidmət haqqı və platformalara ödənilən reklam büdcəsi. Netra Marketing-də target reklamın idarə olunması aylıq 200 AZN-dir (reklam büdcəsi ayrıca), SMM paketləri isə 650 AZN-dən başlayır.' },
+      { q: 'Reklam hesabı kimin adına olmalıdır?', a: 'Biznesin öz adına. Agentlik hesaba giriş icazəsi ilə işləməlidir ki, əməkdaşlıq bitəndə hesab, tarixçə və auditoriyalar sizdə qalsın.' },
+      { q: 'Agentliklə işləyəndə nəticəni nə vaxt görmək olar?', a: 'Reklamdan ilk müraciətlər adətən reklam başlayandan qısa müddət sonra gəlir. Hansı kreativ və auditoriyanın ən yaxşı işlədiyi isə bir neçə həftəlik testdən sonra aydın olur.' },
     ],
   },
 ];

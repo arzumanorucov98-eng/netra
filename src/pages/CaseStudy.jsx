@@ -53,6 +53,10 @@ const CaseStudy = () => {
         <meta property="og:url" content={url} />
         <meta property="og:type" content="article" />
         <meta property="og:image" content={`${SITE}${card}`} />
+        <meta name="twitter:card" content="summary_large_image" />
+        <meta name="twitter:title" content={c.title} />
+        <meta name="twitter:description" content={c.metaDescription} />
+        <meta name="twitter:image" content={`${SITE}${card}`} />
         <script type="application/ld+json">{JSON.stringify({
           '@context': 'https://schema.org',
           '@type': 'Article',

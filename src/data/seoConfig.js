@@ -9,9 +9,9 @@ const DEFAULT_IMAGE = `${SITE_URL}/logo.jpg`;
 
 export const seoConfig = {
   '/': {
-    title: 'SMM və Marketinq Agentliyi Bakıda | Netra Marketing',
-    description: 'Bakıda SMM xidməti və rəqəmsal marketinq. Sosial media idarəçiliyi, kontent, reklam, SMM strategiyası və veb sayt hazırlanması xidmətləri.',
-    keywords: 'SMM agentliyi Bakı, sosial media idarəçiliyi, Instagram reklam Azərbaycan, rəqəmsal marketinq agentliyi, veb sayt hazırlanması Bakı, SMM xidməti, marketinq agentliyi Azərbaycan, Netra Marketing',
+    title: 'Reklam və SMM Agentliyi Bakıda | Netra Marketing',
+    description: 'Netra Marketing Bakıda reklam və SMM agentliyidir: sosial media idarəçiliyi, Instagram və TikTok reklamı, Google Ads, video çəkiliş, sayt və SEO.',
+    keywords: 'reklam agentliyi Bakı, SMM agentliyi Bakı, sosial media idarəçiliyi, Instagram reklam Azərbaycan, rəqəmsal marketinq agentliyi, veb sayt hazırlanması Bakı, SMM xidməti, marketinq agentliyi Azərbaycan, Netra Marketing',
     ogType: 'website',
     robots: 'index, follow',
     schema: 'home',
@@ -26,7 +26,7 @@ export const seoConfig = {
   },
   '/xidmetlerimiz': {
     title: 'Marketinq Xidmətləri Bakıda: SMM, Reklam, SEO | Netra Marketing',
-    description: 'Sosial media idarəçiliyi, Instagram/Meta reklamları, Google Ads, TikTok marketinqi, video çəkiliş, SEO və veb sayt hazırlanması xidmətləri. Pulsuz konsultasiya alın.',
+    description: 'Sosial media idarəçiliyi, Instagram reklamı, Google Ads, TikTok marketinqi, video çəkiliş, SEO və veb sayt hazırlanması. Pulsuz konsultasiya alın.',
     keywords: 'SMM xidməti Bakı, Instagram reklam xidməti, Google Ads Azərbaycan, TikTok marketinq, video çəkiliş xidməti, veb sayt hazırlanması, SEO xidməti Bakı',
     ogType: 'website',
     robots: 'index, follow',

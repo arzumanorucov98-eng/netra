@@ -11,7 +11,7 @@ const SITE = 'https://netramarketing.az';
 const PHOTO = null;
 const URL = `${SITE}/arzuman-orucov`;
 const TITLE = 'Arzuman Orucov — Marketoloq, Netra Marketing-in təsisçisi';
-const DESCRIPTION = 'Arzuman Orucov — 5 ildir bizneslərə sosial media, target reklam və rəqəmsal marketinqlə müştəri gətirən marketoloq, Bakıdakı Netra Marketing agentliyinin təsisçisi.';
+const DESCRIPTION = 'Arzuman Orucov — 5 ildir bizneslərə sosial media, target reklam və rəqəmsal marketinqlə müştəri gətirən marketoloq, Netra Marketing-in təsisçisi.';
 
 const focus = [
   { icon: Target, title: 'Target reklam', text: 'Instagram, Facebook, TikTok və Google reklamlarını müraciət və satış üçün qururam — bəyənmə üçün yox.' },
@@ -39,6 +39,10 @@ const Founder = () => {
         <meta property="og:url" content={URL} />
         <meta property="og:type" content="profile" />
         <meta property="og:image" content={`${SITE}/logo.jpg`} />
+        <meta name="twitter:card" content="summary" />
+        <meta name="twitter:title" content={TITLE} />
+        <meta name="twitter:description" content={DESCRIPTION} />
+        <meta name="twitter:image" content={`${SITE}/logo.jpg`} />
         <script type="application/ld+json">{JSON.stringify({
           '@context': 'https://schema.org',
           '@type': 'ProfilePage',
