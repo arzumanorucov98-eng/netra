@@ -6,7 +6,7 @@ export const companyInfo = {
   whatsapp: "https://wa.me/994519784946",
   slogan: "Sosial Media Marketinq Sistemi Qururuq, Biznesləri Böyüdürük.",
   // Google Biznes Profili ilə eyni ünvan (NAP uyğunluğu yerli SEO üçün vacibdir)
-  address: "Qara Qarayev 81, Nizami rayonu, Bakı",
+  address: "Ziya Bünyadov prospekti, Bakı, AZ1118",
   mapsUrl: "https://maps.google.com/maps?cid=7501108119738801142"
 };
 

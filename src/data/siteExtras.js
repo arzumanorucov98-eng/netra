@@ -12,8 +12,8 @@ export const greetingAudio = {
 // İş saatları: SEOHead.jsx schema-sı ilə eyni saxla
 export const workingHours = 'Bazar ertəsi – Şənbə, 09:00–18:00';
 
-// Ofis xəritəsi (Google Biznes Profili: Qara Qarayev 81)
-export const mapEmbedSrc = 'https://maps.google.com/maps?q=Netra%20Marketing%2C%20Qara%20Qarayev%2081%2C%20Bak%C4%B1&z=16&output=embed';
+// Ofis xəritəsi: Ziya Bünyadov prospekti (bina nömrəsi yoxdur, xəritə prospekti göstərir)
+export const mapEmbedSrc = 'https://maps.google.com/maps?q=Ziya%20B%C3%BCnyadov%20prospekti%2C%20Bak%C4%B1%2C%20AZ1118&z=15&output=embed';
 
 // "Probleminizi yazın" formasındakı hazır seçimlər
 export const problemChips = [
@@ -53,7 +53,7 @@ export const builderItems = [
 
 // Əlavə FAQ (yalnız saytda olan faktlar)
 export const extraFaq = [
-  { q: 'Ofisiniz harada yerləşir və iş saatlarınız necədir?', a: 'Ofisimiz Bakıda, Nizami rayonu, Qara Qarayev 81 ünvanındadır. Bazar ertəsindən şənbəyə qədər 09:00–18:00 arası işləyirik. Gəlməzdən əvvəl WhatsApp-dan yazmağınız tövsiyə olunur.' },
+  { q: 'Ofisiniz harada yerləşir və iş saatlarınız necədir?', a: 'Ofisimiz Bakıda, Ziya Bünyadov prospektində yerləşir (AZ1118). Bazar ertəsindən şənbəyə qədər 09:00–18:00 arası işləyirik. Gəlməzdən əvvəl WhatsApp-dan yazmağınız tövsiyə olunur.' },
   { q: 'Reklam büdcəsi paket qiymətinə daxildir?', a: 'Xeyr. Paket və target xidmətinin qiyməti bizim işimizin haqqıdır. Reklam büdcəsi ayrıca ödənilir və birbaşa reklam platformasına (Meta, TikTok, Google) gedir.' },
   { q: 'Paket götürmədən yalnız bir xidmət sifariş etmək olar?', a: 'Bəli. Məsələn, video çəkiliş saatı 50 AZN, sadə reels montajı 40 AZN, sadə post dizaynı 15 AZN-dir. Paketlər səhifəsindəki "Öz paketini yarat" bölməsində lazım olanları seçib cəmi görə bilərsiniz.' },
   { q: 'Pulsuz konsultasiya necə alınır?', a: 'WhatsApp-dan yazın və ya saytdakı "Sizə zəng edək" formasına adınızı və nömrənizi yazın. Səhifənizə baxıb sizə uyğun yol və paket təklif edirik, bunun üçün ödəniş yoxdur.' },

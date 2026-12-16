@@ -252,7 +252,7 @@ function aiDiscoveryPlugin() {
         inLanguage: 'az',
         areaServed: 'Bakı, Azərbaycan',
         telephone: '+994519784946',
-        address: 'Qara Qarayev 81, Nizami rayonu, Bakı, Azərbaycan',
+        address: 'Ziya Bünyadov prospekti, Bakı, AZ1118, Azərbaycan',
         llms: `${SITE_URL}/llms.txt`,
         lastModified,
       })

@@ -33,9 +33,9 @@ const ORGANIZATION_SCHEMA = {
   },
   address: {
     '@type': 'PostalAddress',
-    streetAddress: 'Qara Qarayev 81',
+    streetAddress: 'Ziya Bünyadov prospekti',
     addressLocality: 'Bakı',
-    addressRegion: 'Nizami rayonu',
+    postalCode: 'AZ1118',
     addressCountry: 'AZ',
   },
   hasMap: 'https://maps.google.com/maps?cid=7501108119738801142',
