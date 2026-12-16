@@ -11,6 +11,7 @@ const offers = {
   google: { to: '/xidmetlerimiz/google-ads-reklamlari', service: 'Google Ads reklamı', title: 'Google-da axtaranlara ilk siz görünün', text: 'Sahənizdə hansı sözlərlə reklam verməyin sərfəli olduğunu pulsuz deyək.' },
   reklam: { to: '/xidmetlerimiz/instagram-ve-facebook-reklamlari', service: 'target reklam', title: 'Reklamı sizin üçün biz idarə edək', text: 'Instagram və Facebook target reklamı: aylıq 200 AZN (reklam büdcəsi ayrıca).' },
   sayt: { to: '/xidmetlerimiz/veb-saytlarin-hazirlanmasi', service: 'veb sayt', title: 'Satış gətirən sayt hazırlayaq', text: 'Hazır sayt nümunələrinə baxın və ya ehtiyacınızı yazın, qiymətini deyək.' },
+  reels: { to: '/xidmetlerimiz/reels-ve-video-montaj', service: 'Reels çəkilişi və montajı', title: 'Reels videolarınızı biz çəkək və montaj edək', text: 'Montaj 40 AZN-dən. Ayda 10 Reels SMM paketlərində 650 AZN-dən.' },
   smm: { to: '/smm-xidmeti', service: 'SMM xidməti', title: 'Sosial media səhifələrinizi biz idarə edək', text: 'Kontent, reklam və satış strategiyası bir yerdə. SMM paketləri 650 AZN-dən.' },
   default: { to: '/paketler', service: 'marketinq xidmətləri', title: 'Biznesiniz üçün işləyən marketinq sistemi quraq', text: 'Səhifənizə pulsuz baxaq və sizə uyğun paketi deyək.' },
 };
@@ -21,6 +22,7 @@ export const offerForPost = (post) => {
   if (/tiktok/.test(hay)) return offers.tiktok;
   if (/youtube/.test(hay)) return offers.youtube;
   if (/google-ads|google ads/.test(hay)) return offers.google;
+  if (/reels/.test(post.slug || '')) return offers.reels;
   const cat = (post.category || '').toLowerCase();
   if (cat.includes('reklam')) return offers.reklam;
   if (cat.includes('veb') || cat.includes('sayt')) return offers.sayt;
