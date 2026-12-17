@@ -7,8 +7,9 @@ import { greetingAudio } from '../data/siteExtras';
 const HIDE_KEY = 'netra_mascot_hidden_until';
 const HIDE_DAYS = 7;
 const PLAYED_KEY = 'netra_mascot_played';
-// Brauzerlər səsə yalnız bu hadisələrdən sonra icazə verir
-const GESTURES = ['pointerdown', 'pointerup', 'touchend', 'keydown', 'click'];
+// Brauzerlər səsə yalnız bu hadisələrdən sonra icazə verir. pointerdown burada yoxdur:
+// iPhone Safari onda icazə vermir, uğursuz cəhd isə növbəti (touchend) cəhdini bloklayırdı.
+const GESTURES = ['touchend', 'click', 'mousedown', 'keydown'];
 
 const readStore = (store, key) => { try { return store.getItem(key); } catch { return null; } };
 const writeStore = (store, key, val) => { try { store.setItem(key, val); } catch { /* bağlıdır */ } };
@@ -71,6 +72,9 @@ const TalkingMascot = () => {
         done = true; writeStore(sessionStorage, PLAYED_KEY, '1'); remove();
         return;
       }
+      // Brauzer bu hadisəni toxunuş saymırsa (məs. sürüşdürmə), cəhd etmə və növbətini gözlə
+      const ua = typeof navigator !== 'undefined' ? navigator.userActivation : undefined;
+      if (ua && !ua.isActive) return;
       const a = getAudio();
       if (!a.paused) return;
       a.currentTime = 0;
