@@ -6,13 +6,17 @@ import { greetingAudio } from '../data/siteExtras';
 
 const HIDE_KEY = 'netra_mascot_hidden_until';
 const HIDE_DAYS = 7;
+const PLAYED_KEY = 'netra_mascot_played';
+// Brauzerlər səsə yalnız bu hadisələrdən sonra icazə verir
+const GESTURES = ['pointerdown', 'pointerup', 'touchend', 'keydown', 'click'];
 
 const readStore = (store, key) => { try { return store.getItem(key); } catch { return null; } };
 const writeStore = (store, key, val) => { try { store.setItem(key, val); } catch { /* bağlıdır */ } };
 
-// Danışan köməkçi (13 dekabr 2026-dan): səs özü çalmır, yalnız ziyarətçi düyməyə basanda oxuyur.
+// Danışan köməkçi (17 dekabr 2026-dan): səs ziyarətçinin səhifəyə ilk toxunuşunda (və ya ilk klik/düymə basışında)
+// bir dəfə oxuyur, hər ziyarətdə bir dəfə. "Səsi saxla" ilə dayandırılır.
 // Mobildə ekranı tutmasın deyə sol aşağıda kiçik dairəvi düymədir; kompüterdə kart kimi görünür.
-// Bağlansa, köməkçi 7 gün görünmür.
+// Bağlansa, köməkçi 7 gün görünmür və səs çalmır.
 const TalkingMascot = () => {
   const { pathname } = useLocation();
   const audioReady = useGreetingAvailable();
@@ -54,6 +58,32 @@ const TalkingMascot = () => {
 
   const hiddenHere = pathname.startsWith('/admin');
   const visible = open && audioReady && !hiddenHere;
+
+  // İlk toxunuşda bir dəfə səslənsin (hər ziyarətdə bir dəfə)
+  useEffect(() => {
+    if (!visible || readStore(sessionStorage, PLAYED_KEY)) return undefined;
+    let done = false;
+    const remove = () => GESTURES.forEach((ev) => document.removeEventListener(ev, onGesture, true));
+    function onGesture(e) {
+      if (done) return;
+      // Köməkçinin öz düymələri səsi özü idarə edir
+      if (e.target instanceof Element && e.target.closest('[data-cta="mascot"]')) {
+        done = true; writeStore(sessionStorage, PLAYED_KEY, '1'); remove();
+        return;
+      }
+      const a = getAudio();
+      if (!a.paused) return;
+      a.currentTime = 0;
+      a.play().then(() => {
+        done = true;
+        writeStore(sessionStorage, PLAYED_KEY, '1');
+        remove();
+      }).catch(() => { /* brauzer hələ icazə vermir, növbəti toxunuşda yenə cəhd */ });
+    }
+    GESTURES.forEach((ev) => document.addEventListener(ev, onGesture, { capture: true, passive: true }));
+    return remove;
+  }, [visible]);
+
   if (!visible) return null;
 
   const close = () => {
