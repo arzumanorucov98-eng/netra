@@ -1208,6 +1208,101 @@ Reels-ləri özünüz çəkməyə vaxtınız yoxdursa, Netra Marketing bu işi s
       { q: 'Reels-i reklama çevirmək olar?', a: 'Bəli. Yaxşı işləyən Reels-i target reklamla hədəf auditoriyaya göstərmək olar. Bu, yoxlanmamış videoya büdcə xərcləməkdən daha təhlükəsizdir.' },
     ],
   },
+  {
+    id: 'meta-business-suite-nedir',
+    slug: 'meta-business-suite-nedir',
+    title: 'Meta Business Suite nədir və necə istifadə olunur? Biznes üçün addım-addım bələdçi (2026)',
+    metaTitle: 'Meta Business Suite Nədir, Necə İstifadə Olunur? (2026)',
+    metaDescription: 'Meta Business Suite nədir, Facebook və Instagram-ı bir yerdən necə idarə edir? Qeydiyyat, paylaşım planlaması, mesajlar, statistika, reklam və işçi əlavə etmək.',
+    summary: 'Meta Business Suite-in nə olduğunu, Facebook səhifəsi və Instagram hesabını bir yerdən necə idarə etdiyini, necə qurulduğunu və biznesin ən çox işlətdiyi funksiyaları sadə dildə izah edirik.',
+    category: 'SMM',
+    tags: ['Meta Business Suite', 'Facebook', 'Instagram'],
+    date: '2026-12-21',
+    readTime: '8 dəq',
+    image: 'https://images.unsplash.com/photo-1611162616475-46b635cb6868?auto=format&fit=crop&w=800&q=80',
+    content: `Biznesin Facebook səhifəsi və Instagram hesabı varsa, onları ayrı-ayrı tətbiqlərdən idarə etmək vaxt aparır: paylaşım bir yerdə, mesajlar başqa yerdə, statistika üçüncü yerdə. Meta Business Suite bu işləri bir paneldə toplayır. Bu yazıda onun nə olduğunu, necə qurulduğunu və biznesin gündəlik işində ən çox hansı funksiyaların lazım olduğunu addım-addım izah edirik.
+
+## Meta Business Suite nədir?
+Meta Business Suite Meta-nın (Facebook, Instagram, Messenger və WhatsApp-ın sahibi olan şirkətin) bizneslər üçün pulsuz idarəetmə panelidir. Onunla Facebook səhifənizi və Instagram hesabınızı bir yerdən idarə edirsiniz: paylaşım hazırlayır və planlayırsınız, mesaj və şərhlərə cavab verirsiniz, statistikaya baxırsınız, reklam yaradırsınız və komandanıza giriş verirsiniz.
+
+Panelə kompüterdən **business.facebook.com** ünvanı ilə, telefondan isə "Meta Business Suite" tətbiqi ilə daxil olmaq olar. Əvvəlki adı "Facebook Business Suite" idi, ona görə köhnə təlimatlarda bu ad da keçir.
+
+## Meta Business Suite, Business Manager və Ads Manager: fərq nədir?
+Bu üç ad tez-tez qarışdırılır:
+- **Meta Business Suite:** gündəlik iş paneli. Paylaşım, mesaj, şərh, statistika və sadə reklamlar buradadır.
+- **Business Manager (indi "biznes portfeli"):** biznesin "sahiblik" hissəsi. Hansı səhifə, Instagram hesabı və reklam hesabının biznesə aid olduğu, kimin hansı icazə ilə işlədiyi burada idarə olunur. Bu bölmə indi Business Suite-in "Parametrlər" hissəsindədir.
+- **Ads Manager (Reklam meneceri):** reklamların tam imkanlarla qurulduğu ayrıca alət. Kampaniya məqsədi, auditoriya testləri və ətraflı nəticələr buradadır.
+
+Qısaca: Business Suite-də işləyirsiniz, biznes portfelində sahiblik və icazələri idarə edirsiniz, ciddi reklamı isə Ads Manager-də qurursunuz.
+
+## Meta Business Suite-ə necə qoşulmaq olar?
+1. **Facebook biznes səhifəsi yaradın.** Business Suite səhifə üzərindən işləyir. Səhifəniz varsa, bu addımı keçin.
+2. **business.facebook.com ünvanına daxil olun** və şəxsi Facebook hesabınızla giriş edin. Şəxsi hesab yalnız giriş üçündür, paylaşımlar səhifənin adından gedir.
+3. **Biznes portfeli yaradın.** Biznesin adını və iş e-poçtunu yazın. Bu, səhifə və hesabların sizin biznesə rəsmi bağlanmasıdır.
+4. **Instagram hesabını qoşun.** Parametrlərdə Instagram hesabını əlavə edin. Hesab peşəkar (biznes və ya yaradıcı) hesab olmalıdır. Adi hesabı Instagram tətbiqinin parametrlərindən bir neçə dəqiqəyə peşəkar hesaba keçirmək olar.
+5. **WhatsApp Business-i qoşun (istəyə görə).** Müştəriləriniz WhatsApp-a yazırsa, uyğun WhatsApp Business hesabını da qoşub mesajları eyni yerdə görə bilərsiniz.
+6. **Komandanı əlavə edin.** Parametrlərdə "İnsanlar" bölməsindən işçiləri və ya agentliyi əlavə edib hər birinə lazım olan icazəni verin.
+
+## Paylaşım hazırlamaq və planlamaq
+Business Suite-in ən çox istifadə olunan funksiyası paylaşımları əvvəlcədən hazırlamaqdır:
+- **Bir dəfə yazın, iki yerdə paylaşın:** eyni postu həm Facebook, həm Instagram üçün hazırlamaq, hər platforma üçün mətni ayrıca dəyişmək olar.
+- **Planlama:** postu indi paylaşmaq əvəzinə gələcək gün və saata planlayırsınız. Həftənin kontentini bir gündə hazırlayıb sonra rahat işləmək mümkündür.
+- **Planlayıcı (Planner):** təqvim görünüşündə hansı gün nə paylaşılacağını görürsünüz. Boş qalan günlər dərhal gözə dəyir.
+- **Stories və Reels:** hekayələri və qısa videoları da buradan paylaşmaq olar. Hansı formatın planlana bildiyi hesabdan asılı olaraq dəyişə bilər, ona görə paneldə yoxlayın.
+
+Paylaşım saatını ümumi məsləhətlərdən yox, statistikadan seçin: izləyicilərinizin ən aktiv olduğu saatlar "Statistika" bölməsində görünür.
+
+## Mesajlar və şərhlər: hamısı bir yerdə
+"Gələnlər qutusu" (Inbox) Business Suite-in satış üçün ən vacib hissəsidir. Burada Messenger, Instagram Direct və qoşulubsa WhatsApp mesajları, eləcə də Facebook və Instagram postlarındakı şərhlər bir siyahıda görünür. Bunun faydası sadədir: heç bir müştəri yazısı itmir.
+
+Faydalı funksiyalar:
+- **Avtomatik cavablar:** ilk mesaja ani salam, iş saatından kənar cavab və tez-tez verilən suallara (qiymət, ünvan, iş saatı) hazır cavablar qurmaq olar.
+- **Hazır cavab şablonları:** eyni suala hər dəfə yenidən yazmamaq üçün.
+- **Etiketlər:** müraciətləri "yeni müştəri", "sifariş verdi", "cavab gözləyir" kimi qruplara ayırmaq.
+- **Tapşırıq bölgüsü:** komandada mesajları kimin cavablandıracağını təyin etmək.
+
+Unutmayın: avtomatik cavab yalnız ilk addımdır. Satış insanın tez və diqqətli cavabından asılıdır. WhatsApp-ın biznes üçün imkanlarını [WhatsApp Business ilə müştəri xidmətlərini avtomatlaşdırmaq](/blog/whatsapp-business-ile-musteri-xidmetlerini-avtomatlasdirmaq) yazısında ayrıca izah etmişik.
+
+## Statistika: nə işləyir, nə işləmir?
+"Statistika" (Insights) bölməsində Facebook və Instagram nəticələrini bir yerdə görürsünüz:
+- **Çatma (reach):** paylaşımlarınız neçə nəfərə göstərilib.
+- **Qarşılıqlı əlaqə:** bəyənmə, şərh, paylaşma və saxlama.
+- **Auditoriya:** izləyicilərin yaşı, cinsi, şəhəri və aktiv olduğu saatlar.
+- **Kontent müqayisəsi:** hansı post, Reels və ya story daha yaxşı nəticə verib.
+
+Ən faydalı vərdiş ayda bir dəfə ən yaxşı və ən zəif 3 paylaşıma baxmaqdır: yaxşı işləyən mövzu və formatları artırın, işləməyənləri dəyişin.
+
+## Reklam: "Gücləndir" düyməsi və Ads Manager
+Business Suite-dən postu "Gücləndir" (Boost) düyməsi ilə tez reklama çevirmək olar. Bu, sadə məqsədlər üçün rahatdır, amma kampaniya məqsədi, auditoriya testi və ölçmə imkanları məhduddur. Müraciət və satış hədəfləyən reklamlar üçün Ads Manager daha doğru seçimdir. Addımları [Instagram reklamı necə verilir](/blog/instagram-reklami-nece-verilir-tam-beledci) yazısında, auditoriya seçimini isə [targeting nədir](/blog/targeting-nedir) yazısında izah etmişik.
+
+## İşçi və ya agentliyə giriş necə verilir?
+Səhifəyə giriş vermək üçün parolunuzu heç kimə verməyin. Bunun düzgün yolu biznes portfelinə adam əlavə etməkdir:
+1. Business Suite-də **Parametrlər → İnsanlar** bölməsini açın.
+2. **Əlavə et** düyməsini basıb işçinin e-poçtunu yazın.
+3. Ona lazım olan hissəni seçin (məsələn, yalnız səhifə və Instagram hesabı) və icazə səviyyəsini təyin edin: tam nəzarət yalnız sahibkarda, qalanlarda isə yalnız lazım olan qismən giriş olsun.
+
+Agentliklə işləyəndə də eyni qayda keçərlidir: səhifə, Instagram hesabı və reklam hesabı biznesin öz portfelində qalır, agentlik isə icazə ilə işləyir. Əməkdaşlıq bitəndə girişi bir kliklə silirsiniz, hesablar və bütün tarixçə sizdə qalır.
+
+## Ən çox edilən səhvlər
+- **Səhifəni şəxsi hesabla idarə edib portfel yaratmamaq:** hesabı idarə edən işçi gedəndə səhifəyə giriş də itə bilər.
+- **Parol paylaşmaq:** həm təhlükəsizlik riski, həm də hesabın bloklanma səbəbidir.
+- **Instagram-ı peşəkar hesaba keçirməmək:** belə olanda hesab Business Suite-ə qoşulmur, statistika da görünmür.
+- **Mesajlara gec cavab vermək:** reklam və kontent müştərini gətirir, amma gec cavab onu rəqibə göndərir.
+- **Statistikaya heç baxmamaq:** nəyin işlədiyini bilmədən eyni səhvlər təkrarlanır.
+
+## Nəticə
+Meta Business Suite Facebook və Instagram-da işləyən hər biznes üçün pulsuz və vacib alətdir. Düzgün qurulanda paylaşımlar planla gedir, müştəri mesajları itmir, nəyin işlədiyini rəqəmlərlə görürsünüz. Başlamaq üçün bu həftə üç işi görün: biznes portfeli yaradın, Instagram-ı qoşun və tez-tez verilən suallara avtomatik cavab qurun.
+
+Bu işlərə vaxtınız yoxdursa, Netra Marketing səhifələrinizi sizin üçün qurur və idarə edir: Business Suite-in düzgün qurulması, kontent planı, paylaşımlar və reklam. Ətraflı məlumat [SMM xidməti](/smm-xidmeti) səhifəsindədir, paketlər isə [650 AZN-dən](/paketler) başlayır.`,
+    faq: [
+      { q: 'Meta Business Suite pulludur?', a: 'Xeyr, Meta Business Suite pulsuzdur. Yalnız reklam versəniz, reklam büdcəsini ayrıca ödəyirsiniz.' },
+      { q: 'Meta Business Suite-ə necə daxil olmaq olar?', a: 'Kompüterdən business.facebook.com ünvanına daxil olub Facebook hesabınızla giriş edirsiniz. Telefonda isə "Meta Business Suite" tətbiqindən istifadə edə bilərsiniz.' },
+      { q: 'Instagram hesabı niyə Business Suite-ə qoşulmur?', a: 'Ən çox rast gəlinən səbəb hesabın adi (şəxsi) hesab olmasıdır. Instagram parametrlərindən hesabı peşəkar (biznes və ya yaradıcı) hesaba keçirin, sonra yenidən qoşun.' },
+      { q: 'Business Suite ilə Business Manager eyni şeydir?', a: 'Tam yox. Business Suite gündəlik iş panelidir (paylaşım, mesaj, statistika). Business Manager isə indi "biznes portfeli" adlanır və səhifə, hesab və işçi icazələrinin idarə olunduğu hissədir. Bu hissə Business Suite-in parametrlərindədir.' },
+      { q: 'Business Suite-dən reklam vermək olar?', a: 'Bəli, postu "Gücləndir" düyməsi ilə reklama çevirmək olar. Amma müraciət və satış məqsədli ciddi reklamlar üçün Ads Manager-dən istifadə etmək daha yaxşı nəticə verir.' },
+      { q: 'Agentliyə səhifəyə necə giriş vermək olar?', a: 'Parol verməyin. Business Suite-də Parametrlər → İnsanlar bölməsindən agentliyi əlavə edib yalnız lazım olan səhifə və hesablara icazə verin. Əməkdaşlıq bitəndə girişi silmək kifayətdir.' },
+    ],
+  },
 ];
 
 const slugify = (title = '') =>
