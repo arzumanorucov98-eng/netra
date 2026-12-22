@@ -9,6 +9,28 @@ export const CASES_DATE = '11 dekabr 2026';
 
 export const caseStudies = [
   {
+    slug: 'madamia',
+    date: '2026-12-22', // bu keysin öz dateModified/lastmod tarixi
+    metaTitle: 'Madamia kosmetika: Instagram SMM işi | Netra Marketing',
+    name: 'Madamia — Kosmetika',
+    instagram: 'madamia.cosmetika',
+    industry: 'Kosmetika mağazası',
+    logo: '/partners/madamia.jpg',
+    title: 'Madamia: kosmetika mağazası üçün vahid brend üslubunda Instagram səhifəsi',
+    metaDescription: 'Madamia kosmetika mağazası üçün Instagram idarəçiliyi: 9 postluq grid kampaniyası, məhsul post seriyası, interaktiv postlar və bordo-çəhrayı brend üslubu.',
+    services: ['SMM idarəçiliyi', 'Post dizaynı', 'Brend üslubu', 'Kampaniya dizaynı'],
+    about: 'Madamia Bakıda saç və bədən baxımı məhsulları satan kosmetika mağazasıdır: xaricdən seçilmiş şampun, kondisioner və duş gelləri təklif edir. Bakı və bölgələrə çatdırılma var, sifarişlər Instagram Direct-dən qəbul olunur.',
+    challenge: 'Kosmetika alıcısı məhsulu əlinə almadan seçir, ona görə səhifə ilk baxışdan keyfiyyət hissi verməli, hər məhsulun nəyə yaradığını aydın göstərməli və sifariş yolunu sadə etməli idi.',
+    whatWeDid: [
+      'Loqonun bordo və çəhrayı rənglərinə uyğun vahid vizual üslub və məhsul post şablonları.',
+      'Profildə bir-birinə bağlanan 9 postluq grid kampaniyası: "Keyfiyyətindən 100% əmin olduğumuz, özümüz istifadə edib razı qaldığımız məhsullardır".',
+      'Məhsulun faydasını başlıqda deyən post seriyası: "Jenşenli şampun — yumşaq və parlaq saç üçün", "Limonlu pilinq — kobud dərini hamarlayan duş geli", "Qızılı parıltı — kollagenli duş geli", "Duş skrabı", "Arqan yağı".',
+      'İzləyicini cavab verməyə çəkən interaktiv postlar: "Beş ətir. Hansı səninkidir?".',
+      'Story bölmələri: Baxım məhsulları, Bədənə qulluq, Çatdırılma, Sabunlar.',
+    ],
+    resultText: 'Səhifə vahid brend üslubunda qurulub: profilə girən izləyici ilk baxışdan mağazanın keyfiyyət vədini, hər məhsulun nəyə yaradığını və sifarişin Direct-dən verildiyini görür.',
+  },
+  {
     slug: 'lumi',
     // Google nəticəsində kəsilməsin deyə qısa <title> (≤60 simvol)
     metaTitle: 'LUMI uşaq geyimləri: Instagram SMM işi | Netra Marketing',

@@ -13,10 +13,12 @@ const links = [
   { match: ['lumi'], url: IG('lumi.azerbaycan') },
   { match: ['çiçək', 'cicek'], url: IG('temizlik.xidmeti.cicek') },
   { match: ['xəzər', 'xezer'], url: IG('xezer.stone') },
+  { match: ['madamia', 'mada mia'], url: IG('madamia.cosmetika') },
   { match: ['könül', 'konul', 'nəcəfli', 'necefli'], url: IG('drkonulnecefli') },
 ];
 
 const lumi = { name: 'LUMI', logo: '/partners/lumi.jpg', category: 'Uşaq Geyimləri' };
+const madamia = { name: 'Madamia', logo: '/partners/madamia.jpg', category: 'Kosmetika' };
 
 const linkFor = (name = '') => {
   // 'az' lokalı I → ı edir (LUMI → lumı), ona görə hər iki variant yoxlanılır
@@ -24,10 +26,11 @@ const linkFor = (name = '') => {
   return links.find((l) => l.match.some((m) => n.includes(m)))?.url;
 };
 
-/** Partnyorlara Instagram linkini əlavə edir və LUMI-ni siyahıya qoşur */
+/** Partnyorlara Instagram linkini əlavə edir; LUMI və Madamia Firestore-da yoxdursa, siyahıya qoşur */
 export const enrichPartners = (list = []) => {
   const withLumi = list.some((p) => /lumi/i.test(p.name || '')) ? list : [...list, lumi];
-  return withLumi.map((p) => {
+  const withExtra = withLumi.some((p) => /mada\s?mia/i.test(p.name || '')) ? withLumi : [...withLumi, madamia];
+  return withExtra.map((p) => {
     const url = linkFor(p.name);
     return url ? { ...p, instagram: url } : p;
   });

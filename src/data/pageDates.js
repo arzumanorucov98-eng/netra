@@ -3,13 +3,13 @@
  * Səhifənin məzmununu dəyişəndə burada tarixi yenilə — build tarixi qoyma.
  */
 export const pageDates = {
-  '/': '2026-12-16',
+  '/': '2026-12-22',
   '/haqqimizda': '2026-12-12',
   '/xidmetlerimiz': '2026-12-16',
   '/paketler': '2026-12-12',
   '/kataloq': '2026-12-12',
   '/smm-xidmeti': '2026-12-11',
-  '/real-is-numuneleri': '2026-12-12',
+  '/real-is-numuneleri': '2026-12-22',
   '/arzuman-orucov': '2026-12-16',
   '/elaqe': '2026-12-16',
   '/faq': '2026-12-16',
