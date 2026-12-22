@@ -1135,7 +1135,7 @@ Reels Instagram-ın qısa, şaquli (9:16) video formatıdır. Videonu musiqi, al
 İdeya tapmaq çətin görünür, amma əslində hər biznesin hər gün çəkiləsi bir hekayəsi var:
 - **Geyim və ayaqqabı mağazası:** yeni gələn məhsullar, ölçü seçimi üzrə məsləhət, bir məhsuldan üç fərqli kombin. Nümunə: [LUMI](/real-is-numuneleri/lumi) uşaq geyim mağazası.
 - **Təmizlik xidməti:** "əvvəl və sonra", iş prosesi, ləkənin necə çıxarıldığı. Nümunələr: [Cleaning Express Service](/real-is-numuneleri/cleaning-express), [Lux Cleaner](/real-is-numuneleri/lux-cleaner).
-- **Tikinti və istehsal:** obyektdə iş prosesi, materialın keyfiyyəti, hazır işin görüntüsü. Nümunələr: [Tərlanoğlu İnşaat](/real-is-numuneleri/terlanoglu-insaat), [Xəzər Stone](/real-is-numuneleri/xezer-stone).
+- **Tikinti və istehsal:** obyektdə iş prosesi, materialın keyfiyyəti, hazır işin görüntüsü. Nümunə: [Xəzər Stone](/real-is-numuneleri/xezer-stone).
 - **Restoran və kafe:** yeməyin hazırlanması, gün ərzində məkan, aşpazın tövsiyəsi.
 - **Klinika və mütəxəssislər:** müştərilərin ən çox verdiyi suallara 30 saniyəlik cavablar.
 
