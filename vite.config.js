@@ -292,6 +292,8 @@ function blogRoutesByCategory() {
 function lastmodFor(route, routes) {
   if (lastModByRoute[route] && !route.startsWith('/xidmetlerimiz/')) return lastModByRoute[route].slice(0, 10)
   if (pageDates[route]) return pageDates[route]
+  const caseDate = caseStudies.find((c) => route === '/real-is-numuneleri/' + c.slug)?.date
+  if (caseDate) return caseDate
   if (route.startsWith('/real-is-numuneleri')) return pageDates['/real-is-numuneleri']
   if (route.startsWith('/xidmetlerimiz/')) {
     // Xidmət səhifəsi = Firestore mətni + kodda olan SEO mətni (serviceSeo.js)

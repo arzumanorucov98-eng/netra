@@ -65,7 +65,7 @@ const CaseStudy = () => {
           url,
           image: [`${SITE}${card}`, ...caseImages(c.slug).map((i) => `${SITE}${i}`)],
           inLanguage: 'az',
-          dateModified: pageDates.caseStudy,
+          dateModified: c.date || pageDates.caseStudy,
           about: { '@type': 'Organization', name: c.name },
           author: { '@id': `${SITE}/#organization`, '@type': 'Organization', name: 'Netra Marketing', url: SITE },
           publisher: { '@id': `${SITE}/#organization`, '@type': 'Organization', name: 'Netra Marketing' },
@@ -89,7 +89,7 @@ const CaseStudy = () => {
             <h1 className="mt-4 text-3xl md:text-5xl font-extrabold leading-tight">
               <span className="text-white">{titleA}:</span> <span className="metal-text">{titleB}</span>
             </h1>
-            <p className="mt-3 text-sm text-slate-400">Son yenilənmə: <time dateTime={pageDates.caseStudy}>{formatAzDate(pageDates.caseStudy)}</time></p>
+            <p className="mt-3 text-sm text-slate-400">Son yenilənmə: <time dateTime={c.date || pageDates.caseStudy}>{formatAzDate(c.date || pageDates.caseStudy)}</time></p>
 
             <img
               src={webp(card)}
