@@ -135,27 +135,6 @@ export const caseStudies = [
     resultText: 'Qiymət haqqında açıq danışan videolar səhifədə ən yüksək marağı yaradan kontentə çevrilib. Vahid premium üslub isə şirkəti yüksək seqmentdə təqdim edir.',
   },
   {
-    slug: 'terlanoglu-insaat',
-    metaTitle: 'Tərlanoğlu İnşaat: tikinti bürosu SMM işi | Netra Marketing',
-    name: 'Tərlanoğlu İnşaat',
-    instagram: null,
-    industry: 'Memarlıq və tikinti',
-    logo: '/partners/kerimterlanoglu.jpg',
-    title: 'Tərlanoğlu İnşaat: memarlıq və tikinti bürosu üçün SMM',
-    metaDescription: 'Tərlanoğlu İnşaat üçün Instagram idarəçiliyi: layihə təqdimatları, interyer dizaynı nümunələri, təmir xərclərini izah edən videolar.',
-    services: ['SMM idarəçiliyi', 'Reels və video', 'Post dizaynı'],
-    about: 'Tərlanoğlu İnşaat memarlıq (eskiz, işçi və mühəndis layihələri), interyer, eksteryer və landşaft dizaynı, tikinti-təmir, müəllif nəzarəti və mebel istehsalı ilə məşğul olan inşaat şirkətidir.',
-    challenge: 'Memarlıq və tikinti xidməti mürəkkəbdir: müştəriyə həm böyük layihələrin həcmini, həm də onun öz evinə uyğun qiyməti göstərmək lazımdır.',
-    whatWeDid: [
-      'Layihə təqdimatları: "500 m² layihəmiz", "Açar təhvil villa", "Ticarət mərkəzi layihəsi", "Böyük ticarət mərkəzinin layihəsi".',
-      'Xərcləri izah edən məlumatlandırıcı videolar: "280 AZN-ə material daxil təmir mümkündürmü?", "100 m² mənzilin işçilik təmir xərclərini hesablayaq".',
-      'Paket təklifləri: "Ekonom paketimiz — 550 AZN".',
-      'İnteryer dizayn nümunələri: neoklassik yataq otağı, qız uşağı üçün yataq otağı; əvvəl-sonra layihələr.',
-      'Sahəni tənqidi gözlə izah edən mövzular: "Təmir şirkətlərinin ən böyük oyunu".',
-    ],
-    resultText: 'Böyük layihələr və təmir xərclərini izah edən videolar sayəsində səhifə əsasən hələ izləyici olmayan yeni insanlara çatır və şirkəti sahənin bilicisi kimi təqdim edir.',
-  },
-  {
     slug: 'arv-doors',
     metaTitle: 'ARV Doors: avtomatik qapı şirkəti SMM işi | Netra Marketing',
     name: 'ARV Doors',
@@ -223,6 +202,6 @@ export const getCaseBySlug = (slug) => caseStudies.find((c) => c.slug === slug);
 export const IMG_V = '?v=20261212';
 export const caseCard = (slug) => `/is-numuneleri/${slug}-card.jpg${IMG_V}`;
 export const caseImages = (slug) => {
-  const counts = { 'arv-doors': 3, 'terlanoglu-insaat': 3, mehecceraz: 3, lumi: 3 };
+  const counts = { 'arv-doors': 3, mehecceraz: 3, lumi: 3 };
   return Array.from({ length: counts[slug] || 2 }, (_, i) => `/is-numuneleri/${slug}-${i + 1}.jpg${IMG_V}`);
 };

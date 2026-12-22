@@ -404,7 +404,7 @@ Bir saatlıq çəkilişdən maksimum fayda almaq üçün əvvəlcədən hansı v
 Telefonla çəkilmiş xam videolar, varsa loqo və brend rəngləri, videonun mesajı (nə satırıq, nəyi göstəririk). Ssenari yoxdursa, xam materiala baxıb ən güclü hissələri özümüz seçirik.
 
 ## İşlərimizdən
-Reels montajı demək olar ki, bütün SMM layihələrimizin əsas hissəsidir. Nümunələr: [Cleaning Express Service](/real-is-numuneleri/cleaning-express), [Lux Cleaner](/real-is-numuneleri/lux-cleaner) və [Tərlanoğlu İnşaat](/real-is-numuneleri/terlanoglu-insaat).
+Reels montajı demək olar ki, bütün SMM layihələrimizin əsas hissəsidir. Nümunələr: [Cleaning Express Service](/real-is-numuneleri/cleaning-express) və [Lux Cleaner](/real-is-numuneleri/lux-cleaner).
 
 ## Faydalı yazılar
 - [Instagram Reels necə çəkilir: biznes üçün bələdçi](/blog/instagram-reels-nece-cekilir)

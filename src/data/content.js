@@ -327,12 +327,6 @@ export const partners = [
     instagram: "#"
   },
   {
-    name: "Kərim Tərlanoğlu",
-    logo: "/partners/kerimterlanoglu.jpg",
-    category: "Layihə və Tikinti Bürosu",
-    instagram: "#"
-  },
-  {
     name: "Cleaning Express Service",
     logo: "/partners/cleaningexpress.jpg",
     category: "Təmizlik Xidməti",

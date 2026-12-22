@@ -75,6 +75,11 @@
     ],
     "redirects": [
       {
+        "source": "/real-is-numuneleri/terlanoglu-insaat",
+        "destination": "/real-is-numuneleri",
+        "type": 301
+      },
+      {
         "source": "/about",
         "destination": "/haqqimizda",
         "type": 301
