@@ -1,46 +1,56 @@
-import { useState } from 'react';
 import { motion } from 'framer-motion';
 import { Check, Info } from 'lucide-react';
 import { waLink } from '../utils/wa';
 import PackageAudio from './PackageAudio';
-import { fmt, planLabel } from '../data/smmPackages';
+import { fmt, planLabel, DEFAULT_MONTHS } from '../data/smmPackages';
 
 // SMM paketi üçün WhatsApp mətni: seçilmiş müddət və qiymətlə
 export const packageMessage = (pkg, plan) => (plan
   ? `Salam, "${pkg.name}" SMM paketi (${planLabel(plan.months)}, ${fmt(plan.perMonth)} AZN/ay) barədə məlumat almaq istəyirəm`
   : `Salam, "${pkg.name}" barədə məlumat almaq istəyirəm`);
 
-// 1 / 3 / 6 aylıq seçimi və qiymət
-export const PlanPicker = ({ pkg, months, setMonths, dark = true }) => {
+// 1 / 3 / 6 aylıq seçimi və qiymət (yalnız "Ətraflı"-nın sonunda göstərilir)
+export const PlanPicker = ({ pkg, months, setMonths }) => {
   const plan = pkg.plans.find((p) => p.months === months) || pkg.plans[0];
+  const monthly = pkg.plans[0];
   return (
     <div>
-      <div role="radiogroup" aria-label={`${pkg.name}: müddət`} className={`grid grid-cols-3 gap-1 rounded-full p-1 ${dark ? 'bg-white/15' : 'bg-gray-100'}`}>
+      <div role="radiogroup" aria-label={`${pkg.name}: müddət`} className="grid grid-cols-3 gap-2">
         {pkg.plans.map((p) => {
           const on = p.months === plan.months;
           return (
             <button key={p.months} type="button" role="radio" aria-checked={on} onClick={(e) => { e.stopPropagation(); setMonths(p.months); }}
-              className={`rounded-full py-1.5 text-xs sm:text-sm font-bold transition-colors ${on ? (dark ? 'bg-white text-primary' : 'bg-primary text-white') : (dark ? 'text-white hover:bg-white/10' : 'text-gray-700 hover:bg-gray-200')}`}>
-              {p.months} ay{p.discount ? <span className="block text-[10px] font-semibold opacity-80 leading-none">−{p.discount}%</span> : <span className="block text-[10px] leading-none opacity-0">.</span>}
+              className={`relative rounded-xl border-2 px-2 pt-4 pb-2 text-center transition-colors ${on ? 'border-primary bg-primary text-white' : 'border-gray-200 bg-white text-gray-800 hover:border-primary/50'}`}>
+              {p.recommended && (
+                <span className={`absolute -top-2.5 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-full px-2 py-0.5 text-[10px] font-extrabold uppercase tracking-wide ${on ? 'bg-white text-primary' : 'bg-green-600 text-white'}`}>Tövsiyə olunur</span>
+              )}
+              <span className="block font-bold">{p.months} ay</span>
+              <span className="block text-sm font-extrabold">{fmt(p.perMonth)} AZN<span className="font-medium opacity-80">/ay</span></span>
+              <span className="block text-[11px] opacity-80">{p.discount ? `−${p.discount}%` : 'Endirimsiz'}</span>
             </button>
           );
         })}
       </div>
-      <div className={`mt-4 text-3xl font-extrabold ${dark ? 'text-white' : 'text-primary'}`}>
-        {fmt(plan.perMonth)} AZN <span className="text-base font-semibold opacity-80">/ ay</span>
+      <div className="mt-4 rounded-xl bg-blue-50 border border-blue-100 p-4 text-left">
+        <p className="text-2xl font-extrabold text-primary">{fmt(plan.perMonth)} AZN <span className="text-base font-semibold text-gray-600">/ ay</span></p>
+        <p className="text-sm text-gray-700 mt-1">
+          {plan.months === 1 ? 'Hər ay ayrıca ödənilir.' : `${plan.months} ay üçün cəmi ${fmt(plan.total)} AZN.`}
+          {pkg.planNotes?.[plan.months] ? ` ${pkg.planNotes[plan.months]}.` : ''}
+        </p>
+        {plan.saving > 0 ? (
+          <p className="text-sm font-semibold text-green-700 mt-1">
+            Aylıq ödənişlə müqayisədə ayda {fmt(plan.savingPerMonth)} AZN, cəmi {fmt(plan.saving)} AZN qənaət ({plan.months} × {fmt(monthly.perMonth)} AZN = {fmt(monthly.perMonth * plan.months)} AZN əvəzinə).
+          </p>
+        ) : (
+          <p className="text-sm text-gray-600 mt-1">3 aylıq planda ayda {fmt(pkg.plans[1].savingPerMonth)} AZN, 6 aylıq planda ayda {fmt(pkg.plans[2].savingPerMonth)} AZN qənaət edirsiniz.</p>
+        )}
       </div>
-      <p className={`text-sm mt-1 min-h-[1.25rem] ${dark ? 'text-white/85' : 'text-gray-600'}`}>
-        {plan.months === 1 ? 'Aylıq ödəniş' : `${plan.months} ay üçün cəmi ${fmt(plan.total)} AZN`}
-        {pkg.planNotes?.[plan.months] ? ` · ${pkg.planNotes[plan.months]}` : ''}
-      </p>
     </div>
   );
 };
 
 const PackageCard = ({ pkg, index, onSelect }) => {
   const isPremium = pkg.highlight;
-  const [months, setMonths] = useState(1);
-  const plan = pkg.plans?.find((p) => p.months === months);
   const shown = pkg.plans ? pkg.features : pkg.features.slice(0, 4);
 
   return (
@@ -61,11 +71,7 @@ const PackageCard = ({ pkg, index, onSelect }) => {
 
       <div className="text-center mb-8">
         <h3 className="text-2xl font-bold mb-2 text-white">{pkg.name}</h3>
-        {pkg.plans ? (
-          <div className="mb-4"><PlanPicker pkg={pkg} months={months} setMonths={setMonths} /></div>
-        ) : (
-          <div className="text-3xl font-extrabold text-white mb-4">{pkg.price}</div>
-        )}
+        {!pkg.plans && <div className="text-3xl font-extrabold text-white mb-4">{pkg.price}</div>}
         <p className="text-white opacity-90 text-sm min-h-[2.5rem] leading-relaxed">{pkg.description}</p>
         {pkg.audio && (
           <PackageAudio src={pkg.audio} text={pkg.audioText} name={pkg.name}
@@ -87,18 +93,18 @@ const PackageCard = ({ pkg, index, onSelect }) => {
             </li>
           )}
         </ul>
-        {pkg.plans && <p className="text-xs text-white/75 -mt-4 mb-6">Reklam büdcəsi ayrıca ödənilir.</p>}
+        {pkg.plans && <p className="text-sm text-white/85 -mt-4 mb-6">Qiymət və 3, 6 aylıq endirimlər <button type="button" onClick={() => onSelect(DEFAULT_MONTHS)} className="underline font-semibold">Ətraflı</button> bölməsindədir.</p>}
       </div>
 
       <div className="mt-auto flex flex-col gap-3">
         <button 
-          onClick={() => onSelect(months)}
+          onClick={() => onSelect(pkg.plans ? DEFAULT_MONTHS : 1)}
           className="w-full py-3 rounded-xl font-bold transition-colors bg-white text-primary hover:bg-gray-100 shadow-md hover:shadow-lg"
         >
           Ətraflı Bax
         </button>
         <a 
-          href={waLink(packageMessage(pkg, plan))} 
+          href={waLink(packageMessage(pkg))} 
           data-cta="package_card"
           target="_blank" 
           rel="noopener noreferrer"

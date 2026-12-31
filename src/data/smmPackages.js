@@ -5,11 +5,15 @@
  * Qiymət dəyişəndə: CLAUDE.md-dəki siyahıdakı faylları da yenilə və pageDates-də '/paketler' tarixini dəyiş.
  */
 
+// saving = ayda ödəməyə (1 aylıq qiymətə) görə qənaət
 const plans = (one, three, six) => [
-  { months: 1, perMonth: one, total: one, discount: 0 },
-  { months: 3, perMonth: three, total: three * 3, discount: 10 },
-  { months: 6, perMonth: six, total: six * 6, discount: 15 },
+  { months: 1, perMonth: one, total: one, discount: 0, saving: 0, savingPerMonth: 0 },
+  { months: 3, perMonth: three, total: three * 3, discount: 10, saving: (one - three) * 3, savingPerMonth: one - three, recommended: true },
+  { months: 6, perMonth: six, total: six * 6, discount: 15, saving: (one - six) * 6, savingPerMonth: one - six },
 ];
+
+// Kart və "Ətraflı"-da əvvəlcədən seçilən müddət (3 aylıq tövsiyə olunur)
+export const DEFAULT_MONTHS = 3;
 
 export const smmPackages = [
   {

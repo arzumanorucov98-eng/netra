@@ -10,7 +10,7 @@ import { Helmet } from 'react-helmet-async';
 import { packagesIntro, packagesComparison, packagesWhoFor, packagesFaq } from '../data/packagesGuide';
 
 import { packagesData as firestoreFallback } from '../data/content';
-import { mergePackages } from '../data/smmPackages';
+import { mergePackages, DEFAULT_MONTHS } from '../data/smmPackages';
 
 const staticPackages = mergePackages(firestoreFallback);
 import PackageBuilder from '../components/PackageBuilder';
@@ -198,11 +198,11 @@ const Packages = ({ asSection = false }) => {
               key={pkg.id}
               pkg={pkg}
               index={index}
-              onSelect={(months) => setSelectedPackage({ pkg, months: typeof months === 'number' ? months : 1 })}
+              onSelect={(months) => setSelectedPackage({ pkg, months: typeof months === 'number' ? months : DEFAULT_MONTHS })}
             />
           ))}
         </div>
-        <p className="text-center text-sm text-gray-500 mt-6">3 aylıq planda 10%, 6 aylıq planda 15% endirim. Reklam büdcəsi bütün paketlərdə ayrıca ödənilir.</p>
+        <p className="text-center text-sm text-gray-500 mt-6">Qiymətlər hər paketin Ətraflı Bax bölməsindədir: 3 aylıq planda 10%, 6 aylıq planda 15% endirim, 3 aylıq plan tövsiyə olunur. Reklam büdcəsi ayrıca ödənilir.</p>
 
         {packagesData.some((p) => !p.smm) && (
           <>
@@ -213,7 +213,7 @@ const Packages = ({ asSection = false }) => {
                   key={pkg.id}
                   pkg={pkg}
                   index={index}
-                  onSelect={(months) => setSelectedPackage({ pkg, months: typeof months === 'number' ? months : 1 })}
+                  onSelect={(months) => setSelectedPackage({ pkg, months: typeof months === 'number' ? months : DEFAULT_MONTHS })}
                 />
               ))}
             </div>
