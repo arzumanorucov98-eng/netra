@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { Volume2, Square } from 'lucide-react';
 import { greetingAudio } from '../data/siteExtras';
+import { playExclusive } from '../utils/audioBus';
 
 // Səs faylı serverdə varsa true olur (fayl hələ yüklənməyibsə, düymə görünmür)
 export const useGreetingAvailable = () => {
@@ -30,6 +31,7 @@ const GreetingAudio = ({ label = 'Səsli salamı dinlə', className = '', onPlay
     if (!audioRef.current) {
       audioRef.current = new Audio(greetingAudio.src);
       audioRef.current.onended = () => { setPlaying(false); onStop?.(); };
+      audioRef.current.onpause = () => setPlaying(false);
     }
     const a = audioRef.current;
     if (playing) {
@@ -38,7 +40,7 @@ const GreetingAudio = ({ label = 'Səsli salamı dinlə', className = '', onPlay
       setPlaying(false);
       onStop?.();
     } else {
-      a.play().then(() => { setPlaying(true); onPlay?.(); }).catch(() => setPlaying(false));
+      playExclusive(a).then(() => { setPlaying(true); onPlay?.(); }).catch(() => setPlaying(false));
     }
   };
 

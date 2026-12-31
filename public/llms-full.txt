@@ -74,43 +74,56 @@ Biznesinizi sosial mediada peşəkar şəkildə təqdim etmək üçün bütün s
 - A/B testləri və gündəlik optimizasiya
 - Aylıq ətraflı performans hesabatı
 
-### Start Paketi — 650 AZN / Ay
-Sosial mediada aktivliyə başlamaq üçün ideal paket.
-- Həftədə 1 dəfə video çəkiliş
-- Aylıq 10 story paylaşımı
-- Aylıq 10 reels video
-- Target reklam xidməti
-- TikTok, Instagram və Facebook səhifələrinin idarə olunması
+### Görün (SMM paketi) — 1 100 AZN / Ay
+Sosial mediada mütəmadi görünməyə başlamaq istəyən bizneslər üçün.
+- Qiymət: 1 ay 1 100 AZN; 3 ay 989 AZN/ay (cəmi 2 967 AZN, −10%); 6 ay 939 AZN/ay (cəmi 5 634 AZN, −15%)
+- Instagram və TikTok səhifələrinin idarə olunması
+- Ayda 12 video
+- Ayda 10 qrafik dizayn
+- Ayda 15 story
+- Aylıq kontent plan
 
-### Standart Paket — 850 AZN / Ay
-Daha çox məzmun və dizayn ilə biznesinizi böyüdün.
-- Həftədə 1 dəfə video çəkiliş
-- Həftədə 2 post dizaynı
-- Aylıq 15 reels video
-- Aylıq 15 story paylaşımı
-- Target reklam xidməti
-- 1 AI video hazırlanması
-- TikTok, Instagram və Facebook səhifələrinin idarə olunması
+### Seçil (SMM paketi) — 1 790 AZN / Ay
+Rəqiblərin arasından seçilmək və reklamla müştəri gətirmək üçün.
+- Qiymət: 1 ay 1 790 AZN; 3 ay 1 599 AZN/ay (cəmi 4 797 AZN, −10%); 6 ay 1 519 AZN/ay (cəmi 9 114 AZN, −15%)
+- Instagram, TikTok və Facebook səhifələrinin idarə olunması
+- Ayda 16 video
+- Ayda 15 qrafik dizayn
+- Ayda 20 story
+- Ayda 2 AI video
+- Strategiya və kontent plan
+- Google Business profilinin qurulması
+- Target reklamın qurulması
 
-### Premium Paket — 950 AZN / Ay
-Geniş auditoriyaya çatmaq və yüksək fəallıq üçün.
-- Həftədə 3 dəfə video çəkiliş
-- Aylıq 20 video paylaşımı
-- Aylıq 20 story paylaşımı
-- Həftədə 3 post dizaynı
-- Target reklam xidməti
-- 2 AI video hazırlanması
-- TikTok, Instagram və Facebook səhifələrinin idarə olunması
+### Parla (SMM paketi) — 2 490 AZN / Ay
+Brendini parlaq göstərmək və geniş auditoriyaya çatmaq üçün.
+- Qiymət: 1 ay 2 490 AZN; 3 ay 2 239 AZN/ay (cəmi 6 717 AZN, −10%); 6 ay 2 119 AZN/ay (cəmi 12 714 AZN, −15%)
+- Instagram, TikTok və Facebook səhifələrinin idarə olunması
+- Ayda 20 video
+- Ayda 18 qrafik dizayn
+- Ayda 30 story
+- Ayda 2 AI video
+- Ayda 15 peşəkar foto
+- Strategiya və kontent plan
+- Google və Apple xəritə profilləri
+- Target reklamın qurulması
 
-### VIP Paket — 1350 AZN / Ay
-Maksimum nəticə və tam marketinq idarəçiliyi.
-- Həftədə 4 dəfə video çəkiliş
-- Aylıq 30 video paylaşımı
-- Aylıq 30 story paylaşımı
-- Həftədə 4 post dizaynı
-- Target reklam xidməti
-- 4 AI video hazırlanması
-- TikTok, Instagram və Facebook səhifələrinin idarə olunması
+### Ulduz (SMM paketi) — 3 290 AZN / Ay
+Öz sahəsində lider olmaq istəyənlər üçün ən geniş paket.
+- Qiymət: 1 ay 3 290 AZN; 3 ay 2 959 AZN/ay (cəmi 8 877 AZN, −10%); 6 ay 2 799 AZN/ay (cəmi 16 794 AZN, −15%)
+- Instagram, TikTok, Facebook, LinkedIn, Threads və YouTube idarəsi
+- Ayda 30 video
+- Ayda 25 qrafik dizayn
+- Ayda 40 story
+- Ayda 3 AI video
+- Ayda 30 peşəkar foto
+- Strategiya və kontent plan
+- Google, Apple və Yandex xəritə profilləri
+- SEO
+- Target reklamın qurulması
+- Pulsuz veb sayt hazırlanması (yalnız 3 və 6 aylıq planlarda)
+
+Reklam büdcəsi bütün paketlərdə ayrıca ödənilir.
 
 ## Partnyorlar
 
@@ -130,7 +143,7 @@ Netra Marketing aşağıdakı şirkətlərlə əməkdaşlıq edir:
 Sosial media idarəçiliyi (SMM), Instagram/Facebook reklamları, TikTok marketinqi, video çəkiliş, post dizayn, AI video, brend inkişafı, veb sayt hazırlanması xidmətləri.
 
 ### Qiymətlər nə qədərdir?
-200 AZN-dən başlayır. Aylıq SMM paketləri 650-1350 AZN aralığındadır.
+200 AZN-dən başlayır. Aylıq SMM paketləri 1 100–3 290 AZN aralığındadır; 3 və 6 aylıq planda endirim olur.
 
 ### SMM nədir?
 SMM (Social Media Marketing) — biznesinizin sosial media platformalarında peşəkar idarə olunması, kontent yaradılması və reklam kampaniyalarının aparılmasıdır.

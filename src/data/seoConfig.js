@@ -34,7 +34,7 @@ export const seoConfig = {
   },
   '/paketler': {
     title: 'SMM Paketləri və Qiymətləri Bakıda | Netra Marketing',
-    description: 'SMM Start Paketi 650 AZN/ay, Standart 850 AZN/ay, Premium 950 AZN/ay, VIP 1350 AZN/ay. Biznesiniz üçün aylıq marketinq paketini seçin. Pulsuz məsləhət.',
+    description: 'SMM paketləri: Görün 1 100 AZN/ay, Seçil 1 790 AZN/ay, Parla 2 490 AZN/ay, Ulduz 3 290 AZN/ay. 3 və 6 aylıq planda endirim. Pulsuz məsləhət.',
     keywords: 'SMM qiymət Azərbaycan, marketinq paketi qiymət, aylıq SMM paketi, sosial media idarəçilik qiyməti, Instagram idarəçilik paket, SMM şirkəti Bakı',
     ogType: 'website',
     robots: 'index, follow',

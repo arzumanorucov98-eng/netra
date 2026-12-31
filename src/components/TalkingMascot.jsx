@@ -3,6 +3,7 @@ import { Link, useLocation } from 'react-router-dom';
 import { X, Volume2, Square } from 'lucide-react';
 import { useGreetingAvailable } from './GreetingAudio';
 import { greetingAudio } from '../data/siteExtras';
+import { playExclusive } from '../utils/audioBus';
 
 const HIDE_KEY = 'netra_mascot_hidden_until';
 const HIDE_DAYS = 7;
@@ -45,7 +46,7 @@ const TalkingMascot = () => {
   const play = () => {
     const a = getAudio();
     a.currentTime = 0;
-    return a.play();
+    return playExclusive(a);
   };
 
   useEffect(() => {
@@ -60,15 +61,17 @@ const TalkingMascot = () => {
   const hiddenHere = pathname.startsWith('/admin');
   const visible = open && audioReady && !hiddenHere;
 
-  // İlk toxunuşda bir dəfə səslənsin (hər ziyarətdə bir dəfə)
+  // İlk toxunuşda bir dəfə səslənsin (hər ziyarətdə bir dəfə).
+  // /paketler-də yox: orada hər paketin öz səsli izahı var, salam onların üstünə düşməsin.
+  const quietHere = pathname === '/paketler';
   useEffect(() => {
-    if (!visible || readStore(sessionStorage, PLAYED_KEY)) return undefined;
+    if (!visible || quietHere || readStore(sessionStorage, PLAYED_KEY)) return undefined;
     let done = false;
     const remove = () => GESTURES.forEach((ev) => document.removeEventListener(ev, onGesture, true));
     function onGesture(e) {
       if (done) return;
       // Köməkçinin öz düymələri səsi özü idarə edir
-      if (e.target instanceof Element && e.target.closest('[data-cta="mascot"]')) {
+      if (e.target instanceof Element && e.target.closest('[data-cta="mascot"], [data-audio]')) {
         done = true; writeStore(sessionStorage, PLAYED_KEY, '1'); remove();
         return;
       }
@@ -78,7 +81,7 @@ const TalkingMascot = () => {
       const a = getAudio();
       if (!a.paused) return;
       a.currentTime = 0;
-      a.play().then(() => {
+      playExclusive(a).then(() => {
         done = true;
         writeStore(sessionStorage, PLAYED_KEY, '1');
         remove();
@@ -86,7 +89,7 @@ const TalkingMascot = () => {
     }
     GESTURES.forEach((ev) => document.addEventListener(ev, onGesture, { capture: true, passive: true }));
     return remove;
-  }, [visible]);
+  }, [visible, quietHere]);
 
   if (!visible) return null;
 

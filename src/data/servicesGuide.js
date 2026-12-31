@@ -42,7 +42,7 @@ export const servicesFaq = [
   },
   {
     question: 'SMM paketləri neçəyədir?',
-    answer: 'SMM paketləri aylıq 650 AZN-dən başlayır. Paketlərin tərkibi və qiymətləri Paketlər səhifəsində müqayisə ilə göstərilib.',
+    answer: 'SMM paketləri aylıq 1 100 AZN-dən başlayır, 3 və 6 aylıq planda endirim olur. Paketlərin tərkibi və qiymətləri Paketlər səhifəsində müqayisə ilə göstərilib.',
   },
   {
     question: 'Hansı xidmətdən başlamaq lazım olduğunu bilmirəm. Nə edim?',

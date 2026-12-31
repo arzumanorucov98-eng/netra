@@ -1,12 +1,11 @@
-import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { Helmet } from 'react-helmet-async';
 import { ArrowRight, Check, MessageCircle, CalendarCheck, Clapperboard, Target, BarChart3, Palette, Smartphone } from 'lucide-react';
-import { packagesData as staticPackages } from '../data/content';
-import { getPackages } from '../firebase/api';
-import { getSnapshot } from '../firebase/snapshot';
+import { smmPackages, fmt } from '../data/smmPackages';
+import { waLink } from '../utils/wa';
+import PackageAudio from '../components/PackageAudio';
+import { packageMessage } from '../components/PackageCard';
 
-const sortByOrder = (data) => [...data].sort((a, b) => (a.order || 0) - (b.order || 0));
 import { pageDates, formatAzDate } from '../data/pageDates';
 import ParticleNetwork from '../components/ParticleNetwork';
 import CallbackForm from '../components/CallbackForm';
@@ -15,7 +14,7 @@ const SITE = 'https://netramarketing.az';
 const URL = `${SITE}/smm-xidmeti`;
 const WA = 'https://wa.me/994519784946?text=Salam%2C%20SMM%20xidm%C9%99ti%20bar%C9%99d%C9%99%20m%C9%99lumat%20almaq%20ist%C9%99yir%C9%99m';
 const TITLE = 'SMM Xidməti Bakıda: Paketlər və Qiymətlər | Netra Marketing';
-const DESCRIPTION = 'Bakıda SMM xidməti: Instagram, TikTok və Facebook idarəçiliyi, video çəkiliş, Reels, dizayn və target reklam. Aylıq paketlər 650 AZN-dən.';
+const DESCRIPTION = 'Bakıda SMM xidməti: Instagram, TikTok və Facebook idarəçiliyi, video çəkiliş, Reels, dizayn və target reklam. Aylıq paketlər 1 100 AZN-dən.';
 
 const included = [
   { icon: CalendarCheck, title: 'Kontent planı', text: 'Hər ay biznesinizin məqsədinə uyğun aylıq kontent planı: hansı gün nə paylaşılacaq, hansı mesaj veriləcək.' },
@@ -37,28 +36,17 @@ const steps = [
 
 const faq = [
   { q: 'SMM xidməti nədir?', a: 'SMM (sosial media marketinqi) biznesinizin Instagram, TikTok və Facebook kimi platformalarda idarə olunmasıdır: kontent planı, video və dizayn hazırlığı, paylaşımlar, target reklam və nəticələrin təhlili. Məqsəd səhifəni aktiv saxlamaq yox, ondan müştəri və satış əldə etməkdir.' },
-  { q: 'Bakıda SMM xidmətinin qiyməti nə qədərdir?', a: 'Netra Marketing-də aylıq SMM paketləri: Start 650 AZN, Standart 850 AZN, Premium 950 AZN, VIP 1350 AZN. Yalnız reklamın idarə olunması (Target) aylıq 200 AZN, səhifələrin sıfırdan qurulması (Brend Quruculuğu Paketi) isə birdəfəlik 200 AZN-dir.' },
+  { q: 'Bakıda SMM xidmətinin qiyməti nə qədərdir?', a: 'Netra Marketing-də aylıq SMM paketləri: Görün 1 100 AZN, Seçil 1 790 AZN, Parla 2 490 AZN, Ulduz 3 290 AZN. 3 aylıq planda 10%, 6 aylıq planda 15% endirim olur. Yalnız reklamın idarə olunması (Target) aylıq 200 AZN, səhifələrin sıfırdan qurulması (Brend Quruculuğu Paketi) isə birdəfəlik 200 AZN-dir.' },
   { q: 'Reklam büdcəsi paketə daxildir?', a: 'Xeyr. Paketə reklamın qurulması və idarə olunması daxildir. Meta-ya ödənilən reklam büdcəsi ayrıca olur və birbaşa sizin kartınızdan ödənilir; məbləği biznesinizin hədəfinə görə birlikdə müəyyən edirik.' },
-  { q: 'Hansı paketi seçməliyəm?', a: 'Sosial mediada yeni başlayırsınızsa, Start paketi kifayətdir. Daha çox video və dizayn lazımdırsa, Standart və ya Premium. Rəqabətli sahədə maksimum aktivlik istəyirsinizsə, VIP. Pulsuz konsultasiyada biznesinizə baxıb ən uyğun paketi tövsiyə edirik.' },
-  { q: 'Video çəkilişlər harada olur?', a: 'Adətən sizin məkanınızda: mağaza, ofis, klinika, restoran və ya istehsal sahəsində. Çəkiliş tezliyi paketə görə həftədə 1–4 dəfədir.' },
+  { q: 'Hansı paketi seçməliyəm?', a: 'Instagram və TikTok-da mütəmadi görünməyə başlamaq üçün Görün paketi kifayətdir. Reklamla müştəri gətirmək istəyirsinizsə, Seçil. Daha çox video və peşəkar foto lazımdırsa, Parla. Altı platformada, SEO və xəritələrdə güclü görünmək istəyirsinizsə, Ulduz. Pulsuz konsultasiyada biznesinizə baxıb ən uyğun paketi tövsiyə edirik.' },
+  { q: 'Video çəkilişlər harada olur?', a: 'Adətən sizin məkanınızda: mağaza, ofis, klinika, restoran və ya istehsal sahəsində. Çəkilişlər paketdəki aylıq video sayına görə planlanır.' },
   { q: 'Nəticə nə vaxt görünür?', a: 'Target reklamdan ilk mesaj və müraciətlər adətən reklam başlayandan qısa müddət sonra gəlir. Səhifənin orqanik böyüməsi və brendin tanınması isə mütəmadi işlə bir neçə ay ərzində formalaşır.' },
   { q: 'Müqavilə neçə aylıqdır?', a: 'Əməkdaşlıq aylıq əsasda aparılır. Sosial mediada nəticənin formalaşması vaxt tələb etdiyi üçün ən azı 3 ay birlikdə işləməyi tövsiyə edirik.' },
   { q: 'Agentlik, yoxsa öz SMM menecerim?', a: 'Öz menecer adətən bir nəfərdir və video çəkiliş, montaj, dizayn və reklamı eyni səviyyədə edə bilmir. Agentlikdə bu işləri ayrı-ayrı mütəxəssislər görür və aylıq xərc çox vaxt bir əməkdaşın maaşı ilə müqayisə ediləndə sərfəli olur.' },
 ];
 
 const SmmService = () => {
-  const [packages, setPackages] = useState(() => {
-    const snap = getSnapshot('packages');
-    return snap?.length ? sortByOrder(snap) : staticPackages;
-  });
-
-  useEffect(() => {
-    getPackages()
-      .then((data) => data?.length && setPackages(sortByOrder(data)))
-      .catch(() => {});
-  }, []);
-
-  const monthly = packages.filter((p) => /Paket/i.test(p.name) && /Ay/i.test(p.price || ''));
+  const monthly = smmPackages;
 
   return (
     <>
@@ -88,8 +76,8 @@ const SmmService = () => {
           provider: { '@id': `${SITE}/#organization`, '@type': 'ProfessionalService', name: 'Netra Marketing', url: SITE, telephone: '+994519784946' },
           offers: monthly.map((p) => ({
             '@type': 'Offer',
-            name: p.name,
-            price: String(p.price).replace(/[^\d]/g, ''),
+            name: `${p.name} SMM paketi (aylıq)`,
+            price: String(p.plans[0].perMonth),
             priceCurrency: 'AZN',
           })),
         })}</script>
@@ -186,20 +174,22 @@ const SmmService = () => {
           {/* Paketlər */}
           <section id="paketler" className="scroll-mt-24">
             <h2 className="text-2xl md:text-3xl font-bold text-primary mb-3 text-center">SMM paketləri və qiymətləri</h2>
-            <p className="text-center text-gray-600 max-w-2xl mx-auto mb-8">Bütün aylıq paketlərə Instagram, TikTok və Facebook səhifələrinin idarə olunması və target reklam xidməti daxildir. Reklam büdcəsi ayrıca ödənilir.</p>
+            <p className="text-center text-gray-600 max-w-2xl mx-auto mb-8">Bütün paketlərə Instagram və TikTok idarəsi, video, dizayn və story daxildir; Seçil paketindən başlayaraq Facebook və target reklamın qurulması da var. 3 aylıq planda 10%, 6 aylıq planda 15% endirim. Reklam büdcəsi ayrıca ödənilir.</p>
             <p className="text-center text-sm text-gray-500 -mt-5 mb-8">Qiymətlər son dəfə yeniləndi: <time dateTime={pageDates['/smm-xidmeti']}>{formatAzDate(pageDates['/smm-xidmeti'])}</time></p>
             <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
               {monthly.map((p) => (
                 <div key={p.name} className="bg-white rounded-xl border border-gray-200 shadow-sm p-6 flex flex-col">
                   <h3 className="text-lg font-bold text-primary">{p.name}</h3>
-                  <div className="text-2xl font-extrabold text-secondary mt-2 mb-1">{p.price}</div>
-                  {p.description && <p className="text-sm text-gray-500 mb-4">{p.description}</p>}
+                  <div className="text-2xl font-extrabold text-secondary mt-2">{fmt(p.plans[0].perMonth)} AZN <span className="text-sm font-semibold text-gray-500">/ ay</span></div>
+                  <p className="text-xs text-gray-500 mb-2">3 ay: {fmt(p.plans[1].perMonth)} AZN/ay · 6 ay: {fmt(p.plans[2].perMonth)} AZN/ay</p>
+                  {p.description && <p className="text-sm text-gray-500 mb-3">{p.description}</p>}
+                  {p.audio && <PackageAudio src={p.audio} text={p.audioText} name={p.name} className="mb-4 self-start px-3 py-1.5 text-xs text-primary border border-primary/40 hover:border-primary" />}
                   <ul className="space-y-2 text-sm flex-1">
                     {(p.features || []).map((f) => (
                       <li key={f} className="flex gap-2"><Check size={16} className="text-primary shrink-0 mt-0.5" />{f}</li>
                     ))}
                   </ul>
-                  <a href={WA} target="_blank" rel="noopener noreferrer" className="mt-6 inline-flex justify-center rounded-md bg-primary text-white font-semibold px-4 py-3 hover:bg-secondary transition-colors">
+                  <a href={waLink(packageMessage(p, p.plans[0]))} data-cta="smm_package" target="_blank" rel="noopener noreferrer" className="mt-6 inline-flex justify-center rounded-md bg-primary text-white font-semibold px-4 py-3 hover:bg-secondary transition-colors">
                     Bu paketi seç
                   </a>
                 </div>
@@ -214,10 +204,10 @@ const SmmService = () => {
           <section className="max-w-3xl mx-auto">
             <h2 className="text-2xl md:text-3xl font-bold text-primary mb-5">Hansı SMM paketi sizə uyğundur?</h2>
             <div className="space-y-4 text-lg leading-relaxed">
-              <p><strong>Start paketi</strong> sosial mediada mütəmadi fəaliyyətə yeni başlayan bizneslər üçündür: həftədə bir video çəkiliş, ayda 10 Reels və 10 story ilə səhifə canlanır, target reklam ilk müraciətləri gətirir.</p>
-              <p><strong>Standart paket</strong> artıq aktiv olan, amma daha çox kontent və vizual keyfiyyət istəyən bizneslər üçündür. Həftədə 2 post dizaynı, ayda 15 Reels və AI video əlavə olunur.</p>
-              <p><strong>Premium paket</strong> geniş auditoriyaya çatmaq istəyənlər üçündür: həftədə 3 çəkiliş, ayda 20 video və 20 story ilə brend hər gün görünür.</p>
-              <p><strong>VIP paket</strong> rəqabətin yüksək olduğu sahələr və maksimum aktivlik üçündür: həftədə 4 çəkiliş, ayda 30 video, 30 story və 4 AI video.</p>
+              <p><strong>Görün paketi</strong> sosial mediada mütəmadi görünməyə başlamaq istəyən bizneslər üçündür: Instagram və TikTok-da ayda 12 video, 10 qrafik dizayn və 15 story, aylıq kontent planla.</p>
+              <p><strong>Seçil paketi</strong> rəqiblərin arasından seçilmək və reklamla müştəri gətirmək istəyənlər üçündür. Facebook əlavə olunur, ayda 16 video və 2 AI video, strategiya, Google Business profili və target reklamın qurulması daxildir.</p>
+              <p><strong>Parla paketi</strong> brendini güclü göstərmək istəyənlər üçündür: ayda 20 video, 18 dizayn, 30 story, 15 peşəkar foto, Google və Apple xəritə profilləri.</p>
+              <p><strong>Ulduz paketi</strong> ən geniş paketdir: altı platforma (Instagram, TikTok, Facebook, LinkedIn, Threads, YouTube), ayda 30 video, 30 peşəkar foto, SEO, üç xəritə profili və 3 və 6 aylıq planda pulsuz veb sayt.</p>
               <p>Hansı paketin uyğun olduğuna əmin deyilsinizsə, <a href={WA} target="_blank" rel="noopener noreferrer" className="text-primary font-semibold underline">bizə yazın</a> — səhifənizə baxıb pulsuz tövsiyə verək.</p>
             </div>
           </section>
