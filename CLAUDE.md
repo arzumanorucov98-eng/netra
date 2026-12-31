@@ -29,7 +29,9 @@ SMM və rəqəmsal marketinq agentliyinin saytı (Bakı). Dil: Azərbaycan dili.
 - RSS: build zamanı `dist/rss.xml` (vite.config.js → `rssPlugin`), `index.html`-də `<link rel="alternate">`
 - Schema-larda Netra həmişə `{ '@id': 'https://netramarketing.az/#organization' }` ilə bağlanır
 - AI axtarışı (GEO): `public/llms.txt`, `public/llms-full.txt`, `public/robots.txt`
-- Paket qiymətləri dəyişəndə bunları da yenilə: `faq.js`, `packagesGuide.js`, `seoConfig.js` (`/paketler`), `llms.txt`, `llms-full.txt`
+- SMM paketləri (Görün, Seçil, Parla, Ulduz; 1/3/6 aylıq qiymət və səsli izah) kodda: `src/data/smmPackages.js`. Firestore-dakı köhnə Start/Standart/Premium/VIP qeydləri `mergePackages` ilə gizlədilir; Brend Quruculuğu və Target Firestore-dan gəlir
+- Paketlərin səsli izahları `public/audio/paket-*.mp3`; eyni anda bir səs (`src/utils/audioBus.js`); /paketler-də köməkçinin ilk toxunuş salamı çalmır
+- Paket qiymətləri dəyişəndə bunları da yenilə: `smmPackages.js`, `faq.js`, `packagesGuide.js`, `seoConfig.js` (`/paketler`), `SmmService.jsx`, `llms.txt`, `llms-full.txt`, səs mətnləri və mp3-lər
 
 ## Xidmət səhifələri
 - SMM əsas səhifəsi: `/smm-xidmeti` (`src/pages/SmmService.jsx`); `/xidmetlerimiz/sosial-media-idareciliyi` → 301 bura
@@ -40,7 +42,7 @@ SMM və rəqəmsal marketinq agentliyinin saytı (Bakı). Dil: Azərbaycan dili.
 - Siyahı və yazı səhifəsi `mergeBlogPosts` (`src/data/blogSeo.js`) ilə Firestore + kod yazılarını birləşdirir; prerender/sitemap da kod yazılarını daxil edir
 - `blogOverrides`: genişləndirilmiş yazılar (slug ilə) Firestore versiyasını əvəz edir — bu yazıları admin paneldə yox, kodda dəyiş
 - `newBlogPosts`: yalnız kodda olan yeni yazılar; `faq` sahəsi səhifədə FAQ bölməsi + FAQPage schema verir
-- Mətndə uydurma statistika/qiymət yazma; Netra qiymətləri: target idarəsi 200 AZN/ay (büdcə ayrıca), SMM paketləri 650 AZN-dən
+- Mətndə uydurma statistika/qiymət yazma; Netra qiymətləri: target idarəsi 200 AZN/ay (büdcə ayrıca), SMM paketləri aylıq 1 100 AZN-dən
 - Hər yazı ən azı bir xidmət səhifəsinə daxili link verməlidir
 
 ## Təsisçi səhifəsi

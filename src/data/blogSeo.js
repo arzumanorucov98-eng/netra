@@ -72,7 +72,7 @@ Bu mövzunu daha ətraflı [reklam verirəm, niyə müştəri gəlmir?](/blog/re
 Başlanğıcda sahibkar səhifəni özü idarə edə bilər. Amma biznes böyüdükcə strategiya, video çəkiliş, montaj, dizayn və reklam idarəsi ayrı-ayrı bacarıqlar tələb edir. Bir nəfərin bunların hamısını eyni səviyyədə etməsi çətindir. Seçimləri müqayisə etdiyimiz [SMM agentliyi, yoxsa öz SMM menecerin?](/blog/smm-agentliyi-yoxsa-oz-smm-menecer) yazısına baxa bilərsiniz.
 
 ## SMM xidmətinin qiyməti
-Qiymət görülən işin həcmindən asılıdır: ayda neçə video, neçə dizayn, reklam idarəsi daxildirmi. Netra Marketing-də aylıq SMM paketləri 650 AZN-dən başlayır, yalnız reklamın idarə olunması isə aylıq 200 AZN-dir. Paketlərə nə daxil olduğunu [SMM xidməti](/smm-xidmeti) səhifəsində ətraflı görə bilərsiniz.
+Qiymət görülən işin həcmindən asılıdır: ayda neçə video, neçə dizayn, reklam idarəsi daxildirmi. Netra Marketing-də aylıq SMM paketləri 1 100 AZN-dən başlayır, yalnız reklamın idarə olunması isə aylıq 200 AZN-dir. Paketlərə nə daxil olduğunu [SMM xidməti](/smm-xidmeti) səhifəsində ətraflı görə bilərsiniz.
 
 ## Nəticə
 SMM gözəl səhifə üçün yox, müştəri üçün edilir. Strategiya, mütəmadi kontent, düzgün reklam və nəticənin ölçülməsi bir yerə gələndə sosial media biznes üçün ən sərfəli müştəri mənbələrindən birinə çevrilir. Real nümunələrə [iş nümunələrimizdə](/real-is-numuneleri) baxa bilərsiniz.`,
@@ -1056,7 +1056,7 @@ Qiymət iki ayrı hissədən ibarətdir və bunları qarışdırmamaq vacibdir:
 1. **Agentliyin xidmət haqqı:** strategiya, kontent, reklamın idarə olunması və hesabat üçün ödədiyiniz məbləğ. Adətən aylıq paket və ya ayrı xidmətlər kimi olur.
 2. **Reklam büdcəsi:** Meta, TikTok və ya Google-a reklamın göstərilməsi üçün birbaşa ödənilən pul.
 
-Şəffaf agentlik reklam büdcəsinin sizin hesabınızdan və kartınızdan ödənilməsini təklif edir ki, nə qədər xərcləndiyini özünüz görəsiniz. Məsələn, Netra Marketing-də Instagram və Facebook reklamının idarə olunması aylıq 200 AZN-dir və reklam büdcəsi ayrıca, birbaşa sizin kartınızdan ödənilir. Kontent və reklam birlikdə lazımdırsa, [SMM paketləri](/paketler) 650 AZN-dən başlayır.
+Şəffaf agentlik reklam büdcəsinin sizin hesabınızdan və kartınızdan ödənilməsini təklif edir ki, nə qədər xərcləndiyini özünüz görəsiniz. Məsələn, Netra Marketing-də Instagram və Facebook reklamının idarə olunması aylıq 200 AZN-dir və reklam büdcəsi ayrıca, birbaşa sizin kartınızdan ödənilir. Kontent və reklam birlikdə lazımdırsa, [SMM paketləri](/paketler) aylıq 1 100 AZN-dən başlayır.
 
 Reklam büdcəsinin özünü necə planlamaq lazım olduğunu [Instagram reklamı neçəyə başa gəlir?](/blog/instagram-reklami-qiymeti-2026) yazısında ətraflı izah etmişik.
 
@@ -1102,7 +1102,7 @@ Düzgün reklam agentliyi sizə ən çox "bəyənmə" yox, ölçülə bilən mü
 Netra Marketing Bakıda sosial media idarəçiliyi, target reklam, Google reklamı, sayt və SEO xidmətlərini bir yerdən göstərir. Xidmətlərimizə [buradan](/xidmetlerimiz) baxa, gördüyümüz işlərlə [iş nümunələri](/real-is-numuneleri) səhifəsində tanış ola bilərsiniz. Biznesiniz üçün nəyin işləyəcəyini pulsuz konsultasiyada danışaq.`,
     faq: [
       { q: 'Reklam agentliyi ilə SMM agentliyi arasında fərq nədir?', a: 'SMM agentliyi əsasən sosial media səhifələrinin idarə olunması və kontentlə məşğul olur. Reklam agentliyi daha geniş anlayışdır: target reklam, Google reklamı, kreativ və media planlaşdırma da daxil ola bilər. Bir çox rəqəmsal agentlik hər ikisini birlikdə göstərir.' },
-      { q: 'Reklam agentliyi neçəyə başa gəlir?', a: 'Qiymət iki hissədən ibarətdir: agentliyin xidmət haqqı və platformalara ödənilən reklam büdcəsi. Netra Marketing-də target reklamın idarə olunması aylıq 200 AZN-dir (reklam büdcəsi ayrıca), SMM paketləri isə 650 AZN-dən başlayır.' },
+      { q: 'Reklam agentliyi neçəyə başa gəlir?', a: 'Qiymət iki hissədən ibarətdir: agentliyin xidmət haqqı və platformalara ödənilən reklam büdcəsi. Netra Marketing-də target reklamın idarə olunması aylıq 200 AZN-dir (reklam büdcəsi ayrıca), SMM paketləri isə aylıq 1 100 AZN-dən başlayır.' },
       { q: 'Reklam hesabı kimin adına olmalıdır?', a: 'Biznesin öz adına. Agentlik hesaba giriş icazəsi ilə işləməlidir ki, əməkdaşlıq bitəndə hesab, tarixçə və auditoriyalar sizdə qalsın.' },
       { q: 'Agentliklə işləyəndə nəticəni nə vaxt görmək olar?', a: 'Reklamdan ilk müraciətlər adətən reklam başlayandan qısa müddət sonra gəlir. Hansı kreativ və auditoriyanın ən yaxşı işlədiyi isə bir neçə həftəlik testdən sonra aydın olur.' },
     ],
@@ -1199,12 +1199,12 @@ Bəyənmə sayı xoşdur, amma əsas sual budur: bu video müraciət gətirdimi?
 ## Nəticə
 Reels üçün böyük büdcə və bahalı kamera şərt deyil. Lazım olan aydın fikir, güclü ilk 3 saniyə, səliqəli montaj və müntəzəmlikdir. Başlamaq üçün bu həftə 3 video çəkin: bir tez-tez verilən sual, bir iş prosesi və bir "əvvəl və sonra".
 
-Reels-ləri özünüz çəkməyə vaxtınız yoxdursa, Netra Marketing bu işi sizin üçün görür: ssenari, çəkiliş, montaj və paylaşım. [SMM paketləri](/paketler) 650 AZN-dən başlayır və Start paketinə ayda 10 Reels daxildir. Instagram-da necə böyüməyi isə [Instagram-da izləyici necə artırılır](/blog/instagram-izleyici-artirmaq-orqanik-yollar) yazısında ətraflı izah etmişik.`,
+Reels-ləri özünüz çəkməyə vaxtınız yoxdursa, Netra Marketing bu işi sizin üçün görür: ssenari, çəkiliş, montaj və paylaşım. [SMM paketləri](/paketler) aylıq 1 100 AZN-dən başlayır və Görün paketinə ayda 12 video daxildir. Instagram-da necə böyüməyi isə [Instagram-da izləyici necə artırılır](/blog/instagram-izleyici-artirmaq-orqanik-yollar) yazısında ətraflı izah etmişik.`,
     faq: [
       { q: 'Reels çəkmək üçün peşəkar kamera lazımdırmı?', a: 'Xeyr. Müasir telefon, yaxşı işıq və aydın səs kifayətdir. Fərqi əsasən ideya, ilk saniyələr və montaj yaradır.' },
       { q: 'Instagram Reels nə qədər uzun olmalıdır?', a: 'Mesaj nə qədər tələb edirsə, o qədər. Biznes videoları üçün çox vaxt 15–60 saniyə kifayət edir. Video uzandıqca hər saniyə maraqlı qalmalıdır.' },
       { q: 'Həftədə neçə Reels paylaşmaq lazımdır?', a: 'Ən vacibi müntəzəmlikdir. Həftədə 2–3 Reels-i aylarla davam etdirmək, qısa müddət hər gün paylaşıb sonra dayanmaqdan daha yaxşıdır.' },
-      { q: 'Reels montajı neçəyə başa gəlir?', a: 'Netra Marketing-də sadə montaj 40 AZN, qəliz montaj 80 AZN-dir. Ayda bir neçə Reels lazımdırsa, 650 AZN-dən başlayan SMM paketləri daha sərfəlidir: Start paketinə ayda 10 Reels daxildir.' },
+      { q: 'Reels montajı neçəyə başa gəlir?', a: 'Netra Marketing-də sadə montaj 40 AZN, qəliz montaj 80 AZN-dir. Ayda bir neçə Reels lazımdırsa, aylıq 1 100 AZN-dən başlayan SMM paketlərinə baxın: Görün paketinə ayda 12 video daxildir.' },
       { q: 'Reels-i reklama çevirmək olar?', a: 'Bəli. Yaxşı işləyən Reels-i target reklamla hədəf auditoriyaya göstərmək olar. Bu, yoxlanmamış videoya büdcə xərcləməkdən daha təhlükəsizdir.' },
     ],
   },
@@ -1293,7 +1293,7 @@ Agentliklə işləyəndə də eyni qayda keçərlidir: səhifə, Instagram hesab
 ## Nəticə
 Meta Business Suite Facebook və Instagram-da işləyən hər biznes üçün pulsuz və vacib alətdir. Düzgün qurulanda paylaşımlar planla gedir, müştəri mesajları itmir, nəyin işlədiyini rəqəmlərlə görürsünüz. Başlamaq üçün bu həftə üç işi görün: biznes portfeli yaradın, Instagram-ı qoşun və tez-tez verilən suallara avtomatik cavab qurun.
 
-Bu işlərə vaxtınız yoxdursa, Netra Marketing səhifələrinizi sizin üçün qurur və idarə edir: Business Suite-in düzgün qurulması, kontent planı, paylaşımlar və reklam. Ətraflı məlumat [SMM xidməti](/smm-xidmeti) səhifəsindədir, paketlər isə [650 AZN-dən](/paketler) başlayır.`,
+Bu işlərə vaxtınız yoxdursa, Netra Marketing səhifələrinizi sizin üçün qurur və idarə edir: Business Suite-in düzgün qurulması, kontent planı, paylaşımlar və reklam. Ətraflı məlumat [SMM xidməti](/smm-xidmeti) səhifəsindədir, paketlər isə aylıq [1 100 AZN-dən](/paketler) başlayır.`,
     faq: [
       { q: 'Meta Business Suite pulludur?', a: 'Xeyr, Meta Business Suite pulsuzdur. Yalnız reklam versəniz, reklam büdcəsini ayrıca ödəyirsiniz.' },
       { q: 'Meta Business Suite-ə necə daxil olmaq olar?', a: 'Kompüterdən business.facebook.com ünvanına daxil olub Facebook hesabınızla giriş edirsiniz. Telefonda isə "Meta Business Suite" tətbiqindən istifadə edə bilərsiniz.' },

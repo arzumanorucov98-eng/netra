@@ -111,7 +111,7 @@ const About = () => {
             ))}
           </div>
           <p className="mt-6 text-gray-600">
-            Aylıq SMM paketləri 650 AZN-dən başlayır, yalnız reklamın idarə olunması aylıq 200 AZN-dir.
+            Aylıq SMM paketləri 1 100 AZN-dən başlayır, yalnız reklamın idarə olunması aylıq 200 AZN-dir.
             Ətraflı: <Link to="/paketler" className="text-blue-600 font-semibold hover:underline">paketlər</Link>.
           </p>
         </div>

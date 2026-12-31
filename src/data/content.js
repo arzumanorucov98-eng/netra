@@ -255,67 +255,6 @@ export const packagesData = [
       "Reklamların nəticələri mütəmadi olaraq analiz edilir və performansın artırılması üçün davamlı optimallaşdırma aparılır.",
       "Hər ay ətraflı performans hesabatı təqdim olunur."
     ]
-  },
-  {
-    id: 2,
-    name: "Start Paketi",
-    price: "650 AZN / Ay",
-    description: "Sosial mediada aktivliyə başlamaq üçün ideal paket.",
-    features: [
-      "Həftədə 1 dəfə video çəkiliş",
-      "Aylıq 10 story paylaşımı",
-      "Aylıq 10 reels video",
-      "Target reklam xidməti",
-      "TikTok səhifəsinin idarə olunması",
-      "Instagram səhifəsinin idarə olunması",
-      "Facebook səhifəsinin idarə olunması"
-    ]
-  },
-  {
-    id: 3,
-    name: "Standart Paket",
-    price: "850 AZN / Ay",
-    description: "Daha çox məzmun və dizayn ilə biznesinizi böyüdün.",
-    features: [
-      "Həftədə 1 dəfə video çəkiliş",
-      "Həftədə 2 post dizaynı",
-      "Aylıq 15 reels video ",
-      "Aylıq 15 story paylaşımı",
-      "Target reklam xidməti",
-      "1 AI video hazırlanması",
-      "TikTok, Instagram və Facebook səhifələrinin idarə olunması"
-    ]
-  },
-  {
-    id: 4,
-    name: "Premium Paket",
-    price: "950AZN / Ay",
-    description: "Geniş auditoriyaya çatmaq və yüksək fəallıq üçün.",
-    features: [
-      "Həftədə 3 dəfə video çəkiliş",
-      "Aylıq 20 video paylaşımı",
-      "Aylıq 20 story paylaşımı",
-      "Həftədə 3 post dizaynı",
-      "Target reklam xidməti",
-      "2 AI video hazırlanması",
-      "TikTok, Instagram və Facebook səhifələrinin idarə olunması"
-    ],
-    highlight: true
-  },
-  {
-    id: 5,
-    name: "VIP Paket",
-    price: "1350 AZN / Ay",
-    description: "Maksimum nəticə və tam marketinq idarəçiliyi.",
-    features: [
-      "Həftədə 4 dəfə video çəkiliş",
-      "Aylıq 30 video paylaşımı",
-      "Aylıq 30 story paylaşımı",
-      "Həftədə 4 post dizaynı",
-      "Target reklam xidməti",
-      "4 AI video hazırlanması",
-      "TikTok, Instagram və Facebook səhifələrinin idarə olunması"
-    ]
   }
 ];
 

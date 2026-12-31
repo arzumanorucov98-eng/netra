@@ -48,7 +48,7 @@ const ORGANIZATION_SCHEMA = {
     'https://www.tiktok.com/@netra.reqemsal.marketing',
     'https://maps.google.com/maps?cid=7501108119738801142',
   ],
-  priceRange: '200 AZN - 1350 AZN',
+  priceRange: '200 AZN - 3290 AZN',
   openingHoursSpecification: {
     '@type': 'OpeningHoursSpecification',
     dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'],

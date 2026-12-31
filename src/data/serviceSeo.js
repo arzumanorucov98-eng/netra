@@ -158,7 +158,7 @@ AI video süni intellekt alətləri ilə hazırlanan videodur: animasiya, məhsu
 4. Sizin rəyinizə görə düzəlişlər edilir.
 
 ## Qiymət
-Sadə AI video 40 AZN, qəliz AI video 80 AZN-dir. Standart, Premium və VIP [SMM paketlərinə](/paketler) aylıq AI videolar daxildir.`,
+Sadə AI video 40 AZN, qəliz AI video 80 AZN-dir. Seçil, Parla və Ulduz [SMM paketlərinə](/paketler) aylıq AI videolar daxildir.`,
     faq: [
       { q: 'AI video nə qədərdir?', a: 'Sadə AI video 40 AZN, qəliz AI video 80 AZN-dir.' },
       { q: 'AI video real çəkilişi əvəz edə bilər?', a: 'Hər zaman yox. Məhsulun real görünüşü və insan faktoru vacib olanda real çəkiliş daha etibarlıdır. AI video isə kampaniya, animasiya və fərqli kontent üçün əla əlavədir.' },

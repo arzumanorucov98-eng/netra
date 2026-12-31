@@ -1,8 +1,14 @@
 import { motion } from 'framer-motion';
 import { X, CheckCircle2, MessageCircle } from 'lucide-react';
+import { useState } from 'react';
 import { waLink } from '../utils/wa';
+import { PlanPicker, packageMessage } from './PackageCard';
+import PackageAudio from './PackageAudio';
+import { fmt } from '../data/smmPackages';
 
-const PackageModal = ({ pkg, onClose }) => {
+const PackageModal = ({ pkg, months: initialMonths = 1, onClose }) => {
+  const [months, setMonths] = useState(initialMonths);
+  const plan = pkg.plans?.find((p) => p.months === months);
   return (
     <div className="fixed inset-0 z-[100] flex items-center justify-center p-4 sm:p-6">
       <motion.div 
@@ -30,8 +36,16 @@ const PackageModal = ({ pkg, onClose }) => {
         <div className="p-8 md:p-10">
           <div className="text-center border-b pb-6 mb-6">
             <h2 className="text-3xl font-bold text-primary mb-2">{pkg.name}</h2>
-            <div className="text-2xl font-extrabold text-blue-600 mb-4">{pkg.price}</div>
+            {pkg.plans ? (
+              <div className="max-w-xs mx-auto mb-4"><PlanPicker pkg={pkg} months={months} setMonths={setMonths} dark={false} /></div>
+            ) : (
+              <div className="text-2xl font-extrabold text-blue-600 mb-4">{pkg.price}</div>
+            )}
             <p className="text-gray-600">{pkg.description}</p>
+            {pkg.audio && (
+              <PackageAudio src={pkg.audio} text={pkg.audioText} name={pkg.name}
+                className="mt-4 px-4 py-2 text-sm text-primary border border-primary/40 hover:border-primary" />
+            )}
           </div>
 
           <div className="mb-8">
@@ -52,6 +66,25 @@ const PackageModal = ({ pkg, onClose }) => {
             </ul>
           </div>
 
+          {pkg.plans && (
+            <div className="mb-8 overflow-x-auto rounded-xl border border-gray-200">
+              <table className="w-full text-sm text-left">
+                <caption className="sr-only">{pkg.name} paketinin 1, 3 və 6 aylıq qiymətləri</caption>
+                <thead className="bg-gray-50 text-gray-700"><tr><th scope="col" className="p-3">Müddət</th><th scope="col" className="p-3">Aylıq</th><th scope="col" className="p-3">Cəmi</th></tr></thead>
+                <tbody>
+                  {pkg.plans.map((p) => (
+                    <tr key={p.months} className="border-t border-gray-100">
+                      <th scope="row" className="p-3 font-semibold text-gray-900">{p.months} ay{p.discount ? ` (−${p.discount}%)` : ''}</th>
+                      <td className="p-3">{fmt(p.perMonth)} AZN</td>
+                      <td className="p-3">{fmt(p.total)} AZN</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+              <p className="px-3 py-2 text-xs text-gray-500 border-t border-gray-100">Reklam büdcəsi ayrıca ödənilir.</p>
+            </div>
+          )}
+
           {pkg.targetAudience && (
             <div className="bg-blue-50 p-4 rounded-xl mb-8 border border-blue-100 text-blue-800 text-sm">
               <strong>Kimin üçün:</strong> {pkg.targetAudience}
@@ -60,7 +93,7 @@ const PackageModal = ({ pkg, onClose }) => {
 
           <div className="flex flex-col sm:flex-row gap-4 pt-4 border-t">
             <a 
-              href={waLink(`Salam, "${pkg.name}" barədə məlumat almaq istəyirəm`)}
+              href={waLink(packageMessage(pkg, plan))}
               data-cta="package_modal"
               target="_blank" 
               rel="noopener noreferrer"

@@ -9,7 +9,10 @@ import { getSnapshot } from '../firebase/snapshot';
 import { Helmet } from 'react-helmet-async';
 import { packagesIntro, packagesComparison, packagesWhoFor, packagesFaq } from '../data/packagesGuide';
 
-import { packagesData as staticPackages } from '../data/content';
+import { packagesData as firestoreFallback } from '../data/content';
+import { mergePackages } from '../data/smmPackages';
+
+const staticPackages = mergePackages(firestoreFallback);
 import PackageBuilder from '../components/PackageBuilder';
 import GreetingAudio from '../components/GreetingAudio';
 import { processSteps } from '../data/siteExtras';
@@ -34,7 +37,7 @@ const PackagesGuide = () => (
       <h2 className="text-2xl md:text-3xl font-bold text-primary mb-6">SMM paketlərinin müqayisəsi</h2>
       <div className="overflow-x-auto rounded-2xl border border-gray-200 bg-white shadow-sm">
         <table className="w-full text-left text-sm md:text-base">
-          <caption className="sr-only">Start, Standart, Premium və VIP paketlərinin aylıq tərkibi</caption>
+          <caption className="sr-only">Görün, Seçil, Parla və Ulduz paketlərinin aylıq tərkibi</caption>
           <thead className="bg-primary text-white">
             <tr>
               <th scope="col" className="p-4">Paket</th>
@@ -104,7 +107,7 @@ const Packages = ({ asSection = false }) => {
   const [selectedPackage, setSelectedPackage] = useState(null);
   const [packagesData, setPackagesData] = useState(() => {
     const snap = getSnapshot('packages');
-    return snap?.length ? [...snap].sort((a, b) => (a.order || 0) - (b.order || 0)) : staticPackages;
+    return snap?.length ? mergePackages([...snap].sort((a, b) => (a.order || 0) - (b.order || 0))) : staticPackages;
   });
   const [loading, setLoading] = useState(false);
 
@@ -121,7 +124,7 @@ const Packages = ({ asSection = false }) => {
       clearTimeout(timer);
       if (data && data.length > 0) {
         const sorted = data.sort((a, b) => (a.order || 0) - (b.order || 0));
-        setPackagesData(sorted);
+        setPackagesData(mergePackages(sorted));
       } else {
         setPackagesData(staticPackages);
       }
@@ -189,16 +192,33 @@ const Packages = ({ asSection = false }) => {
           )}
         </motion.div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 max-w-7xl mx-auto">
-          {packagesData.map((pkg, index) => (
-            <PackageCard 
-              key={pkg.id} 
-              pkg={pkg} 
-              index={index} 
-              onSelect={() => setSelectedPackage(pkg)} 
+        <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-8 max-w-7xl mx-auto">
+          {packagesData.filter((p) => p.smm).map((pkg, index) => (
+            <PackageCard
+              key={pkg.id}
+              pkg={pkg}
+              index={index}
+              onSelect={(months) => setSelectedPackage({ pkg, months: typeof months === 'number' ? months : 1 })}
             />
           ))}
         </div>
+        <p className="text-center text-sm text-gray-500 mt-6">3 aylıq planda 10%, 6 aylıq planda 15% endirim. Reklam büdcəsi bütün paketlərdə ayrıca ödənilir.</p>
+
+        {packagesData.some((p) => !p.smm) && (
+          <>
+            <h2 className="text-2xl md:text-3xl font-bold text-primary text-center mt-20 mb-8">Ayrıca xidmətlər</h2>
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-4xl mx-auto">
+              {packagesData.filter((p) => !p.smm).map((pkg, index) => (
+                <PackageCard
+                  key={pkg.id}
+                  pkg={pkg}
+                  index={index}
+                  onSelect={(months) => setSelectedPackage({ pkg, months: typeof months === 'number' ? months : 1 })}
+                />
+              ))}
+            </div>
+          </>
+        )}
 
         {!asSection && <PackageBuilder />}
         {!asSection && <PackagesGuide />}
@@ -207,7 +227,8 @@ const Packages = ({ asSection = false }) => {
       <AnimatePresence>
         {selectedPackage && (
           <PackageModal 
-            pkg={selectedPackage} 
+            pkg={selectedPackage.pkg}
+            months={selectedPackage.months}
             onClose={() => setSelectedPackage(null)} 
           />
         )}
