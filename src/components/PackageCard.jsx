@@ -9,42 +9,33 @@ export const packageMessage = (pkg, plan) => (plan
   ? `Salam, "${pkg.name}" SMM paketi (${planLabel(plan.months)}, ${fmt(plan.perMonth)} AZN/ay) barədə məlumat almaq istəyirəm`
   : `Salam, "${pkg.name}" barədə məlumat almaq istəyirəm`);
 
-// 1 / 3 / 6 aylıq seçimi və qiymət (yalnız "Ətraflı"-nın sonunda göstərilir)
+// 1 / 3 / 6 aylıq seçimi və qiymət (yalnız "Ətraflı"-nın sonunda göstərilir). Cəmi məbləğ göstərilmir.
 export const PlanPicker = ({ pkg, months, setMonths }) => {
   const plan = pkg.plans.find((p) => p.months === months) || pkg.plans[0];
-  const monthly = pkg.plans[0];
   return (
     <div>
-      <div role="radiogroup" aria-label={`${pkg.name}: müddət`} className="grid grid-cols-3 gap-2">
+      <div role="radiogroup" aria-label={`${pkg.name}: müddət`} className="grid grid-cols-3 gap-2 pt-3">
         {pkg.plans.map((p) => {
           const on = p.months === plan.months;
           return (
             <button key={p.months} type="button" role="radio" aria-checked={on} onClick={(e) => { e.stopPropagation(); setMonths(p.months); }}
-              className={`relative rounded-xl border-2 px-2 pt-4 pb-2 text-center transition-colors ${on ? 'border-primary bg-primary text-white' : 'border-gray-200 bg-white text-gray-800 hover:border-primary/50'}`}>
+              className={`relative rounded-xl border-2 px-1 pt-4 pb-3 text-center transition-colors ${on ? 'border-primary bg-primary text-white' : 'border-gray-200 bg-white text-gray-800 hover:border-primary/50'}`}>
               {p.recommended && (
-                <span className={`absolute -top-2.5 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-full px-2 py-0.5 text-[10px] font-extrabold uppercase tracking-wide ${on ? 'bg-white text-primary' : 'bg-green-600 text-white'}`}>Tövsiyə olunur</span>
+                <span className={`absolute -top-3 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-full px-2 py-0.5 text-[10px] font-extrabold uppercase tracking-wide ${on ? 'bg-green-500 text-white' : 'bg-green-600 text-white'}`}>Tövsiyə olunur</span>
               )}
-              <span className="block font-bold">{p.months} ay</span>
-              <span className="block text-sm font-extrabold">{fmt(p.perMonth)} AZN<span className="font-medium opacity-80">/ay</span></span>
-              <span className="block text-[11px] opacity-80">{p.discount ? `−${p.discount}%` : 'Endirimsiz'}</span>
+              <span className="block text-sm font-semibold">{p.months} ay</span>
+              <span className="block text-xl font-extrabold leading-tight mt-1 whitespace-nowrap">{fmt(p.perMonth)}</span>
+              <span className="block text-xs opacity-80">AZN / ay</span>
+              {p.discount ? <span className={`mt-1 inline-block rounded-full px-2 text-xs font-bold ${on ? 'bg-white/20' : 'bg-green-100 text-green-700'}`}>−{p.discount}%</span> : <span className="mt-1 inline-block text-xs opacity-60">endirimsiz</span>}
             </button>
           );
         })}
       </div>
-      <div className="mt-4 rounded-xl bg-blue-50 border border-blue-100 p-4 text-left">
-        <p className="text-2xl font-extrabold text-primary">{fmt(plan.perMonth)} AZN <span className="text-base font-semibold text-gray-600">/ ay</span></p>
-        <p className="text-sm text-gray-700 mt-1">
-          {plan.months === 1 ? 'Hər ay ayrıca ödənilir.' : `${plan.months} ay üçün cəmi ${fmt(plan.total)} AZN.`}
-          {pkg.planNotes?.[plan.months] ? ` ${pkg.planNotes[plan.months]}.` : ''}
-        </p>
-        {plan.saving > 0 ? (
-          <p className="text-sm font-semibold text-green-700 mt-1">
-            Aylıq ödənişlə müqayisədə ayda {fmt(plan.savingPerMonth)} AZN, cəmi {fmt(plan.saving)} AZN qənaət ({plan.months} × {fmt(monthly.perMonth)} AZN = {fmt(monthly.perMonth * plan.months)} AZN əvəzinə).
-          </p>
-        ) : (
-          <p className="text-sm text-gray-600 mt-1">3 aylıq planda ayda {fmt(pkg.plans[1].savingPerMonth)} AZN, 6 aylıq planda ayda {fmt(pkg.plans[2].savingPerMonth)} AZN qənaət edirsiniz.</p>
-        )}
-      </div>
+      <p className="mt-4 text-center text-base text-gray-800">
+        <strong className="text-primary">Ayda {fmt(plan.perMonth)} AZN</strong>
+        {plan.savingPerMonth > 0 && <span className="text-green-700 font-semibold"> · ayda {fmt(plan.savingPerMonth)} AZN qənaət</span>}
+      </p>
+      {pkg.planNotes?.[plan.months] && <p className="mt-1 text-center text-sm font-semibold text-green-700">{pkg.planNotes[plan.months]}</p>}
     </div>
   );
 };
