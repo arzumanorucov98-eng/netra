@@ -41,8 +41,9 @@ export const builderItems = [
   { id: 'tiktok', name: 'TikTok reklamlarının idarəsi', price: 150, unit: 'ay', monthly: true, max: 1 },
   { id: 'google', name: 'Google Ads reklamlarının idarəsi', price: 200, unit: 'ay', monthly: true, max: 1 },
   { id: 'youtube', name: 'YouTube reklamlarının idarəsi', price: 200, unit: 'ay', monthly: true, max: 1 },
-  { id: 'video', name: 'Video çəkiliş (2 saat, montaj daxil)', price: 70, unit: 'çəkiliş', max: 20 },
-  { id: 'brendsima', name: 'Brend sima: kamera önündə danışan xanım (2 saat)', price: 70, unit: 'çəkiliş', max: 20 },
+  // step: + basanda say bu qədər artır (saat 2-dən başlayır, 2-2 artır); price = hər step-in qiyməti
+  { id: 'video', name: 'Video çəkiliş (montaj daxil)', price: 70, unit: 'saat', step: 2, max: 40 },
+  { id: 'brendsima', name: 'Brend sima: kamera önündə danışan xanım', price: 70, unit: 'saat', step: 2, max: 40 },
   { id: 'ozvideo', name: 'Öz videonu göndər, montajını biz edək', price: 50, unit: 'video', max: 60 },
   { id: 'montaj', name: 'Reels montajı (sadə)', price: 40, unit: 'video', max: 60 },
   { id: 'montaj2', name: 'Reels montajı (qəliz)', price: 80, unit: 'video', max: 60 },
