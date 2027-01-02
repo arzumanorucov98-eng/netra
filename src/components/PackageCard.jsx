@@ -84,7 +84,7 @@ const PackageCard = ({ pkg, index, onSelect }) => {
             </li>
           )}
         </ul>
-        {pkg.plans && <p className="text-sm text-white/85 -mt-4 mb-6">Qiymət və 3, 6 aylıq endirimlər <button type="button" onClick={() => onSelect(DEFAULT_MONTHS)} className="underline font-semibold">Ətraflı</button> bölməsindədir.</p>}
+        {pkg.plans && <p className="text-sm text-white/85 -mt-4 mb-6">3 və 6 aylıq planlarda endirim var.</p>}
       </div>
 
       <div className="mt-auto flex flex-col gap-3">
@@ -92,7 +92,7 @@ const PackageCard = ({ pkg, index, onSelect }) => {
           onClick={() => onSelect(pkg.plans ? DEFAULT_MONTHS : 1)}
           className="w-full py-3 rounded-xl font-bold transition-colors bg-white text-primary hover:bg-gray-100 shadow-md hover:shadow-lg"
         >
-          Ətraflı Bax
+          Qiymət və detallar →
         </button>
         <a 
           href={waLink(packageMessage(pkg))} 

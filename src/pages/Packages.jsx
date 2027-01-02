@@ -202,7 +202,7 @@ const Packages = ({ asSection = false }) => {
             />
           ))}
         </div>
-        <p className="text-center text-sm text-gray-500 mt-6">Qiymətlər hər paketin Ətraflı Bax bölməsindədir: 3 aylıq planda 10%, 6 aylıq planda 15% endirim, 3 aylıq plan tövsiyə olunur. Reklam büdcəsi ayrıca ödənilir.</p>
+        <p className="text-center text-sm text-gray-500 mt-6">Qiymətlər hər paketin "Qiymət və detallar" bölməsindədir: 3 aylıq planda 10%, 6 aylıq planda 15% endirim, 3 aylıq plan tövsiyə olunur. Reklam büdcəsi ayrıca ödənilir.</p>
 
         {packagesData.some((p) => !p.smm) && (
           <>
