@@ -41,7 +41,9 @@ export const builderItems = [
   { id: 'tiktok', name: 'TikTok reklamlarının idarəsi', price: 150, unit: 'ay', monthly: true, max: 1 },
   { id: 'google', name: 'Google Ads reklamlarının idarəsi', price: 200, unit: 'ay', monthly: true, max: 1 },
   { id: 'youtube', name: 'YouTube reklamlarının idarəsi', price: 200, unit: 'ay', monthly: true, max: 1 },
-  { id: 'video', name: 'Professional video çəkiliş', price: 50, unit: 'saat', max: 40 },
+  { id: 'video', name: 'Video çəkiliş (2 saat, montaj daxil)', price: 70, unit: 'çəkiliş', max: 20 },
+  { id: 'brendsima', name: 'Brend sima: kamera önündə danışan xanım (2 saat)', price: 70, unit: 'çəkiliş', max: 20 },
+  { id: 'ozvideo', name: 'Öz videonu göndər, montajını biz edək', price: 50, unit: 'video', max: 60 },
   { id: 'montaj', name: 'Reels montajı (sadə)', price: 40, unit: 'video', max: 60 },
   { id: 'montaj2', name: 'Reels montajı (qəliz)', price: 80, unit: 'video', max: 60 },
   { id: 'post', name: 'Post dizaynı (sadə)', price: 15, unit: 'dizayn', max: 60 },
@@ -55,7 +57,7 @@ export const builderItems = [
 export const extraFaq = [
   { q: 'Ofisiniz harada yerləşir və iş saatlarınız necədir?', a: 'Ofisimiz Bakıda, Ziya Bünyadov prospektində yerləşir (AZ1118). Bazar ertəsindən şənbəyə qədər 09:00–18:00 arası işləyirik. Gəlməzdən əvvəl WhatsApp-dan yazmağınız tövsiyə olunur.' },
   { q: 'Reklam büdcəsi paket qiymətinə daxildir?', a: 'Xeyr. Paket və target xidmətinin qiyməti bizim işimizin haqqıdır. Reklam büdcəsi ayrıca ödənilir və birbaşa reklam platformasına (Meta, TikTok, Google) gedir.' },
-  { q: 'Paket götürmədən yalnız bir xidmət sifariş etmək olar?', a: 'Bəli. Məsələn, video çəkiliş saatı 50 AZN, sadə reels montajı 40 AZN, sadə post dizaynı 15 AZN-dir. Paketlər səhifəsindəki "Öz paketini yarat" bölməsində lazım olanları seçib cəmi görə bilərsiniz.' },
+  { q: 'Paket götürmədən yalnız bir xidmət sifariş etmək olar?', a: 'Bəli. Məsələn, 2 saatlıq video çəkiliş montajla birlikdə 70 AZN, öz videonuzun montajı 50 AZN, sadə post dizaynı 15 AZN-dir. "Öz paketini yarat" səhifəsində (/oz-paketini-yarat) lazım olanları seçib cəmi görə bilərsiniz.' },
   { q: 'Pulsuz konsultasiya necə alınır?', a: 'WhatsApp-dan yazın və ya saytdakı "Sizə zəng edək" formasına adınızı və nömrənizi yazın. Səhifənizə baxıb sizə uyğun yol və paket təklif edirik, bunun üçün ödəniş yoxdur.' },
   { q: 'Problemimi necə izah edim, haradan başlayım?', a: 'Saytdakı "Probleminizi yazın" formasında hazır variantlardan birini seçin və ya öz sözlərinizlə yazın. Müraciətiniz WhatsApp-a gəlir və biz sizə yazırıq.' },
 ];

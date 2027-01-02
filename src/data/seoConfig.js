@@ -87,6 +87,14 @@ export const seoConfig = {
     robots: 'index, follow',
     breadcrumb: 'Vakansiyalar',
   },
+  '/oz-paketini-yarat': {
+    title: 'Öz Paketini Yarat: SMM Xidmətlərini Seç, Qiyməti Gör | Netra',
+    description: 'Video çəkiliş (2 saat, montaj daxil) 70 AZN, brend sima 70 AZN, montaj 50 AZN, reklam idarəsi və dizayn. Xidmətləri seçin, qiyməti dərhal görün.',
+    keywords: 'öz paketini yarat, SMM xidmət qiyməti, video çəkiliş qiyməti Bakı, montaj qiyməti, reklam idarəsi qiymət',
+    ogType: 'website',
+    robots: 'index, follow',
+    breadcrumb: 'Öz paketini yarat',
+  },
   '/model-ol': {
     title: 'Model Ol: Reklam Çəkilişlərinə Müraciət | Netra Marketing',
     description: 'Reklam videoları və reels çəkilişlərində iştirak etmək istəyirsiniz? 18 yaşdan yuxarı namizədlər formanı doldurub şəkillərini WhatsApp-a göndərə bilər.',

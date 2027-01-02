@@ -27,6 +27,7 @@ const Footer = () => {
           <Link to="/xidmetlerimiz/seo-geo-xidmeti" className="text-gray-300 hover:text-white transition-colors">SEO və GEO</Link>
           <Link to="/xidmetlerimiz/veb-saytlarin-hazirlanmasi" className="text-gray-300 hover:text-white transition-colors">Veb sayt hazırlanması</Link>
           <Link to="/paketler" className="text-gray-300 hover:text-white transition-colors">Paketlər və qiymətlər</Link>
+          <Link to="/oz-paketini-yarat" className="text-gray-300 hover:text-white transition-colors">Öz paketini yarat</Link>
           <Link to="/real-is-numuneleri" className="text-gray-300 hover:text-white transition-colors">Real iş nümunələri</Link>
           {/* /about serverdə /haqqimizda-ya 301 ilə yönləndirilir; link birbaşa son ünvana gedir */}
           <a href="/haqqimizda" className="text-gray-300 hover:text-white transition-colors">Haqqımızda</a>

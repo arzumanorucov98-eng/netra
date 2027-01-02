@@ -30,6 +30,7 @@ SMM və rəqəmsal marketinq agentliyinin saytı (Bakı). Dil: Azərbaycan dili.
 - Schema-larda Netra həmişə `{ '@id': 'https://netramarketing.az/#organization' }` ilə bağlanır
 - AI axtarışı (GEO): `public/llms.txt`, `public/llms-full.txt`, `public/robots.txt`
 - SMM paketləri (Görün, Seçil, Parla, Ulduz; 1/3/6 aylıq qiymət və səsli izah) kodda: `src/data/smmPackages.js`. Firestore-dakı köhnə Start/Standart/Premium/VIP qeydləri `mergePackages` ilə gizlədilir; Brend Quruculuğu və Target Firestore-dan gəlir
+- "Öz paketini yarat" (PackageBuilder, xidmətlər `siteExtras.js` → `builderItems`): /paketler-in altında və ayrıca `/oz-paketini-yarat` (`src/pages/BuildPackage.jsx`); hər paketin Ətraflı pəncərəsinin sonunda link
 - Paketlərin səsli izahları `public/audio/paket-*.mp3`; eyni anda bir səs (`src/utils/audioBus.js`); /paketler-də köməkçinin ilk toxunuş salamı çalmır
 - Paket qiymətləri dəyişəndə bunları da yenilə: `smmPackages.js`, `faq.js`, `packagesGuide.js`, `seoConfig.js` (`/paketler`), `SmmService.jsx`, `llms.txt`, `llms-full.txt`, səs mətnləri və mp3-lər
 

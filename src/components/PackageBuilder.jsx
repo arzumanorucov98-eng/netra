@@ -5,7 +5,7 @@ import { waLink } from '../utils/wa';
 import { trackLead } from '../utils/track';
 
 // "Öz paketini yarat": xidmətləri seçib cəmi görmək və WhatsApp-a göndərmək
-const PackageBuilder = () => {
+const PackageBuilder = ({ standalone = false }) => {
   const [qty, setQty] = useState({});
   const change = (id, d, max) => setQty((q) => ({ ...q, [id]: Math.max(0, Math.min(max, (q[id] || 0) + d)) }));
 
@@ -21,8 +21,8 @@ const PackageBuilder = () => {
   ].join('\n');
 
   return (
-    <section aria-label="Öz paketini yarat" className="max-w-5xl mx-auto mt-20">
-      <h2 className="text-2xl md:text-3xl font-bold text-primary mb-3">Öz paketini yarat</h2>
+    <section id="oz-paketini-yarat" aria-label="Öz paketini yarat" className={`max-w-5xl mx-auto scroll-mt-24 ${standalone ? '' : 'mt-20'}`}>
+      {!standalone && <h2 className="text-2xl md:text-3xl font-bold text-primary mb-3">Öz paketini yarat</h2>}
       <p className="text-gray-600 mb-6">Hazır paket istəmirsinizsə, lazım olan xidmətləri seçin və cəmi dərhal görün.</p>
       <div className="grid lg:grid-cols-[1fr_320px] gap-6 items-start">
         <ul className="bg-white rounded-2xl border border-gray-200 shadow-sm divide-y divide-gray-100">
