@@ -266,12 +266,6 @@ export const partners = [
     instagram: "#"
   },
   {
-    name: "Cleaning Express Service",
-    logo: "/partners/cleaningexpress.jpg",
-    category: "Təmizlik Xidməti",
-    instagram: "#"
-  },
-  {
     name: "Könül Nəcəfli",
     logo: "/partners/konulnecefli.jpg",
     category: "Nevroloq",
