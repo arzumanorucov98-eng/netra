@@ -58,6 +58,7 @@ async function getDynamicRoutes() {
     '/arzuman-orucov',
     '/xidmetlerimiz',
     '/paketler',
+    '/oz-paketini-yarat',
     '/kataloq',
     '/blog',
     '/smm-xidmeti',

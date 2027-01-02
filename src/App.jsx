@@ -23,6 +23,7 @@ import Contact from './pages/Contact';
 import FaqPage from './pages/FaqPage';
 import Privacy from './pages/Privacy';
 import Careers from './pages/Careers';
+import BuildPackage from './pages/BuildPackage';
 import ModelApply from './pages/ModelApply';
 import TalkingMascot from './components/TalkingMascot';
 // Admin səhifələri ayrıca yüklənir ki, ziyarətçilər üçün sayt daha sürətli açılsın
@@ -80,6 +81,7 @@ function App() {
                 <Route path="/faq" element={<FaqPage />} />
                 <Route path="/mexfilik-siyaseti" element={<Privacy />} />
                 <Route path="/vakansiyalar" element={<Careers />} />
+                <Route path="/oz-paketini-yarat" element={<BuildPackage />} />
                 <Route path="/model-ol" element={<ModelApply />} />
                 <Route path="/blog" element={<Blog />} />
                 <Route path="/blog/category/:category" element={<Blog />} />

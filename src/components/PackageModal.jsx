@@ -1,6 +1,7 @@
 import { motion } from 'framer-motion';
 import { X, CheckCircle2, MessageCircle } from 'lucide-react';
 import { useState } from 'react';
+import { Link } from 'react-router-dom';
 import { waLink } from '../utils/wa';
 import { PlanPicker, packageMessage } from './PackageCard';
 import PackageAudio from './PackageAudio';
@@ -94,6 +95,11 @@ const PackageModal = ({ pkg, months: initialMonths = DEFAULT_MONTHS, onClose }) 
               Bağla
             </button>
           </div>
+
+          <p className="mt-6 text-center text-gray-600">
+            Hazır paket uyğun deyil?{' '}
+            <Link to="/oz-paketini-yarat" onClick={onClose} data-cta="package_modal_builder" className="font-bold text-primary underline underline-offset-2">Öz paketini yarat</Link>
+          </p>
         </div>
       </motion.div>
     </div>

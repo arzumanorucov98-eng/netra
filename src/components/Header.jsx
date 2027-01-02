@@ -35,6 +35,7 @@ const Header = () => {
           <Link to="/haqqimizda" className="hover:text-gray-300 transition-colors">Haqqımızda</Link>
           <Link to="/xidmetlerimiz" className="hover:text-gray-300 transition-colors">Xidmətlərimiz</Link>
           <Link to="/paketler" className="hover:text-gray-300 transition-colors">Paketlər</Link>
+          <Link to="/oz-paketini-yarat" className="hidden xl:inline hover:text-gray-300 transition-colors whitespace-nowrap">Öz paketini yarat</Link>
           <Link to="/real-is-numuneleri" className="hover:text-gray-300 transition-colors">İşlərimiz</Link>
           <Link to="/kataloq" className="hover:text-gray-300 transition-colors">Veb Saytlar</Link>
           <Link to="/blog" className="hover:text-gray-300 transition-colors">Blog</Link>
@@ -85,6 +86,7 @@ const Header = () => {
           <Link to="/haqqimizda" onClick={toggleMobileMenu} className="text-xl font-bold hover:text-gray-300 transition-colors">Haqqımızda</Link>
           <Link to="/xidmetlerimiz" onClick={toggleMobileMenu} className="text-xl font-bold hover:text-gray-300 transition-colors">Xidmətlərimiz</Link>
           <Link to="/paketler" onClick={toggleMobileMenu} className="text-xl font-bold hover:text-gray-300 transition-colors">Paketlər</Link>
+          <Link to="/oz-paketini-yarat" onClick={toggleMobileMenu} className="text-xl font-bold hover:text-gray-300 transition-colors">Öz paketini yarat</Link>
           <Link to="/real-is-numuneleri" onClick={toggleMobileMenu} className="text-xl font-bold hover:text-gray-300 transition-colors">İşlərimiz</Link>
           <Link to="/kataloq" onClick={toggleMobileMenu} className="text-xl font-bold hover:text-gray-300 transition-colors">Veb Saytlar</Link>
           <Link to="/blog" onClick={toggleMobileMenu} className="text-xl font-bold hover:text-gray-300 transition-colors">Blog</Link>
