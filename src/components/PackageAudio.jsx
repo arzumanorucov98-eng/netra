@@ -59,7 +59,7 @@ const PackageAudio = ({ src, text, name, className = '' }) => {
       className={`relative overflow-hidden inline-flex items-center justify-center gap-2 rounded-full font-semibold transition-colors ${className}`}>
       <span className="absolute inset-y-0 left-0 bg-current opacity-15 transition-[width] duration-300" style={{ width: `${progress * 100}%` }} aria-hidden="true" />
       {playing ? <Pause size={16} aria-hidden="true" /> : <Volume2 size={18} aria-hidden="true" />}
-      <span>{playing ? 'Dayandır' : 'Paket haqqında dinləyin'}</span>
+      <span>{playing ? 'Dayandır' : 'Səsli dinlə'}</span>
     </button>
   );
 };

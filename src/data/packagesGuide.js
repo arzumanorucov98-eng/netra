@@ -82,6 +82,6 @@ export const packagesFaq = [
   {
     question: 'Paket haqqında səsli izahı necə dinləyə bilərəm?',
     answer:
-      'Hər paketin kartında "Paket haqqında dinləyin" düyməsi var. Ona toxunanda paket haqqında qısa səsli izah oxuyur, yenidən toxunanda dayanır.',
+      'Hər paketin kartında "Səsli dinlə" düyməsi var. Ona toxunanda paket haqqında qısa səsli izah oxuyur, yenidən toxunanda dayanır.',
   },
 ];
