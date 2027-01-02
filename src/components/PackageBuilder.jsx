@@ -8,8 +8,9 @@ import { trackLead } from '../utils/track';
 const PackageBuilder = ({ standalone = false }) => {
   const [qty, setQty] = useState({});
   const change = (id, d, max) => setQty((q) => ({ ...q, [id]: Math.max(0, Math.min(max, (q[id] || 0) + d)) }));
+  const stepOf = (i) => i.step || 1;
 
-  const chosen = useMemo(() => builderItems.filter((i) => qty[i.id] > 0).map((i) => ({ ...i, n: qty[i.id], sum: i.price * qty[i.id] })), [qty]);
+  const chosen = useMemo(() => builderItems.filter((i) => qty[i.id] > 0).map((i) => ({ ...i, n: qty[i.id], sum: i.price * (qty[i.id] / stepOf(i)) })), [qty]);
   const total = chosen.reduce((s, i) => s + i.sum, 0);
   const monthly = chosen.filter((i) => i.monthly).reduce((s, i) => s + i.sum, 0);
 
@@ -32,7 +33,7 @@ const PackageBuilder = ({ standalone = false }) => {
               <li key={i.id} className="flex items-center justify-between gap-4 p-4">
                 <div>
                   <p className="font-semibold text-gray-900">{i.name}</p>
-                  <p className="text-sm text-gray-500">{i.price} AZN / {i.unit}</p>
+                  <p className="text-sm text-gray-500">{i.price} AZN / {stepOf(i) > 1 ? `${stepOf(i)} ${i.unit}` : i.unit}</p>
                 </div>
                 {i.max === 1 ? (
                   <label className="inline-flex items-center gap-2 cursor-pointer">
@@ -41,9 +42,9 @@ const PackageBuilder = ({ standalone = false }) => {
                   </label>
                 ) : (
                   <div className="flex items-center gap-2 shrink-0">
-                    <button type="button" onClick={() => change(i.id, -1, i.max)} aria-label={`${i.name}: azalt`} className="w-9 h-9 rounded-full border border-gray-300 flex items-center justify-center hover:border-primary disabled:opacity-40" disabled={!n}><Minus size={16} /></button>
-                    <span className="w-8 text-center font-semibold" aria-live="polite">{n}</span>
-                    <button type="button" onClick={() => change(i.id, 1, i.max)} aria-label={`${i.name}: artır`} className="w-9 h-9 rounded-full border border-gray-300 flex items-center justify-center hover:border-primary"><Plus size={16} /></button>
+                    <button type="button" onClick={() => change(i.id, -stepOf(i), i.max)} aria-label={`${i.name}: azalt`} className="w-9 h-9 rounded-full border border-gray-300 flex items-center justify-center hover:border-primary disabled:opacity-40" disabled={!n}><Minus size={16} /></button>
+                    <span className={`${stepOf(i) > 1 ? 'w-14' : 'w-8'} text-center font-semibold`} aria-live="polite">{n}{stepOf(i) > 1 && n ? ` ${i.unit}` : ''}</span>
+                    <button type="button" onClick={() => change(i.id, stepOf(i), i.max)} aria-label={`${i.name}: artır`} className="w-9 h-9 rounded-full border border-gray-300 flex items-center justify-center hover:border-primary"><Plus size={16} /></button>
                   </div>
                 )}
               </li>
