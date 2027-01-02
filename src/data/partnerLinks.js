@@ -5,7 +5,6 @@
 const IG = (handle) => `https://www.instagram.com/${handle}/`;
 
 const links = [
-  { match: ['cleaning'], url: IG('cleaning.express.service') },
   { match: ['məhəccər', 'meheccer', 'mehecceraz'], url: IG('mehecceraz') },
   { match: ['arv'], url: IG('arvdoors.azerbaycan') },
   { match: ['lux'], url: IG('lux.cleaner.temizlik') },
@@ -20,7 +19,7 @@ const lumi = { name: 'LUMI', logo: '/partners/lumi.jpg', category: 'Uşaq Geyiml
 const madamia = { name: 'Madamia', logo: '/partners/madamia.jpg', category: 'Kosmetika' };
 
 // Saytdan götürülmüş müştərilər (Firestore-da qalsa da göstərilmir)
-const HIDDEN = /t[əe]rlan/i;
+const HIDDEN = /t[əe]rlan|cleaning\s*express/i;
 
 const linkFor = (name = '') => {
   // 'az' lokalı I → ı edir (LUMI → lumı), ona görə hər iki variant yoxlanılır
